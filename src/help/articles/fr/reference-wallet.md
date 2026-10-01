@@ -6,10 +6,10 @@ description: "Solde disponible vs réservé, Retirer vers MoMo (minimum 100 XAF)
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-wallet", "withdraw", "momo"]
-buttons: ["Retirer vers MoMo", "Valider le retrait"]
+buttons: ["Retirer vers MoMo", "Valider le retrait", "Code authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued"]
-updatedAt: 2026-09-16
+related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 11
 ---
 
@@ -87,6 +87,10 @@ Désactivé quand le numéro a déjà détecté un opérateur.
 **Les retraits sont envoyés automatiquement vers votre numéro MoMo via Campay.**
 
 Quand la demande est en cours : spinner **Envoi du retrait vers votre MoMo — veuillez patienter…** et le bouton de validation **Traitement du retrait…**. Vous ne pouvez pas fermer la modale pendant l’envoi.
+
+### **Code authenticator**
+
+Obligatoire sur chaque **nouveau** débit. Six chiffres de l’appli, ou un code de secours inutilisé. Si l’authenticator est éteint, la modale montre **Activez l’authenticator dans Paramètres avant de retirer.** avec **Ouvrir Paramètres**, et **Valider le retrait** est désactivé. Voir [authenticator pour les retraits](/fr/help/authenticator-withdraw).
 
 ### **Valider le retrait**
 

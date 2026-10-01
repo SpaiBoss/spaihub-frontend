@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
-import { Pagination, StatusBadge, EmptyState, Skeleton, Button } from '../../components/ui';
+import { Pagination, StatusBadge, EmptyState, Skeleton, Button, Input } from '../../components/ui';
 import { AdminGuard, AdminLayout } from './AdminLogin';
+import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function AdminContributorWithdrawals() {
   const { t } = useTranslation('admin');
@@ -13,6 +14,8 @@ export default function AdminContributorWithdrawals() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState('PENDING');
+  const [totpCode, setTotpCode] = useState('');
+  const [totpEnabled, setTotpEnabled] = useState(false);
 
   async function load(currentPage = page) {
     setLoading(true);
@@ -33,19 +36,32 @@ export default function AdminContributorWithdrawals() {
     load(page);
   }, [page, status]);
 
+  useEffect(() => {
+    api.get('/api/admin/me').then(({ data }) => setTotpEnabled(Boolean(data.totpEnabled))).catch(() => {});
+  }, []);
+
   async function process(id, action) {
     try {
-      await api.post(`/api/admin/contributor-withdrawals/${id}/process`, { action });
+      await api.post(`/api/admin/contributor-withdrawals/${id}/process`, { action, ...totpRequestBody(totpCode) });
       toast.success(action === 'REJECT' ? t('cWithdrawals.rejected') : t('cWithdrawals.processed'));
       load(page);
     } catch (err) {
-      toast.error(err.response?.data?.error || t('cWithdrawals.failed'));
+      toast.error(totpToastMessage(err, tc) || err.response?.data?.error || t('cWithdrawals.failed'));
     }
   }
 
   return (
     <AdminGuard>
       <AdminLayout title={t('cWithdrawals.title')} description={t('cWithdrawals.description')}>
+        {totpEnabled && (
+          <div className="max-w-xs mb-4">
+            <Input
+              label={tc('totp.code')}
+              value={totpCode}
+              onChange={(e) => setTotpCode(e.target.value.replace(/[^0-9A-Za-z]/g, '').slice(0, 16))}
+            />
+          </div>
+        )}
         <div className="mb-4">
           <select
             className="px-3 py-2 border rounded-lg text-sm"

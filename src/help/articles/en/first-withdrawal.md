@@ -6,10 +6,10 @@ description: "Cash out owner wallet credit to MTN MoMo or Orange Money. Auto sen
 role: ["owner"]
 section: tutorials
 intents: ["withdraw", "wallet", "momo", "payout", "orange money"]
-buttons: ["Withdraw to MoMo", "Submit Withdrawal"]
+buttons: ["Withdraw to MoMo", "Submit Withdrawal", "Enable authenticator", "Authenticator code"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["tip.withdraw-queued", "tip.contributor-reserve"]
-updatedAt: 2026-09-16
+related: ["tip.withdraw-queued", "tip.contributor-reserve", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 10
 ---
 
@@ -31,6 +31,7 @@ The page shows **Withdrawal History** — date, amount, status — not a full ac
 - A Cameroon number that can receive the operator you pick. Detected operator should match the wallet that actually rings.
 - **Available to withdraw** ≥ 100 XAF. If total looks big but available is small, read the **Reserved for contributors** line.
 - Quiet ten minutes. Double-tap is how you argue with yourself.
+- Authenticator app already on in **Settings**. If **Wallet** says turn it on first, finish [Turn on an authenticator app](/help/authenticator-withdraw) before this job. **Submit Withdrawal** stays disabled until then.
 
 There is no notification bell in **Settings** for “payout done”. Watch **Withdrawal History** and the MoMo SMS. If you came from a voucher-heavy weekend, read the fee note twice before you accuse the page of theft.
 
@@ -41,7 +42,7 @@ There is no notification bell in **Settings** for “payout done”. Watch **Wit
 1. Open **Wallet** (phone short: **Cash**).
 2. Read **Available to withdraw**, **Wallet total**, and **Reserved for contributors**. The fee note on the page: MoMo sales credit after the platform fee; voucher stock you sold offline does not add wallet balance.
 3. Tap **Withdraw to MoMo** (you may also see **Withdraw** depending on layout). Title **Request Withdrawal**.
-4. **Amount (XAF)** — at least 100, at most available. **MoMo number**. **Method**: **MTN MoMo** or **Orange Money**. Detected operator should make sense.
+4. **Amount (XAF)** — at least 100, at most available. **MoMo number**. **Method**: **MTN MoMo** or **Orange Money**. Detected operator should make sense. **Authenticator code** — six digits from the app (or an unused backup code if the phone is gone).
 5. Tap **Submit Withdrawal** once. Wait for **Sending withdrawal to your MoMo — please wait…** / **Processing withdrawal…**.
 6. Read the result toast. **Withdrawal sent to your MoMo** means Campay paid out. **Withdrawal is queued. An admin will complete the MoMo transfer shortly.** (or **Withdrawal queued for processing**) means a human will finish it. Do not submit again for the same amount.
 

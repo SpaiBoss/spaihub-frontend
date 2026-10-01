@@ -58,6 +58,7 @@ export function AdminLayout({ children, title, description }) {
     { to: '/admin/locations', label: t('nav.locations'), short: t('nav.sites') },
     { to: '/admin/transactions', label: t('nav.transactions'), short: t('nav.txns') },
     { to: '/admin/withdrawals', label: t('nav.withdrawals'), short: t('nav.wd') },
+    { to: '/admin/security', label: t('nav.security') },
   ];
 
   const CONTRIBUTOR_LINKS = [

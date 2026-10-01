@@ -8,8 +8,8 @@ section: tutorials
 intents: ["register", "verify", "login", "create account", "sign in", "owner account"]
 buttons: ["Créer le compte", "Se connecter"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.ref.settings", "own.tut.location"]
-updatedAt: 2026-09-16
+related: ["own.ref.settings", "own.tut.location", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 8
 ---
 
@@ -40,7 +40,7 @@ N’essaie pas de t’inscrire comme contributeur si tu es l’opérateur hotspo
 4. Ouvre la boîte de cette adresse. Appuie sur le lien de vérification. Si le mail tarde, attends une minute et vérifie spam ou promotions.
 5. Une fois le lien OK, reviens à **Connexion**. Saisis la même **Adresse e-mail** et le **Mot de passe**, puis appuie sur **Se connecter**.
 
-C’est tout le job d’inscription. On ne te demande pas de numéro camerounais sur ce formulaire. Les numéros MoMo apparaissent plus tard quand un invité paie, ou quand tu [retires vers MoMo](/fr/help/first-withdrawal).
+C’est tout le job d’inscription. On ne te demande pas de numéro camerounais sur ce formulaire. Les numéros MoMo apparaissent plus tard quand un invité paie, ou quand tu [retires vers MoMo](/fr/help/first-withdrawal). On ne te demande **pas** non plus une appli authenticator à l’inscription. Une fois **Actif**, active-la dans **Paramètres** avant le premier retrait — [Activer une appli authenticator](/fr/help/authenticator-withdraw).
 
 ![Screenshot](about:blank)
 _Emplacement capture : formulaire Créer un compte (staging, nom et e-mail fictifs)._

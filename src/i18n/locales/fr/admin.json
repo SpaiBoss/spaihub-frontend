@@ -1,6 +1,7 @@
 {
   "badge": "Admin",
   "signOut": "Déconnexion",
+  "securityHint": "Application authenticator pour les paiements. Toute appli TOTP convient.",
   "contrib": "Contrib.",
   "nav": {
     "overview": "Vue d’ensemble",
@@ -14,7 +15,8 @@
     "wd": "Retraits",
     "people": "Personnes",
     "links": "Liaisons",
-    "payouts": "Paiements"
+    "payouts": "Paiements",
+    "security": "Sécurité"
   },
   "yes": "Oui",
   "no": "Non",

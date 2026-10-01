@@ -8,8 +8,8 @@ section: tutorials
 intents: ["register", "verify", "login", "create account", "sign in", "owner account"]
 buttons: ["Create account", "Sign in"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.ref.settings", "own.tut.location"]
-updatedAt: 2026-09-16
+related: ["own.ref.settings", "own.tut.location", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 8
 ---
 
@@ -40,7 +40,7 @@ Do not try to register as a contributor if you are the hotspot operator. Contrib
 4. Open the inbox for that address. Tap the verification link. If the mail is slow, wait a minute and check spam or promotions.
 5. After the link works, go back to **Sign in**. Enter the same **Email address** and **Password**, then tap **Sign in**.
 
-That is the whole register job. You are not asked for a Cameroon phone number on this form. MoMo numbers appear later when a guest pays, or when you [withdraw to MoMo](/help/first-withdrawal).
+That is the whole register job. You are not asked for a Cameroon phone number on this form. MoMo numbers appear later when a guest pays, or when you [withdraw to MoMo](/help/first-withdrawal). You are also **not** asked for an authenticator app at register. After you are **Active**, turn it on in **Settings** before the first payout — [Turn on an authenticator app](/help/authenticator-withdraw).
 
 ![Screenshot](about:blank)
 _Screenshot slot: Create account form (staging, fake name and email)._

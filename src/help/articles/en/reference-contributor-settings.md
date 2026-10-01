@@ -6,16 +6,16 @@ description: "Display name, MoMo phone, Save. Email is read-only. No password ch
 role: ["contributor"]
 section: reference
 intents: ["reference", "reference-contributor-settings"]
-buttons: ["Save"]
+buttons: ["Save", "Enable authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["con.tut.account", "con.tut.withdraw"]
-updatedAt: 2026-09-16
+related: ["con.tut.account", "con.tut.withdraw", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 10
 ---
 
 ## What this page is
 
-**Settings** for a contributor is a short profile: who you are and which Cameroon number should receive MoMo. Open **Settings** in the contributor nav. Title **Settings**. Subtitle **Profile and payout phone**.
+**Settings** for a contributor is a short profile: who you are, which Cameroon number should receive MoMo, and the **Authenticator app** card. Open **Settings** in the contributor nav. Title **Settings**. Subtitle **Profile and payout phone**.
 
 This page does **not** change your password. Use **Forgot password?** on **Contributor sign in** (**Reset contributor password** → **Send reset link** → **Set new password**). After you are signed in there is no **Current password** form here.
 
@@ -34,6 +34,12 @@ You are not on owner **Settings**. There is no **Captive portal branding**, no 5
 **MoMo phone** — national digits for payouts, placeholder **6XXXXXXXX**, stripped to 9 digits as you type. **Wallet** pre-fills the withdraw modal from this value.
 
 **Save** — PATCH name + momo phone. Toast **Saved**.
+
+### Card **Authenticator app**
+
+Same enroll flow as owners: **Current password**, **Enable authenticator**, QR, **Authenticator code**, backup codes once. Required before **Wallet** withdrawals. Tutorial: [Turn on an authenticator app](/help/authenticator-withdraw).
+
+There is still no **Change password** form on this page.
 
 ## Every control
 
@@ -117,7 +123,7 @@ Chrome **Sign out** ends the session; it does not save the form. Save first.
 
 Forgot-password toasts live on those auth pages (**Email sent**, **Request failed**), not here.
 
-If you paste a logo URL thinking this is owner branding, you are on the wrong Settings. Contributor Settings has exactly: read-only **Email**, **Display name**, **MoMo phone**, **Save**.
+If you paste a logo URL thinking this is owner branding, you are on the wrong Settings. Contributor Settings has: read-only **Email**, **Display name**, **MoMo phone**, **Save**, plus **Authenticator app**.
 
 Phone input strips letters as you type. Spaces are not stored. Use nine national digits, not `+237`.
 

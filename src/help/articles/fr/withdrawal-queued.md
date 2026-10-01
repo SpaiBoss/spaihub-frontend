@@ -8,8 +8,8 @@ section: pro-tips
 intents: ["retrait en file", "en file pas échoué", "Valider le retrait"]
 buttons: ["Retirer", "Valider le retrait", "Demander le retrait"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.withdraw", "con.tut.withdraw"]
-updatedAt: 2026-09-16
+related: ["own.tut.withdraw", "con.tut.withdraw", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 5
 ---
 
@@ -43,9 +43,9 @@ Les creux réseau à Douala font ça souvent à 18 h. La demande est dans **Hist
 
 ## Ce que tu vois
 
-**Portefeuille** propriétaire → **Retirer** → montant en XAF, numéro Cameroun, **MTN MoMo** ou **Orange Money** → **Valider le retrait**. Texte d’envoi : **Envoi du retrait vers votre MoMo — veuillez patienter…**
+**Portefeuille** propriétaire → **Retirer** → montant en XAF, numéro Cameroun, **MTN MoMo** ou **Orange Money**, **Code authenticator** → **Valider le retrait**. Texte d’envoi : **Envoi du retrait vers votre MoMo — veuillez patienter…**
 
-**Portefeuille** contributeur → **Retirer** → **Montant (XAF)**, **Numéro de téléphone** → **Demander le retrait**.
+**Portefeuille** contributeur → **Retirer** → **Montant (XAF)**, **Numéro de téléphone**, **Code authenticator** → **Demander le retrait**.
 
 **Historique des retraits** (propriétaire) ou **Historique des retraits** (contributeur) liste les demandes. Les lignes en file / en attente ne sont pas des échecs vides. **Retrait impossible** est le vrai toast d’échec.
 

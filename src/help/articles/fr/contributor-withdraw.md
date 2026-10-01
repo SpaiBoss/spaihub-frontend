@@ -6,10 +6,10 @@ description: "Encaissez le Solde contributeur (minimum 100 XAF). Toasts envoyé 
 role: ["contributor"]
 section: tutorials
 intents: ["contributor wallet", "withdraw", "momo", "queued"]
-buttons: ["Retirer", "Demander le retrait", "Enregistrer"]
+buttons: ["Retirer", "Demander le retrait", "Enregistrer", "Code authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["tip.withdraw-queued", "con.ref.wallet"]
-updatedAt: 2026-09-16
+related: ["tip.withdraw-queued", "con.ref.wallet", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 11
 ---
 
@@ -20,6 +20,8 @@ Ce tutoriel est la première fois qu’un **contributeur** transforme des XAF de
 Chemin A : nav **Portefeuille**. Chemin B : **Accueil** → **Retirer →** (toujours la page Portefeuille). Puis **Retirer** ouvre **Retirer les gains**.
 
 Posez **Téléphone MoMo** sur **Paramètres** → **Enregistrer** avant d’encaisser pour que la modale soit préremplie.
+
+Activez **Application authenticator** sur la même page Paramètres d’abord. Si la bannière portefeuille le demande, suivez [authenticator pour les retraits](/fr/help/authenticator-withdraw). **Demander le retrait** reste désactivé jusque-là.
 
 Minimum **100 XAF**. Les liaisons **En pause** ne remplissent pas ce portefeuille.
 
@@ -52,6 +54,10 @@ Min 100, max = solde.
 ### **Numéro de téléphone**
 
 Placeholder **6XXXXXXXX**. Prérempli depuis Paramètres. Vous pouvez taper un autre numéro pour ce paiement. Cette modale n’a **pas** de liste **Méthode de paiement** (le Portefeuille propriétaire oui).
+
+### **Code authenticator**
+
+Obligatoire quand l’authenticator est actif. Six chiffres, ou un code de secours. Bannière + **Ouvrir Paramètres** si vous n’êtes pas enrôlé.
 
 ### **Demander le retrait**
 
@@ -94,13 +100,14 @@ Les **Liaisons** restent en lecture seule pendant que vous encaissez. Vous ne «
 ## Étapes
 
 1. Confirmez que **Statut** sur **Liaisons** est **Actif**. **En pause** ne financera pas ce portefeuille.
-2. **Paramètres** → **Téléphone MoMo** → **Enregistrer** (toast **Enregistré**).
+2. **Paramètres** → **Téléphone MoMo** → **Enregistrer** (toast **Enregistré**). Si l’authenticator est éteint, appuyez d’abord sur **Activer l’authenticator** sur la même page.
 3. Ouvrez **Portefeuille** (ou **Accueil** → **Retirer →**).
 4. Lisez **Solde contributeur**. Si sous **100 XAF**, arrêtez — le champ montant ne prendra pas un encaissement valide.
 5. Appuyez une fois sur **Retirer**. Titre de modale **Retirer les gains**.
 6. **Montant (XAF)** entre 100 et le solde héros.
 7. Confirmez **Numéro de téléphone** (`6XXXXXXXX`).
-8. Appuyez une fois sur **Demander le retrait**. Attendez que **Traitement…** finisse.
+8. Saisissez **Code authenticator**.
+9. Appuyez une fois sur **Demander le retrait**. Attendez que **Traitement…** finisse.
 9. Lisez le toast : **Retrait envoyé vers votre MoMo** ou **Retrait en file**. Les deux sont des chemins de succès.
 10. Confirmez une nouvelle ligne sous **Historique des retraits**.
 

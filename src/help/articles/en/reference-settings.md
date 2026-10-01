@@ -6,10 +6,10 @@ description: "Owner Settings: account, password, captive portal branding (512 KB
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-settings", "branding", "password"]
-buttons: ["Save name", "Update password", "Upload image", "Remove", "Save branding"]
+buttons: ["Save name", "Update password", "Upload image", "Remove", "Save branding", "Enable authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.branding", "own.tut.account"]
-updatedAt: 2026-09-16
+related: ["own.tut.branding", "own.tut.account", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 11
 ---
 
@@ -17,11 +17,12 @@ minutes: 11
 
 **Settings** is your owner account plus what guests see on the captive portal. Open **Settings** in the sidebar (on phones you may use the sidebar menu; it is not in the five-icon bottom bar). Title **Settings**. Subtitle **Account and portal branding.**
 
-This page has three cards today:
+This page has four cards today:
 
 1. **Account** — email, status, **Display name**
 2. **Change password**
-3. **Captive portal branding** plus a live **Preview**
+3. **Authenticator app**
+4. **Captive portal branding** plus a live **Preview**
 
 **This build has no notification bell and no notification preferences.** There is no bell in the header, no “alerts” tab, and no email/SMS opt-in list on Settings. When notifications ship, this article must be updated in the **same change** as the UI — Help stays the source of truth for what is on screen.
 
@@ -73,6 +74,19 @@ Hint **Use at least 8 characters**.
 Toasts: **Password updated**, **New password must be at least 8 characters**, **New passwords do not match**, **Failed to change password**.
 
 After success the three fields clear. There is no “forgot password” on this signed-in page; that flow is the login screen **Forgot password?**
+
+If **Authenticator app** is already on, this form also asks for **Authenticator code**. A stolen session cannot rotate the password without the phone (or a backup code).
+
+### Card **Authenticator app**
+
+Heading **Authenticator app**. Hint: scan a QR with Google Authenticator, Authy, or a similar app. Required before withdrawals.
+
+- **Current password** then **Enable authenticator**
+- Scan QR (or type the secret), **Authenticator code**, **Confirm authenticator**
+- Backup codes once — **Copy backup codes**, then **I saved the backup codes**
+- When on: **Get new backup codes**, **Disable authenticator**
+
+Walkthrough: [Turn on an authenticator app](/help/authenticator-withdraw). This is not Google login and not an SMS.
 
 ### **Captive portal branding**
 

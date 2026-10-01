@@ -6,10 +6,10 @@ description: "Cash out Contributor balance (minimum 100 XAF). Sent vs queued toa
 role: ["contributor"]
 section: tutorials
 intents: ["contributor wallet", "withdraw", "momo", "queued"]
-buttons: ["Withdraw", "Submit withdrawal", "Save"]
+buttons: ["Withdraw", "Submit withdrawal", "Save", "Authenticator code"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["tip.withdraw-queued", "con.ref.wallet"]
-updatedAt: 2026-09-16
+related: ["tip.withdraw-queued", "con.ref.wallet", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 11
 ---
 
@@ -20,6 +20,8 @@ This tutorial is the first time a **contributor** turns credited spare-uplink XA
 Path A: nav **Wallet**. Path B: **Home** → **Withdraw →** (still the Wallet page). Then **Withdraw** opens **Withdraw earnings**.
 
 Set **MoMo phone** on **Settings** → **Save** before you cash out so the modal is pre-filled.
+
+Turn on **Authenticator app** on the same Settings page first. If the wallet banner says turn it on, follow [authenticator for withdrawals](/help/authenticator-withdraw). **Submit withdrawal** stays disabled until then.
 
 Minimum **100 XAF**. **Paused** links do not fill this wallet.
 
@@ -52,6 +54,10 @@ Min 100, max = balance.
 ### **Phone Number**
 
 Placeholder **6XXXXXXXX**. Pre-fill from Settings. You may type another number for this payout. This modal has **no** **Payment Method** dropdown (owner Wallet does).
+
+### **Authenticator code**
+
+Required when authenticator is on. Six digits, or a backup code. Banner + **Open Settings** if you have not enrolled.
 
 ### **Submit withdrawal**
 
@@ -88,13 +94,14 @@ Failed toast: fix phone/amount, **one** retry. Queued: do **not** submit the sam
 ## Steps
 
 1. Confirm **Links** **Status** is **Active**. **Paused** will not fund this wallet.
-2. **Settings** → **MoMo phone** → **Save** (toast **Saved**).
+2. **Settings** → **MoMo phone** → **Save** (toast **Saved**). If authenticator is off, tap **Enable authenticator** on the same page first.
 3. Open **Wallet** (or **Home** → **Withdraw →**).
 4. Read **Contributor balance**. If under **100 XAF**, stop — the amount field will not take a valid cash-out.
 5. Tap **Withdraw** once. Modal title **Withdraw earnings**.
 6. **Amount (XAF)** between 100 and the hero balance.
 7. Confirm **Phone Number** (`6XXXXXXXX`).
-8. Tap **Submit withdrawal** once. Wait for **Processing…** to finish.
+8. Type **Authenticator code**.
+9. Tap **Submit withdrawal** once. Wait for **Processing…** to finish.
 9. Read the toast: **Withdrawal sent to your MoMo** or **Withdrawal queued**. Both are success paths.
 10. Confirm a new row under **Withdrawal history**.
 

@@ -33,6 +33,7 @@ import AdminOwners from './pages/admin/AdminOwners';
 import AdminLocations from './pages/admin/AdminLocations';
 import AdminTransactions from './pages/admin/AdminTransactions';
 import AdminWithdrawals from './pages/admin/AdminWithdrawals';
+import AdminSecurity from './pages/admin/AdminSecurity';
 import AdminContributors from './pages/admin/AdminContributors';
 import AdminContributorLinks from './pages/admin/AdminContributorLinks';
 import AdminContributorWithdrawals from './pages/admin/AdminContributorWithdrawals';
@@ -184,6 +185,7 @@ export default function App() {
             <Route path="/admin/contributor-withdrawals" element={<AdminContributorWithdrawals />} />
             <Route path="/admin/transactions" element={<AdminTransactions />} />
             <Route path="/admin/withdrawals" element={<AdminWithdrawals />} />
+            <Route path="/admin/security" element={<AdminSecurity />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

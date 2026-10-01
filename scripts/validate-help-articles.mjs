@@ -102,6 +102,6 @@ const report = {
 };
 
 console.log(JSON.stringify(report, null, 2));
-if (report.en !== 63 || report.fr !== 63 || report.brokenRelated.length || report.missingFr.length) {
+if (report.en !== 64 || report.fr !== 64 || report.brokenRelated.length || report.missingFr.length) {
   process.exitCode = 1;
 }

@@ -6,10 +6,10 @@ description: "Available vs reserved, Withdraw to MoMo (minimum 100 XAF), queued 
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-wallet", "withdraw", "momo"]
-buttons: ["Withdraw to MoMo", "Submit Withdrawal"]
+buttons: ["Withdraw to MoMo", "Submit Withdrawal", "Authenticator code"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued"]
-updatedAt: 2026-09-16
+related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 11
 ---
 
@@ -87,6 +87,10 @@ Disabled when the number already detected an operator.
 **Withdrawals are sent automatically to your MoMo number via Campay.**
 
 When the request is in flight: spinner **Sending withdrawal to your MoMo — please wait…** and the submit button **Processing withdrawal…**. You cannot close the modal while it is sending.
+
+### **Authenticator code**
+
+Required on every **new** debit. Six digits from the authenticator app, or an unused backup code. If authenticator is off, the modal shows **Turn on Authenticator in Settings before you can withdraw.** with **Open Settings**, and **Submit Withdrawal** is disabled. See [authenticator for withdrawals](/help/authenticator-withdraw).
 
 ### **Submit Withdrawal**
 

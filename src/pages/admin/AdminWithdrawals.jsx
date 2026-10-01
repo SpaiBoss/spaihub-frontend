@@ -3,11 +3,13 @@ import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { detectCameroonOperator } from '../../utils/phone';
-import { Modal, Pagination, StatusBadge } from '../../components/ui';
+import { Modal, Pagination, StatusBadge, Input } from '../../components/ui';
 import { AdminGuard, AdminLayout } from './AdminLogin';
+import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function AdminWithdrawals() {
   const { t } = useTranslation('admin');
+  const { t: tc } = useTranslation('common');
   const [pending, setPending] = useState([]);
   const [history, setHistory] = useState([]);
   const [historyPagination, setHistoryPagination] = useState({ page: 1, limit: 20, total: 0, totalPages: 1 });
@@ -17,6 +19,8 @@ export default function AdminWithdrawals() {
   const [campayCheck, setCampayCheck] = useState(null);
   const [rejecting, setRejecting] = useState(null);
   const [note, setNote] = useState('');
+  const [totpCode, setTotpCode] = useState('');
+  const [totpEnabled, setTotpEnabled] = useState(false);
 
   function formatCampayStatus(status) {
     if (!status) return '—';
@@ -41,6 +45,9 @@ export default function AdminWithdrawals() {
 
   useEffect(() => { loadPending(); }, []);
   useEffect(() => { loadHistory(historyPage); }, [historyPage]);
+  useEffect(() => {
+    api.get('/api/admin/me').then(({ data }) => setTotpEnabled(Boolean(data.totpEnabled))).catch(() => {});
+  }, []);
 
   async function checkCampay(id) {
     setCheckingId(id);
@@ -57,7 +64,7 @@ export default function AdminWithdrawals() {
   async function process(id, action, adminNote) {
     setProcessingId(id);
     try {
-      await api.post(`/api/admin/withdrawals/${id}/process`, { action, adminNote });
+      await api.post(`/api/admin/withdrawals/${id}/process`, { action, adminNote, ...totpRequestBody(totpCode) });
       const messages = {
         APPROVED: t('withdrawals.momoSent'),
         MANUAL_APPROVED: t('withdrawals.markedPaid'),
@@ -68,7 +75,7 @@ export default function AdminWithdrawals() {
       setNote('');
       load();
     } catch (err) {
-      toast.error(err.response?.data?.error || t('withdrawals.processFailed'));
+      toast.error(totpToastMessage(err, tc) || err.response?.data?.error || t('withdrawals.processFailed'));
     } finally {
       setProcessingId(null);
     }
@@ -77,6 +84,16 @@ export default function AdminWithdrawals() {
   return (
     <AdminGuard>
       <AdminLayout title={t('withdrawals.title')} description={t('withdrawals.description')}>
+        {totpEnabled && (
+          <div className="max-w-xs mb-4">
+            <Input
+              label={tc('totp.code')}
+              inputMode="numeric"
+              value={totpCode}
+              onChange={(e) => setTotpCode(e.target.value.replace(/[^0-9A-Za-z]/g, '').slice(0, 16))}
+            />
+          </div>
+        )}
         <h3 className="font-semibold text-navy mb-3">{t('withdrawals.pending', { count: pending.length })}</h3>
         <div className="table-shell overflow-x-auto mb-8">
           <table>

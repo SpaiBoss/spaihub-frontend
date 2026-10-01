@@ -2,16 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Loader } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import api from '../../services/api';
 import { Modal, Pagination, StatusBadge, Button, Input, Skeleton, EmptyState } from '../../components/ui';
 import HelpTip from '../../components/HelpTip';
 import { detectCameroonOperator, paymentMethodForOperator } from '../../utils/phone';
 import { usePublicConfig } from '../../hooks/usePublicConfig';
+import { useAuth } from '../../context/AuthContext';
+import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function Wallet() {
   const { t } = useTranslation('owner');
   const { t: tc } = useTranslation('common');
   const { platformFeePercent } = usePublicConfig();
+  const { currentOwner } = useAuth();
+  const totpEnabled = Boolean(currentOwner?.totpEnabled);
   const [wallet, setWallet] = useState(null);
   const [pagination, setPagination] = useState({ page: 1, limit: 20, total: 0, totalPages: 1 });
   const [page, setPage] = useState(1);
@@ -19,7 +24,7 @@ export default function Wallet() {
   const [error, setError] = useState(null);
   const [showWithdraw, setShowWithdraw] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [form, setForm] = useState({ amountXaf: '', phoneNumber: '', method: 'MTN_MOMO' });
+  const [form, setForm] = useState({ amountXaf: '', phoneNumber: '', method: 'MTN_MOMO', totpCode: '' });
   const idempotencyKeyRef = useRef(null);
 
   async function loadWallet(currentPage = page) {
@@ -69,6 +74,8 @@ export default function Wallet() {
           amountXaf: Number(form.amountXaf),
           phoneNumber: form.phoneNumber,
           method: form.method,
+          totpCode: form.totpCode || undefined,
+          ...totpRequestBody(form.totpCode),
           idempotencyKey: idempotencyKeyRef.current,
         },
         {
@@ -77,7 +84,7 @@ export default function Wallet() {
       );
       toast.success(data.pendingAdminRetry ? data.message : t('wallet.sent'));
       setShowWithdraw(false);
-      setForm({ amountXaf: '', phoneNumber: '', method: 'MTN_MOMO' });
+      setForm({ amountXaf: '', phoneNumber: '', method: 'MTN_MOMO', totpCode: '' });
       idempotencyKeyRef.current = null;
       loadWallet(page);
     } catch (err) {
@@ -85,12 +92,12 @@ export default function Wallet() {
       if (data?.pendingAdminRetry) {
         toast.success(data.message || t('wallet.queuedShort'));
         setShowWithdraw(false);
-        setForm({ amountXaf: '', phoneNumber: '', method: 'MTN_MOMO' });
+        setForm({ amountXaf: '', phoneNumber: '', method: 'MTN_MOMO', totpCode: '' });
         idempotencyKeyRef.current = null;
         loadWallet(page);
         return;
       }
-      toast.error(data?.error || t('wallet.failed'));
+      toast.error(totpToastMessage(err, tc) || data?.error || t('wallet.failed'));
     } finally {
       setSubmitting(false);
     }
@@ -130,6 +137,14 @@ export default function Wallet() {
         <Button onClick={openWithdrawModal} className="mt-4 w-full sm:w-auto min-h-[48px] text-base">
           {t('wallet.withdrawMomo')}
         </Button>
+        {!totpEnabled && (
+          <p className="mt-3 text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 max-w-sm mx-auto">
+            {tc('totp.required')}{' '}
+            <Link to="/dashboard/settings" className="font-medium text-brand hover:underline">
+              {tc('totp.openSettings')}
+            </Link>
+          </p>
+        )}
         <p className="mt-4 text-xs text-navy/45 max-w-sm mx-auto leading-relaxed">
           {t('wallet.feeNote', { fee: platformFeePercent })}
         </p>
@@ -255,13 +270,31 @@ export default function Wallet() {
           <p className="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
             {t('wallet.autoNote')}
           </p>
+          {!totpEnabled ? (
+            <p className="text-sm text-amber-800">
+              {t('wallet.totpNeeded')}{' '}
+              <Link to="/dashboard/settings" className="text-brand font-medium hover:underline">
+                {tc('totp.openSettings')}
+              </Link>
+            </p>
+          ) : (
+            <Input
+              label={tc('totp.code')}
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              value={form.totpCode}
+              onChange={(e) => setForm({ ...form, totpCode: e.target.value.replace(/[^0-9A-Za-z]/g, '').slice(0, 16) })}
+              required
+              disabled={submitting}
+            />
+          )}
           {submitting && (
             <div className="flex items-center justify-center gap-2 text-sm text-navy/60 py-2">
               <Loader className="w-4 h-4 animate-spin text-brand" />
               {t('wallet.sending')}
             </div>
           )}
-          <Button type="submit" className="w-full" disabled={submitting}>
+          <Button type="submit" className="w-full" disabled={submitting || !totpEnabled}>
             {submitting ? t('wallet.processing') : t('wallet.submit')}
           </Button>
         </form>

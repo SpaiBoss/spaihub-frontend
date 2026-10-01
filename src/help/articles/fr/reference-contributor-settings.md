@@ -6,16 +6,16 @@ description: "Nom affiché, Téléphone MoMo, Enregistrer. L’e-mail est en lec
 role: ["contributor"]
 section: reference
 intents: ["reference", "reference-contributor-settings"]
-buttons: ["Enregistrer"]
+buttons: ["Enregistrer", "Activer l’authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["con.tut.account", "con.tut.withdraw"]
-updatedAt: 2026-09-16
+related: ["con.tut.account", "con.tut.withdraw", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 10
 ---
 
 ## À quoi sert cette page
 
-**Paramètres** pour un contributeur est un profil court : qui vous êtes et quel numéro camerounais doit recevoir le MoMo. Ouvrez **Paramètres** dans la navigation contributeur. Titre **Paramètres**. Sous-titre **Profil et numéro de paiement**.
+**Paramètres** pour un contributeur est un profil court : qui vous êtes, quel numéro camerounais doit recevoir le MoMo, et la carte **Application authenticator**. Ouvrez **Paramètres** dans la navigation contributeur. Titre **Paramètres**. Sous-titre **Profil et numéro de paiement**.
 
 Cette page **ne change pas** votre mot de passe. Utilisez **Mot de passe oublié ?** sur **Connexion contributeur** (**Réinitialiser le mot de passe contributeur** → **Envoyer le lien** → **Nouveau mot de passe**). Une fois connecté il n’y a pas de formulaire **Mot de passe actuel** ici.
 
@@ -34,6 +34,12 @@ Vous n’êtes pas sur les **Paramètres** propriétaire. Il n’y a pas de **Ma
 **Téléphone MoMo** — chiffres nationaux pour les paiements, placeholder **6XXXXXXXX**, réduit à 9 chiffres en tapant. **Portefeuille** préremplit la modale de retrait depuis cette valeur.
 
 **Enregistrer** — PATCH nom + téléphone MoMo. Toast **Enregistré**.
+
+### Carte **Application authenticator**
+
+Même enrôlement que les propriétaires : **Mot de passe actuel**, **Activer l’authenticator**, QR, **Code authenticator**, codes de secours une fois. Obligatoire avant les retraits **Portefeuille**. Tutoriel : [Activer une appli authenticator](/fr/help/authenticator-withdraw).
+
+Il n’y a toujours pas de formulaire **Changer le mot de passe** sur cette page.
 
 ## Tous les contrôles
 
@@ -121,7 +127,7 @@ Si **Enregistrer** renvoie **Enregistrement impossible**, restez sur la page, v�
 
 Les toasts mot de passe oublié vivent sur ces pages d’auth (**E-mail envoyé**, **La demande a échoué**), pas ici.
 
-Si vous collez une URL de logo en pensant que c’est la marque propriétaire, vous êtes sur les mauvais Paramètres. Les Paramètres contributeur ont exactement : **E-mail** en lecture seule, **Nom affiché**, **Téléphone MoMo**, **Enregistrer**.
+Si vous collez une URL de logo en pensant que c’est la marque propriétaire, vous êtes sur les mauvais Paramètres. Les Paramètres contributeur ont : **E-mail** en lecture seule, **Nom affiché**, **Téléphone MoMo**, **Enregistrer**, plus **Application authenticator**.
 
 La saisie téléphone enlève les lettres en tapant. Les espaces ne sont pas stockés. Utilisez neuf chiffres nationaux, pas `+237`.
 

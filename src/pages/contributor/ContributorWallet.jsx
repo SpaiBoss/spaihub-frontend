@@ -6,11 +6,14 @@ import api from '../../services/api';
 import { Modal, Pagination, StatusBadge, Button, Input, Skeleton, EmptyState } from '../../components/ui';
 import { detectCameroonOperator, paymentMethodForOperator } from '../../utils/phone';
 import { useContributorAuth } from '../../context/ContributorAuthContext';
+import { Link } from 'react-router-dom';
+import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function ContributorWallet() {
   const { t } = useTranslation('contributor');
   const { t: tc } = useTranslation('common');
   const { contributor } = useContributorAuth();
+  const totpEnabled = Boolean(contributor?.totpEnabled);
   const [wallet, setWallet] = useState(null);
   const [pagination, setPagination] = useState({ page: 1, limit: 20, total: 0, totalPages: 1 });
   const [page, setPage] = useState(1);
@@ -22,6 +25,7 @@ export default function ContributorWallet() {
     amountXaf: '',
     phoneNumber: contributor?.momoPhone || '',
     method: 'MTN_MOMO',
+    totpCode: '',
   });
   const idempotencyKeyRef = useRef(null);
 
@@ -63,12 +67,14 @@ export default function ContributorWallet() {
           amountXaf: Number(form.amountXaf),
           phoneNumber: form.phoneNumber,
           method: form.method,
+          totpCode: form.totpCode || undefined,
+          ...totpRequestBody(form.totpCode),
         },
         { headers: { 'Idempotency-Key': idempotencyKeyRef.current } }
       );
       toast.success(data.pendingAdminRetry ? data.message : t('wallet.sent'));
       setShowWithdraw(false);
-      setForm({ amountXaf: '', phoneNumber: form.phoneNumber, method: 'MTN_MOMO' });
+      setForm({ amountXaf: '', phoneNumber: form.phoneNumber, method: 'MTN_MOMO', totpCode: '' });
       idempotencyKeyRef.current = null;
       loadWallet(page);
     } catch (err) {
@@ -79,7 +85,7 @@ export default function ContributorWallet() {
         loadWallet(page);
         return;
       }
-      toast.error(data?.error || t('wallet.failed'));
+      toast.error(totpToastMessage(err, tc) || data?.error || t('wallet.failed'));
     } finally {
       setSubmitting(false);
     }
@@ -104,6 +110,14 @@ export default function ContributorWallet() {
         <Button onClick={openWithdrawModal} className="mt-4">
           {t('wallet.withdraw')}
         </Button>
+        {!totpEnabled && (
+          <p className="mt-3 text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+            {tc('totp.required')}{' '}
+            <Link to="/contributor/settings" className="font-medium text-brand hover:underline">
+              {tc('totp.openSettings')}
+            </Link>
+          </p>
+        )}
       </div>
 
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto">
@@ -174,13 +188,31 @@ export default function ContributorWallet() {
             required
             disabled={submitting}
           />
+          {!totpEnabled ? (
+            <p className="text-sm text-amber-800">
+              {t('wallet.totpNeeded')}{' '}
+              <Link to="/contributor/settings" className="text-brand font-medium hover:underline">
+                {tc('totp.openSettings')}
+              </Link>
+            </p>
+          ) : (
+            <Input
+              label={tc('totp.code')}
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              value={form.totpCode}
+              onChange={(e) => setForm({ ...form, totpCode: e.target.value.replace(/[^0-9A-Za-z]/g, '').slice(0, 16) })}
+              required
+              disabled={submitting}
+            />
+          )}
           {submitting && (
             <div className="flex items-center justify-center gap-2 text-sm text-navy/60 py-2">
               <Loader className="w-4 h-4 animate-spin text-brand" />
               {t('wallet.processing')}
             </div>
           )}
-          <Button type="submit" className="w-full" disabled={submitting}>
+          <Button type="submit" className="w-full" disabled={submitting || !totpEnabled}>
             {submitting ? t('wallet.processing') : t('wallet.submit')}
           </Button>
         </form>

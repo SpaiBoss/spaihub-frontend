@@ -52,7 +52,8 @@
     "phoneLabel": "Phone Number",
     "phonePh": "6XXXXXXXX",
     "processing": "Processing…",
-    "submit": "Submit withdrawal"
+    "submit": "Submit withdrawal",
+    "totpNeeded": "Turn on Authenticator in Settings before you can withdraw."
   },
   "settings": {
     "title": "Settings",

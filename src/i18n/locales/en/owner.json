@@ -330,7 +330,8 @@
     "autoNote": "Withdrawals are sent automatically to your MoMo number via Campay.",
     "sending": "Sending withdrawal to your MoMo — please wait…",
     "processing": "Processing withdrawal…",
-    "submit": "Submit Withdrawal"
+    "submit": "Submit Withdrawal",
+    "totpNeeded": "Turn on Authenticator in Settings before you can withdraw."
   },
   "settings": {
     "account": "Account",
@@ -352,7 +353,8 @@
     "passwordUpdated": "Password updated",
     "passwordTooShort": "New password must be at least 8 characters",
     "passwordMismatch": "New passwords do not match",
-    "passwordFailed": "Failed to change password"
+    "passwordFailed": "Failed to change password",
+    "totpForPassword": "Authenticator code (required to change password)"
   },
   "branding": {
     "title": "Portal branding",

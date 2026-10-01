@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { useContributorAuth } from '../../context/ContributorAuthContext';
 import { Button, Input, Skeleton, Card } from '../../components/ui';
+import TotpSettingsCard from '../../components/TotpSettingsCard';
 
 export default function ContributorSettings() {
   const { t } = useTranslation('contributor');
@@ -59,6 +60,11 @@ export default function ContributorSettings() {
           </Button>
         </form>
       </Card>
+      <TotpSettingsCard
+        apiBase="/api/contributor/security"
+        totpEnabled={Boolean(contributor?.totpEnabled)}
+        onChanged={() => refreshProfile()}
+      />
     </div>
   );
 }

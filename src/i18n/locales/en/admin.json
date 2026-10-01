@@ -1,6 +1,7 @@
 {
   "badge": "Admin",
   "signOut": "Sign out",
+  "securityHint": "Authenticator app for payout actions. Any TOTP app works.",
   "contrib": "Contrib.",
   "nav": {
     "overview": "Overview",
@@ -14,7 +15,8 @@
     "wd": "W/D",
     "people": "People",
     "links": "Links",
-    "payouts": "Payouts"
+    "payouts": "Payouts",
+    "security": "Security"
   },
   "yes": "Yes",
   "no": "No",

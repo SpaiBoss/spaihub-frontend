@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import AuthLayout, { AuthLink } from '../../components/AuthLayout.jsx';
 import { Button, Input } from '../../components/ui';
 import { useLocale } from '../../i18n/useLocale';
+import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function Login() {
   const { t } = useTranslation('auth');
@@ -14,6 +15,8 @@ export default function Login() {
   const { lang } = useLocale();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [totpCode, setTotpCode] = useState('');
+  const [preAuthToken, setPreAuthToken] = useState(null);
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [showResend, setShowResend] = useState(false);
@@ -29,6 +32,10 @@ export default function Login() {
     setLoading(true);
     try {
       const { data } = await api.post('/api/auth/login', { email, password, preferredLocale: lang });
+      if (data.needsTotp) {
+        setPreAuthToken(data.preAuthToken);
+        return;
+      }
       login(data.token, data.owner);
       toast.success(t('login.success'));
       navigate('/dashboard');
@@ -36,6 +43,21 @@ export default function Login() {
       const msg = err.response?.data?.error || te('errors.loginFailed');
       toast.error(msg);
       setShowResend(/not active|verify your email|non actif|e-mail/i.test(msg));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleTotp(e) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const { data } = await api.post('/api/auth/login/totp', { preAuthToken, ...totpRequestBody(totpCode) });
+      login(data.token, data.owner);
+      toast.success(t('login.success'));
+      navigate('/dashboard');
+    } catch (err) {
+      toast.error(totpToastMessage(err, te) || err.response?.data?.error || te('errors.loginFailed'));
     } finally {
       setLoading(false);
     }
@@ -58,7 +80,22 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout title={t('login.title')} subtitle={t('login.subtitle')}>
+    <AuthLayout title={preAuthToken ? t('login.totpTitle') : t('login.title')} subtitle={preAuthToken ? t('login.totpHint') : t('login.subtitle')}>
+      {preAuthToken ? (
+        <form onSubmit={handleTotp} className="space-y-5">
+          <Input
+            label={t('login.totpTitle')}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            value={totpCode}
+            onChange={(e) => setTotpCode(e.target.value.replace(/[^0-9A-Za-z]/g, '').slice(0, 16))}
+            required
+          />
+          <Button type="submit" disabled={loading || totpCode.length < 6} className="w-full py-3" size="lg">
+            {loading ? t('login.submitting') : t('login.totpSubmit')}
+          </Button>
+        </form>
+      ) : (
       <form onSubmit={handleSubmit} className="space-y-5">
         <Input
           label={t('login.email')}
@@ -98,6 +135,7 @@ export default function Login() {
           {t('login.noAccount')} <AuthLink to="/register">{t('login.createOne')}</AuthLink>
         </p>
       </form>
+      )}
     </AuthLayout>
   );
 }

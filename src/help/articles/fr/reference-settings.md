@@ -6,10 +6,10 @@ description: "Paramètres propriétaire : compte, mot de passe, marque du portai
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-settings", "branding", "password"]
-buttons: ["Enregistrer le nom", "Changer le mot de passe", "Téléverser une image", "Retirer", "Enregistrer la marque"]
+buttons: ["Enregistrer le nom", "Changer le mot de passe", "Téléverser une image", "Retirer", "Enregistrer la marque", "Activer l’authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.branding", "own.tut.account"]
-updatedAt: 2026-09-16
+related: ["own.tut.branding", "own.tut.account", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 11
 ---
 
@@ -17,11 +17,12 @@ minutes: 11
 
 **Paramètres** est votre compte propriétaire plus ce que les invités voient sur le portail captif. Ouvrez **Paramètres** dans la barre latérale (sur téléphone vous pouvez passer par le menu latéral ; ce n’est pas dans la barre du bas à cinq icônes). Titre **Paramètres**. Sous-titre **Compte et marque du portail.**
 
-Cette page a trois cartes aujourd’hui :
+Cette page a quatre cartes aujourd’hui :
 
 1. **Compte** — e-mail, statut, **Nom affiché**
 2. **Changer le mot de passe**
-3. **Marque du portail** plus un **Aperçu** en direct
+3. **Application authenticator**
+4. **Marque du portail** plus un **Aperçu** en direct
 
 **Cette version n’a pas de cloche ni de préférences de notification.** Il n’y a pas de cloche dans l’en-tête, pas d’onglet « alertes », et pas de liste d’opt-in e-mail/SMS sur Paramètres. Quand les notifications arriveront, cet article devra être mis à jour dans le **même changement** que l’UI — l’Aide reste la source de vérité de ce qui est à l’écran.
 
@@ -73,6 +74,19 @@ Indication **Au moins 8 caractères**.
 Toasts : **Mot de passe mis à jour**, **Le nouveau mot de passe doit contenir au moins 8 caractères**, **Les nouveaux mots de passe ne correspondent pas**, **Impossible de changer le mot de passe**.
 
 Après succès les trois champs se vident. Il n’y a pas de « mot de passe oublié » sur cette page connectée ; ce flux est l’écran de connexion **Mot de passe oublié ?**
+
+Si **Application authenticator** est déjà active, ce formulaire demande aussi **Code authenticator**. Une session volée ne peut pas tourner le mot de passe sans le téléphone (ou un code de secours).
+
+### Carte **Application authenticator**
+
+Titre **Application authenticator**. Aide : scannez un QR avec Google Authenticator, Authy ou une appli similaire. Obligatoire avant les retraits.
+
+- **Mot de passe actuel** puis **Activer l’authenticator**
+- Scanner le QR (ou saisir le secret), **Code authenticator**, **Confirmer l’authenticator**
+- Codes de secours une fois — **Copier les codes de secours**, puis **J’ai enregistré les codes de secours**
+- Une fois actif : **Nouveaux codes de secours**, **Désactiver l’authenticator**
+
+Tutoriel : [Activer une appli authenticator](/fr/help/authenticator-withdraw). Ce n’est pas une connexion Google et ce n’est pas un SMS.
 
 ### **Marque du portail**
 

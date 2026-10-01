@@ -8,8 +8,8 @@ section: pro-tips
 intents: ["withdrawal queued", "queued not failed", "Submit Withdrawal"]
 buttons: ["Withdraw", "Submit Withdrawal", "Submit withdrawal"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.withdraw", "con.tut.withdraw"]
-updatedAt: 2026-09-16
+related: ["own.tut.withdraw", "con.tut.withdraw", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 5
 ---
 
@@ -43,9 +43,9 @@ Network dips in Douala do this often at 18h. The request is in **Withdrawal Hist
 
 ## What you see
 
-Owner **Wallet** → **Withdraw** → amount in XAF, Cameroon number, **MTN MoMo** or **Orange Money** → **Submit Withdrawal**. Sending copy: **Sending withdrawal to your MoMo — please wait…**
+Owner **Wallet** → **Withdraw** → amount in XAF, Cameroon number, **MTN MoMo** or **Orange Money**, **Authenticator code** → **Submit Withdrawal**. Sending copy: **Sending withdrawal to your MoMo — please wait…**
 
-Contributor **Wallet** → **Withdraw** → **Amount (XAF)**, **Phone Number** → **Submit withdrawal**.
+Contributor **Wallet** → **Withdraw** → **Amount (XAF)**, **Phone Number**, **Authenticator code** → **Submit withdrawal**.
 
 **Withdrawal History** (owner) or **Withdrawal history** (contributor) lists requests. Queued/pending rows are not empty failures. **Withdrawal failed** is the actual failure toast.
 

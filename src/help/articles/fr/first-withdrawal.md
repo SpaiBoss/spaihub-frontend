@@ -6,10 +6,10 @@ description: "Sors le crédit portefeuille propriétaire vers MTN MoMo ou Orange
 role: ["owner"]
 section: tutorials
 intents: ["withdraw", "wallet", "momo", "payout", "orange money"]
-buttons: ["Retirer vers MoMo", "Valider le retrait"]
+buttons: ["Retirer vers MoMo", "Valider le retrait", "Activer l’authenticator", "Code authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["tip.withdraw-queued", "tip.contributor-reserve"]
-updatedAt: 2026-09-16
+related: ["tip.withdraw-queued", "tip.contributor-reserve", "own.tut.authenticator"]
+updatedAt: 2026-10-01
 minutes: 10
 ---
 
@@ -31,6 +31,7 @@ La page montre **Historique des retraits** — date, montant, statut — pas un 
 - Un numéro camerounais qui peut recevoir l’opérateur que tu choisis. L’opérateur détecté doit coller au portefeuille qui sonne vraiment.
 - **Disponible au retrait** ≥ 100 XAF. Si le total a l’air gros mais le disponible est petit, lis la ligne **Réservé aux contributeurs**.
 - Dix minutes calmes. Le double-tap, c’est comme ça que tu te disputes avec toi-même.
+- Application **authenticator** déjà active dans **Paramètres**. Si **Portefeuille** dit de l’activer d’abord, finis [Activer une appli authenticator](/fr/help/authenticator-withdraw) avant ce job. **Valider le retrait** reste désactivé jusque-là.
 
 Il n’y a pas de cloche de notification dans **Paramètres** pour « payout fait ». Regarde **Historique des retraits** et le SMS MoMo. Si tu viens d’un weekend chargé en bons, lis la note de commission deux fois avant d’accuser la page de vol.
 
@@ -41,7 +42,7 @@ Il n’y a pas de cloche de notification dans **Paramètres** pour « payout fai
 1. Ouvre **Portefeuille** (raccourci téléphone : **Caisse**).
 2. Lis **Disponible au retrait**, **Total portefeuille**, et **Réservé aux contributeurs**. La note de commission sur la page : les ventes MoMo créditent après la commission plateforme ; les bons vendus hors ligne n’ajoutent pas de solde portefeuille.
 3. Appuie sur **Retirer vers MoMo** (tu peux aussi voir **Retirer** selon la mise en page). Titre **Demander un retrait**.
-4. **Montant (XAF)** — au moins 100, au plus le disponible. **Numéro MoMo**. **Méthode** : **MTN MoMo** ou **Orange Money**. L’opérateur détecté doit avoir du sens.
+4. **Montant (XAF)** — au moins 100, au plus le disponible. **Numéro MoMo**. **Méthode** : **MTN MoMo** ou **Orange Money**. L’opérateur détecté doit avoir du sens. **Code authenticator** — six chiffres de l’appli (ou un code de secours inutilisé si le téléphone a disparu).
 5. Appuie sur **Valider le retrait** une fois. Attends **Envoi du retrait vers votre MoMo — veuillez patienter…** / **Traitement du retrait…**.
 6. Lis le toast résultat. **Retrait envoyé vers votre MoMo** veut dire que Campay a payé. **Retrait en file. Un admin terminera le transfert MoMo sous peu.** (ou **Retrait mis en file de traitement**) veut dire qu’un humain le finira. Ne soumets pas encore pour le même montant.
 

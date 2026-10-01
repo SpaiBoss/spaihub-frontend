@@ -7,6 +7,7 @@ import { useContributorAuth } from '../../context/ContributorAuthContext';
 import AuthLayout, { AuthLink } from '../../components/AuthLayout';
 import { Button, Input } from '../../components/ui';
 import { useLocale } from '../../i18n/useLocale';
+import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function ContributorLogin() {
   const { t } = useTranslation('auth');
@@ -14,6 +15,8 @@ export default function ContributorLogin() {
   const { lang } = useLocale();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [totpCode, setTotpCode] = useState('');
+  const [preAuthToken, setPreAuthToken] = useState(null);
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [showResend, setShowResend] = useState(false);
@@ -33,6 +36,10 @@ export default function ContributorLogin() {
         password,
         preferredLocale: lang,
       });
+      if (data.needsTotp) {
+        setPreAuthToken(data.preAuthToken);
+        return;
+      }
       login(data.token, data.contributor);
       toast.success(t('login.success'));
       navigate('/contributor');
@@ -40,6 +47,21 @@ export default function ContributorLogin() {
       const msg = err.response?.data?.error || tc('errors.loginFailed');
       toast.error(msg);
       setShowResend(err.response?.data?.code === 'EMAIL_UNVERIFIED' || /verify your email|e-mail/i.test(msg));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleTotp(e) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const { data } = await api.post('/api/contributor/auth/login/totp', { preAuthToken, ...totpRequestBody(totpCode) });
+      login(data.token, data.contributor);
+      toast.success(t('login.success'));
+      navigate('/contributor');
+    } catch (err) {
+      toast.error(totpToastMessage(err, tc) || err.response?.data?.error || tc('errors.loginFailed'));
     } finally {
       setLoading(false);
     }
@@ -62,7 +84,22 @@ export default function ContributorLogin() {
   }
 
   return (
-    <AuthLayout title={t('contributor.loginTitle')} subtitle={t('contributor.loginSubtitle')}>
+    <AuthLayout title={preAuthToken ? t('login.totpTitle') : t('contributor.loginTitle')} subtitle={preAuthToken ? t('login.totpHint') : t('contributor.loginSubtitle')}>
+      {preAuthToken ? (
+        <form onSubmit={handleTotp} className="space-y-5">
+          <Input
+            label={t('login.totpTitle')}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            value={totpCode}
+            onChange={(e) => setTotpCode(e.target.value.replace(/[^0-9A-Za-z]/g, '').slice(0, 16))}
+            required
+          />
+          <Button type="submit" disabled={loading || totpCode.length < 6} className="w-full">
+            {loading ? t('login.submitting') : t('login.totpSubmit')}
+          </Button>
+        </form>
+      ) : (
       <form onSubmit={handleSubmit} className="space-y-5">
         <Input label={t('login.email')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <Input
@@ -95,6 +132,7 @@ export default function ContributorLogin() {
           {t('contributor.ownerHint')} <Link to="/login" className="text-brand hover:underline">{t('contributor.ownerSignIn')}</Link>
         </p>
       </form>
+      )}
     </AuthLayout>
   );
 }

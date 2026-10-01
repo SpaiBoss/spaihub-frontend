@@ -6,17 +6,20 @@ import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import { Card, Button, Input, StatusBadge } from '../../components/ui';
 import PortalBrandingSettings from '../../components/PortalBrandingSettings';
+import TotpSettingsCard from '../../components/TotpSettingsCard';
+import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function Settings() {
   const { t } = useTranslation('owner');
   const { t: tc } = useTranslation('common');
-  const { currentOwner, updateOwner } = useAuth();
+  const { currentOwner, updateOwner, refreshProfile } = useAuth();
   const [name, setName] = useState(currentOwner?.name || '');
   const [savingName, setSavingName] = useState(false);
   const [passwordForm, setPasswordForm] = useState({
     currentPassword: '',
     newPassword: '',
     confirm: '',
+    totpCode: '',
   });
   const [changingPassword, setChangingPassword] = useState(false);
 
@@ -57,11 +60,12 @@ export default function Settings() {
       await api.post('/api/owner/change-password', {
         currentPassword: passwordForm.currentPassword,
         newPassword: passwordForm.newPassword,
+        ...totpRequestBody(passwordForm.totpCode),
       });
       toast.success(t('settings.passwordUpdated'));
-      setPasswordForm({ currentPassword: '', newPassword: '', confirm: '' });
+      setPasswordForm({ currentPassword: '', newPassword: '', confirm: '', totpCode: '' });
     } catch (err) {
-      toast.error(err.response?.data?.error || t('settings.passwordFailed'));
+      toast.error(totpToastMessage(err, tc) || err.response?.data?.error || t('settings.passwordFailed'));
     } finally {
       setChangingPassword(false);
     }
@@ -135,11 +139,26 @@ export default function Settings() {
             onChange={(e) => setPasswordForm({ ...passwordForm, confirm: e.target.value })}
             required
           />
+          {currentOwner?.totpEnabled && (
+            <Input
+              label={t('settings.totpForPassword')}
+              inputMode="numeric"
+              value={passwordForm.totpCode}
+              onChange={(e) => setPasswordForm({ ...passwordForm, totpCode: e.target.value.replace(/\D/g, '').slice(0, 6) })}
+              required
+            />
+          )}
           <Button type="submit" disabled={changingPassword}>
             {changingPassword ? t('settings.updating') : t('settings.updatePassword')}
           </Button>
         </form>
       </Card>
+
+      <TotpSettingsCard
+        apiBase="/api/owner/security"
+        totpEnabled={Boolean(currentOwner?.totpEnabled)}
+        onChanged={() => refreshProfile?.()}
+      />
 
       <PortalBrandingSettings />
     </div>
