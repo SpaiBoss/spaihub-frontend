@@ -29,15 +29,24 @@ api.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
     const url = error.config?.url || '';
+    const errCode = error.response?.data?.code;
+    const errMsg = String(error.response?.data?.error || '');
+    // Authenticated challenges (wrong password / bad TOTP) also use 401 — do not clear the session.
+    const isSessionAuthFailure =
+      status === 401 &&
+      !String(errCode || '').startsWith('TOTP_') &&
+      /authentication required|invalid or expired token|invalid token|invalid or inactive account/i.test(
+        errMsg || 'authentication required'
+      );
 
-    if (status === 401 && localStorage.getItem('token') && url.startsWith('/api/owner')) {
+    if (isSessionAuthFailure && localStorage.getItem('token') && url.startsWith('/api/owner')) {
       localStorage.removeItem('token');
       if (!window.location.pathname.startsWith('/login')) {
         window.location.href = '/login';
       }
     }
 
-    if (status === 401 && localStorage.getItem('adminToken') && url.startsWith('/api/admin')) {
+    if (isSessionAuthFailure && localStorage.getItem('adminToken') && url.startsWith('/api/admin')) {
       localStorage.removeItem('adminToken');
       if (!window.location.pathname.startsWith('/admin/login')) {
         window.location.href = '/admin/login';
@@ -45,7 +54,7 @@ api.interceptors.response.use(
     }
 
     if (
-      status === 401 &&
+      isSessionAuthFailure &&
       localStorage.getItem('contributorToken') &&
       url.startsWith('/api/contributor') &&
       !url.startsWith('/api/contributor/auth')
