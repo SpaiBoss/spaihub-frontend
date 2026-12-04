@@ -79,7 +79,9 @@ export default function Locations() {
   const [copied, setCopied] = useState(false);
   const [expandLoading, setExpandLoading] = useState(false);
   const [showEditLocation, setShowEditLocation] = useState(false);
+  const [editingLocationId, setEditingLocationId] = useState(null);
   const [editLocForm, setEditLocForm] = useState({ name: '', address: '' });
+  const [savingLocationEdit, setSavingLocationEdit] = useState(false);
   const [sessions, setSessions] = useState([]);
 
   const [locForm, setLocForm] = useState({ name: '', address: '' });
@@ -174,15 +176,31 @@ export default function Locations() {
     }
   }
 
+  function openEditLocation(loc) {
+    setEditingLocationId(loc.id);
+    setEditLocForm({ name: loc.name, address: loc.address });
+    setShowEditLocation(true);
+  }
+
+  function closeEditLocation() {
+    setShowEditLocation(false);
+    setEditingLocationId(null);
+  }
+
   async function updateLocation(e) {
     e.preventDefault();
+    const locationId = editingLocationId ?? expanded;
+    if (!locationId) return;
+    setSavingLocationEdit(true);
     try {
-      const { data } = await api.patch(`/api/owner/locations/${expanded}`, editLocForm);
+      const { data } = await api.patch(`/api/owner/locations/${locationId}`, editLocForm);
       toast.success(t('toast.locUpdated'));
-      setShowEditLocation(false);
-      setLocations((prev) => prev.map((loc) => (loc.id === expanded ? { ...loc, ...data } : loc)));
+      closeEditLocation();
+      setLocations((prev) => prev.map((loc) => (loc.id === locationId ? { ...loc, ...data } : loc)));
     } catch (err) {
       toast.error(err.response?.data?.error || t('toast.locUpdateFailed'));
+    } finally {
+      setSavingLocationEdit(false);
     }
   }
 
@@ -416,7 +434,21 @@ export default function Locations() {
               className="w-full card-body flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-left hover:bg-brand/[0.02] transition-colors"
             >
               <div className="min-w-0">
-                <h3 className="font-semibold text-navy">{loc.name}</h3>
+                <div className="flex items-center gap-2 min-w-0">
+                  <h3 className="font-semibold text-navy truncate">{loc.name}</h3>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openEditLocation(loc);
+                    }}
+                    className="shrink-0 p-2 -m-1 rounded-lg text-navy/45 hover:text-navy hover:bg-gray-100 min-h-[40px] min-w-[40px] inline-flex items-center justify-center"
+                    aria-label={t('locations.editNameAria')}
+                    title={t('locations.edit')}
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                </div>
                 <p className="text-sm text-navy/50 mt-0.5">{loc.address}</p>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-navy/40 font-medium">
                   <span>{t('locations.routersOnline', { online: loc.onlineRouters, total: loc.routerCount })}</span>
@@ -458,7 +490,7 @@ export default function Locations() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setShowEditLocation(true)}
+                    onClick={() => openEditLocation(loc)}
                     className="text-sm text-navy/60 hover:text-navy inline-flex items-center gap-1.5 self-start min-h-[40px]"
                   >
                     <Pencil className="w-3.5 h-3.5" /> {t('locations.edit')}
@@ -829,23 +861,30 @@ export default function Locations() {
       </div>
       )}
 
-      <Modal open={showEditLocation} onClose={() => setShowEditLocation(false)} title={t('locations.editTitle')}>
+      <Modal open={showEditLocation} onClose={closeEditLocation} title={t('locations.editTitle')}>
         <form onSubmit={updateLocation} className="space-y-4">
-          <input
-            placeholder={t('locations.locName')}
-            value={editLocForm.name}
-            onChange={(e) => setEditLocForm({ ...editLocForm, name: e.target.value })}
-            required
-            className="w-full px-3 py-2 border rounded-lg"
-          />
-          <input
-            placeholder={t('locations.address')}
-            value={editLocForm.address}
-            onChange={(e) => setEditLocForm({ ...editLocForm, address: e.target.value })}
-            required
-            className="w-full px-3 py-2 border rounded-lg"
-          />
-          <Button type="submit" className="w-full">{t('locations.saveChanges')}</Button>
+          <label className="block text-sm font-medium text-navy/80">
+            {t('locations.locName')}
+            <input
+              value={editLocForm.name}
+              onChange={(e) => setEditLocForm({ ...editLocForm, name: e.target.value })}
+              required
+              autoFocus
+              className="mt-1 w-full px-3 py-2 border rounded-lg font-normal"
+            />
+          </label>
+          <label className="block text-sm font-medium text-navy/80">
+            {t('locations.address')}
+            <input
+              value={editLocForm.address}
+              onChange={(e) => setEditLocForm({ ...editLocForm, address: e.target.value })}
+              required
+              className="mt-1 w-full px-3 py-2 border rounded-lg font-normal"
+            />
+          </label>
+          <Button type="submit" className="w-full" disabled={savingLocationEdit}>
+            {t('locations.saveChanges')}
+          </Button>
         </form>
       </Modal>
 

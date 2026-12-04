@@ -9,7 +9,7 @@ intents: ["reference", "reference-locations", "router", "package", "chr"]
 buttons: ["Ajouter un site", "Suspendre", "Activer", "Modifier le site", "Ajouter un routeur", "Modifier le routeur", "Script de setup", "Setup CHR", "Prévisualiser le portail", "Retirer", "Ajouter un forfait", "Désactiver", "Expulser", "Enregistrer la politique", "Créer", "Ajouter le CHR et ouvrir l’assistant", "Marque du routeur", "Capacités", "Guide de configuration", "Renouveler le jeton de l’agent", "Renouveler le secret RADIUS"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.location", "own.tut.hex-existing", "own.tut.time-package", "own.ref.sessions", "own.ref.access-policy", "own.ref.router-types", "own.tut.radius", "own.tut.opennds"]
-updatedAt: 2026-11-21
+updatedAt: 2026-12-04
 minutes: 15
 ---
 
@@ -70,7 +70,7 @@ Toast **Site créé**, ou **Impossible de créer le site**. La nouvelle ligne ap
 
 Chaque carte montre :
 
-- **Nom** du site
+- **Nom** du site, avec un crayon pour **Modifier le site** sans développer la ligne
 - **Adresse**
 - **N/M routeurs en ligne**
 - **N sessions actives**

@@ -134,6 +134,7 @@
     "suspend": "Suspend",
     "activate": "Activate",
     "edit": "Edit location",
+    "editNameAria": "Change location name and address",
     "tabRouters": "Routers",
     "tabRoutersShort": "Routers",
     "tabPackages": "Packages",

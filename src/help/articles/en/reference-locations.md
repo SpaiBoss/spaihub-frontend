@@ -9,7 +9,7 @@ intents: ["reference", "reference-locations", "router", "package", "chr"]
 buttons: ["Add Location", "Suspend", "Activate", "Edit location", "Add Router", "Edit router", "Setup script", "Setup CHR", "Preview portal", "Remove", "Add Package", "Deactivate", "Kick", "Save access policy", "Create", "Add CHR & open wizard", "Router brand", "Capabilities", "Setup guide", "Rotate agent token", "Rotate RADIUS secret"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.location", "own.tut.hex-existing", "own.tut.time-package", "own.ref.sessions", "own.ref.access-policy", "own.ref.router-types", "own.tut.radius", "own.tut.opennds"]
-updatedAt: 2026-11-21
+updatedAt: 2026-12-04
 minutes: 15
 ---
 
@@ -70,7 +70,7 @@ Toast **Location created**, or **Failed to create location**. The new row appear
 
 Each card shows:
 
-- Location **name**
+- Location **name**, with a pencil control to **Edit location** without expanding the row
 - **Address**
 - **N/M routers online**
 - **N active sessions**

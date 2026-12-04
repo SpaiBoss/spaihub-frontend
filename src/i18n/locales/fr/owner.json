@@ -134,6 +134,7 @@
     "suspend": "Suspendre",
     "activate": "Activer",
     "edit": "Modifier le site",
+    "editNameAria": "Modifier le nom et l’adresse du site",
     "tabRouters": "Routeurs",
     "tabRoutersShort": "Routeurs",
     "tabPackages": "Forfaits",
