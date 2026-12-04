@@ -102,7 +102,7 @@ Placeholder **Pay with MoMo to get online**. Max 160 characters. Appears under t
 
 ### **Guest support WhatsApp**
 
-Placeholder **677 123 456**. Nine-digit Cameroon mobile (MTN or Orange). Saved on **Save branding**. When set, every captive portal for your account shows **WhatsApp — vouchers & help** under the pay card; the chat opens with the hotspot site name prefilled. Leave blank to hide the button.
+Placeholder **677 123 456**. Nine-digit Cameroon mobile (MTN or Orange). Saved on **Save branding**. When set, every captive portal for your account shows **WhatsApp — vouchers & help** and the full **+237 …** number (guests often cannot tap `wa.me` until they have data). Leave blank to hide the block.
 
 ### **Accent color**
 

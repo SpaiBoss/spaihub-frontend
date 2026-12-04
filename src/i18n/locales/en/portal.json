@@ -81,6 +81,7 @@
   "pkgData": "{{cap}} download · expires in {{duration}}",
   "pkgTime": "{{duration}} browse · Unlimited data",
   "whatsappButton": "WhatsApp — vouchers & help",
+  "whatsappNumberHint": "Link may not work until you have data. Save or dial this number in WhatsApp:",
   "whatsappPrefill": "Hello, I need help with WiFi at {{location}} (voucher or payment).",
   "whatsappPrefillShort": "Hello, I need help with hotspot WiFi (voucher or payment)."
 }

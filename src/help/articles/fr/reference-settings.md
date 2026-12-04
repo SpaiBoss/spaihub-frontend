@@ -102,7 +102,7 @@ Placeholder **Payez avec MoMo pour vous connecter**. Max 160 caractères. Appara
 
 ### **WhatsApp assistance invités**
 
-Placeholder **677 123 456**. Mobile Cameroun à 9 chiffres (MTN ou Orange). Enregistré avec **Enregistrer la marque**. Quand il est renseigné, chaque portail captif du compte affiche **WhatsApp — bons & aide** sous la carte de paiement ; le chat s’ouvre avec le nom du site prérempli. Laissez vide pour masquer le bouton.
+Placeholder **677 123 456**. Mobile Cameroun à 9 chiffres (MTN ou Orange). Enregistré avec **Enregistrer la marque**. Quand il est renseigné, chaque portail captif affiche **WhatsApp — bons & aide** et le numéro **+237 …** en clair (souvent le lien `wa.me` ne s’ouvre pas avant d’avoir des données). Laissez vide pour masquer le bloc.
 
 ### **Couleur d’accent**
 

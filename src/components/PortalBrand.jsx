@@ -11,6 +11,17 @@ function WhatsAppIcon({ className = 'w-5 h-5' }) {
   );
 }
 
+function formatSupportWhatsAppDisplay(digits) {
+  if (digits.startsWith('237') && digits.length === 12) {
+    const local = digits.slice(3);
+    return `+237 ${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`;
+  }
+  if (digits.length > 0) {
+    return `+${digits}`;
+  }
+  return digits;
+}
+
 export function PortalWhatsAppSupport({ phone, locationName }) {
   const { t } = useTranslation('portal');
   const digits = String(phone || '').replace(/\D/g, '');
@@ -22,16 +33,24 @@ export function PortalWhatsAppSupport({ phone, locationName }) {
   const href = whatsappUrl(digits, message);
   if (!href) return null;
 
+  const displayNumber = formatSupportWhatsAppDisplay(digits);
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/35 bg-[#25D366]/10 px-4 py-3 text-sm font-semibold text-[#128C7E] hover:bg-[#25D366]/15 transition-colors min-h-[44px]"
-    >
-      <WhatsAppIcon />
-      {t('whatsappButton')}
-    </a>
+    <div className="mt-4 rounded-xl border border-[#25D366]/35 bg-[#25D366]/10 px-4 py-3 text-center">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex w-full items-center justify-center gap-2 text-sm font-semibold text-[#128C7E] hover:text-[#0d6b5f] transition-colors min-h-[44px]"
+      >
+        <WhatsAppIcon />
+        {t('whatsappButton')}
+      </a>
+      <p className="text-xs text-navy/55 mt-1 leading-snug">{t('whatsappNumberHint')}</p>
+      <p className="font-mono text-lg font-semibold text-navy mt-1.5 tracking-wide tabular-nums">
+        {displayNumber}
+      </p>
+    </div>
   );
 }
 

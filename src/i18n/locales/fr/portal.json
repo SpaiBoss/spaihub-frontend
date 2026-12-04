@@ -81,6 +81,7 @@
   "pkgData": "{{cap}} de téléchargement · expire dans {{duration}}",
   "pkgTime": "{{duration}} de navigation · Data illimitée",
   "whatsappButton": "WhatsApp — bons & aide",
+  "whatsappNumberHint": "Le lien peut ne pas s’ouvrir avant d’avoir des données. Enregistrez ou composez ce numéro sur WhatsApp :",
   "whatsappPrefill": "Bonjour, j’ai besoin d’aide pour le WiFi à {{location}} (bon ou paiement).",
   "whatsappPrefillShort": "Bonjour, j’ai besoin d’aide pour le hotspot WiFi (bon ou paiement)."
 }

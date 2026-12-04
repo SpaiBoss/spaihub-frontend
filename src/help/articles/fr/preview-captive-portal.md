@@ -52,7 +52,7 @@ _Emplacement capture : ligne routeur avec Dernier contact Jamais et Prévisualis
 - Ligne routeur du tableau de bord : nom, statut **Hors ligne** ou jamais vu, actions **Script de setup** (physique) ou **Setup CHR** (CHR), **Prévisualiser le portail**, **Retirer**.
 - Onglet invité : ton **Nom de marque sur le portail** si tu as enregistré la marque, sinon les défauts SpaiHub. Texte d’accueil du genre **Payez en Mobile Money pour vous connecter tout de suite**.
 - **Propulsé par www.spaitrace.com** reste sur la page captive.
-- Après avoir enregistré **WhatsApp assistance invités** sous **Paramètres** → **Marque du portail**, les invités voient **WhatsApp — bons & aide** sous la carte (ouvre WhatsApp avec le nom du site prérempli).
+- Après avoir enregistré **WhatsApp assistance invités** sous **Paramètres** → **Marque du portail**, les invités voient **WhatsApp — bons & aide** sous la carte et le numéro **+237 …** en gros (si le captif HTTP bloque les liens `wa.me`).
 - Si le routeur est **Hors ligne**, **Payer {{amount}} XAF** est bloqué avec **Routeur hors ligne — le Mobile Money est indisponible jusqu’à la reconnexion.** La preview marche encore ; payer non. **Dégradé** avertit que les paiements peuvent tarder.
 
 Sens du statut, pour plus tard : **En ligne** veut dire un heartbeat dans les 2 dernières minutes ; **Dégradé** c’est 2–5 minutes ; **Hors ligne** c’est jamais, ou plus de 5 minutes.
