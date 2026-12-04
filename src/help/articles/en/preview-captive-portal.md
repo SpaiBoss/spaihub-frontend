@@ -6,10 +6,10 @@ description: "Open the same guest WiFi page buyers will see, even while Last see
 role: ["owner"]
 section: tutorials
 intents: ["preview", "portal", "captive portal", "preview portal", "no hardware"]
-buttons: ["Add Router", "Preview portal"]
+buttons: ["Add Router", "Preview portal", "WhatsApp — vouchers & help"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.time-package", "tip.preview-first"]
-updatedAt: 2026-09-17
+updatedAt: 2026-12-04
 minutes: 8
 ---
 
@@ -52,6 +52,7 @@ _Screenshot slot: router row with Last seen Never and Preview portal (staging)._
 - Dashboard router row: name, status **Offline** or never seen, actions **Setup script** (physical) or **Setup CHR** (CHR), **Preview portal**, **Remove**.
 - Guest tab: your **Brand name on the portal** if you saved branding, otherwise SpaiHub defaults. Welcome text such as **Pay with Mobile Money to get online instantly**.
 - **Powered by www.spaitrace.com** stays on the captive page.
+- After you save **Guest support WhatsApp** under **Settings** → **Portal branding**, guests see **WhatsApp — vouchers & help** under the card (opens WhatsApp with the site name prefilled).
 - If the router is **OFFLINE**, MoMo **Pay {{amount}} XAF** is blocked with **Router offline — Mobile Money payments are unavailable until it reconnects.** Preview still works; pay does not. **DEGRADED** warns that payments may be delayed.
 
 Status meaning, for later: **ONLINE** means a heartbeat in the last 2 minutes; **DEGRADED** is 2–5 minutes; **OFFLINE** is never, or more than 5 minutes.

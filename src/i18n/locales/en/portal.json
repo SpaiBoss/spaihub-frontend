@@ -79,5 +79,8 @@
   "uploadSpeed": "{{n}} MB/s upload",
   "upToDevices": "Up to {{n}} devices",
   "pkgData": "{{cap}} download · expires in {{duration}}",
-  "pkgTime": "{{duration}} browse · Unlimited data"
+  "pkgTime": "{{duration}} browse · Unlimited data",
+  "whatsappButton": "WhatsApp — vouchers & help",
+  "whatsappPrefill": "Hello, I need help with WiFi at {{location}} (voucher or payment).",
+  "whatsappPrefillShort": "Hello, I need help with hotspot WiFi (voucher or payment)."
 }

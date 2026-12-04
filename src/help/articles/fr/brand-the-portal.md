@@ -9,7 +9,7 @@ intents: ["branding", "logo", "portal branding", "accent", "welcome text"]
 buttons: ["Enregistrer la marque"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["tip.logo-512", "own.ref.settings"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-04
 minutes: 10
 ---
 
@@ -39,12 +39,13 @@ Les changements de mot de passe sont la même page **Paramètres** (**Mot de pas
 3. Descends jusqu’à **Marque du portail** (**Marque du portail captif**). Sous-titre : ce que voient les abonnés ; laisse vide pour les valeurs SpaiHub.
 4. **Nom de marque sur le portail** — ex. `Mbingfibieh WiFi` ou `Akwa Corridor`. C’est ce que les tickets et l’en-tête invité doivent dire.
 5. **Texte d’accueil** / **Message d’accueil** — une ligne honnête. Ne promets pas de Go restants sur les plans au temps.
-6. **Couleur d’accent** — choisis quelque chose qui laisse **Payer {{amount}} XAF** lisible sous le soleil de midi.
-7. **Logo** : **Téléverser une image**. Attends **Logo téléversé**. Si tu le remplaces, l’ancien fichier est parti. Tu peux le retirer (**Logo retiré**).
-8. Laisse **Afficher le débit montant sur le portail** décoché sauf si tu veux vraiment que les invités voient **N Mo/s en envoi** sur les forfaits.
-9. Laisse le crédit Propulsé par comme il est (toujours affiché).
-10. Appuie sur **Enregistrer la marque**. Toast **Marque du portail enregistrée**.
-11. **Sites** → routeur → **Prévisualiser le portail**. Confirme en-tête, accueil, logo, **Payer en MoMo**, **J’ai un bon**, et la ligne Propulsé par.
+6. **WhatsApp assistance invités** — ton numéro boutique (9 chiffres). Les invités appuient sur **WhatsApp — bons & aide** sur le portail. Laisse vide pour masquer.
+7. **Couleur d’accent** — choisis quelque chose qui laisse **Payer {{amount}} XAF** lisible sous le soleil de midi.
+8. **Logo** : **Téléverser une image**. Attends **Logo téléversé**. Si tu le remplaces, l’ancien fichier est parti. Tu peux le retirer (**Logo retiré**).
+9. Laisse **Afficher le débit montant sur le portail** décoché sauf si tu veux vraiment que les invités voient **N Mo/s en envoi** sur les forfaits.
+10. Laisse le crédit Propulsé par comme il est (toujours affiché).
+11. Appuie sur **Enregistrer la marque**. Toast **Marque du portail enregistrée**.
+12. **Sites** → routeur → **Prévisualiser le portail**. Confirme en-tête, accueil, logo, **Payer en MoMo**, **J’ai un bon**, WhatsApp optionnel, et la ligne Propulsé par.
 
 Imprime un PDF de bon d’échantillon si tu vends papier : l’aperçu de marque sur **Imprimer PDF** suit cet enregistrement.
 

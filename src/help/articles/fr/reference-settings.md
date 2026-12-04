@@ -9,7 +9,7 @@ intents: ["reference", "reference-settings", "branding", "password"]
 buttons: ["Enregistrer le nom", "Changer le mot de passe", "Téléverser une image", "Retirer", "Enregistrer la marque", "Activer l’authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.branding", "own.tut.account", "own.tut.authenticator"]
-updatedAt: 2026-10-01
+updatedAt: 2026-12-04
 minutes: 11
 ---
 
@@ -99,6 +99,10 @@ Placeholder **ex. Mbingfibieh WiFi**. C’est le grand nom sur l’en-tête du p
 ### **Message d’accueil**
 
 Placeholder **Payez avec MoMo pour vous connecter**. Max 160 caractères. Apparaît sous le nom du site sur la page invité. Défaut si vide : **Payez avec Mobile Money pour vous connecter**.
+
+### **WhatsApp assistance invités**
+
+Placeholder **677 123 456**. Mobile Cameroun à 9 chiffres (MTN ou Orange). Enregistré avec **Enregistrer la marque**. Quand il est renseigné, chaque portail captif du compte affiche **WhatsApp — bons & aide** sous la carte de paiement ; le chat s’ouvre avec le nom du site prérempli. Laissez vide pour masquer le bouton.
 
 ### **Couleur d’accent**
 

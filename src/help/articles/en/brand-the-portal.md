@@ -9,7 +9,7 @@ intents: ["branding", "logo", "portal branding", "accent", "welcome text"]
 buttons: ["Save branding"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["tip.logo-512", "own.ref.settings"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-04
 minutes: 10
 ---
 
@@ -39,12 +39,13 @@ Password changes are the same **Settings** page (**Current password**, **New pas
 3. Scroll to **Portal branding** (**Captive portal branding**). Subtitle: what subscribers see; leave blank for SpaiHub defaults.
 4. **Brand name on the portal** — e.g. `Mbingfibieh WiFi` or `Akwa Corridor`. This is what tickets and the guest header should say.
 5. **Welcome text** / **Welcome message** — one honest line. Do not promise leftover GB on time plans.
-6. **Accent color** — pick something that still lets **Pay {{amount}} XAF** stay readable at noon glare.
-7. **Logo**: **Upload image**. Wait for **Logo uploaded**. If you replace it, the old file is gone. You can remove it (**Logo removed**).
-8. Leave **Show upload speed on the portal** unchecked unless you really want guests to see **N MB/s upload** on packages.
-9. Leave the Powered-by credit as it is (always shown).
-10. Tap **Save branding**. Toast **Portal branding saved**.
-11. **Locations** → router → **Preview portal**. Confirm header, welcome, logo, **Pay with MoMo**, **I have a voucher**, and the Powered-by line.
+6. **Guest support WhatsApp** — your shop number (9 digits). Guests tap **WhatsApp — vouchers & help** on the portal. Leave blank to hide it.
+7. **Accent color** — pick something that still lets **Pay {{amount}} XAF** stay readable at noon glare.
+8. **Logo**: **Upload image**. Wait for **Logo uploaded**. If you replace it, the old file is gone. You can remove it (**Logo removed**).
+9. Leave **Show upload speed on the portal** unchecked unless you really want guests to see **N MB/s upload** on packages.
+10. Leave the Powered-by credit as it is (always shown).
+11. Tap **Save branding**. Toast **Portal branding saved**.
+12. **Locations** → router → **Preview portal**. Confirm header, welcome, logo, **Pay with MoMo**, **I have a voucher**, optional WhatsApp help, and the Powered-by line.
 
 Print a sample voucher PDF if you sell paper: branding preview on **Print PDF** follows this save.
 

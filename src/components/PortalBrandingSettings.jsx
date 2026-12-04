@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import api from '../services/api';
 import { resolveMediaUrl } from '../utils/mediaUrl';
 import { Button, Card, Input } from './ui';
-import PortalBrand, { PortalCredit } from './PortalBrand';
+import PortalBrand, { PortalCredit, PortalWhatsAppSupport } from './PortalBrand';
 
 const DEFAULT_ACCENT = '#0F766E';
 
@@ -16,7 +16,15 @@ const DEFAULT_FORM = {
   portalWelcomeText: '',
   showPlatformCredit: true,
   portalShowUploadSpeed: false,
+  portalSupportWhatsApp: '',
 };
+
+function supportWhatsAppLocalDigits(stored) {
+  if (!stored) return '';
+  const digits = String(stored).replace(/\D/g, '');
+  if (digits.startsWith('237') && digits.length === 12) return digits.slice(3);
+  return digits;
+}
 
 export default function PortalBrandingSettings() {
   const { t } = useTranslation('owner');
@@ -40,6 +48,7 @@ export default function PortalBrandingSettings() {
           portalWelcomeText: data.portalWelcomeText || '',
           showPlatformCredit: data.showPlatformCredit !== false,
           portalShowUploadSpeed: data.portalShowUploadSpeed === true,
+          portalSupportWhatsApp: supportWhatsAppLocalDigits(data.portalSupportWhatsApp),
         });
         setResolved(data.resolved);
       })
@@ -117,6 +126,11 @@ export default function PortalBrandingSettings() {
     ? `${previewBranding.logoUrl}${previewBranding.logoUrl.includes('?') ? '&' : '?'}v=${logoPreviewKey}`
     : null;
 
+  const previewSupportPhone =
+    form.portalSupportWhatsApp.length === 9
+      ? `237${form.portalSupportWhatsApp}`
+      : resolved?.supportWhatsApp;
+
   if (loading) {
     return <div className="animate-pulse bg-gray-200/80 rounded-lg h-64" />;
   }
@@ -145,6 +159,22 @@ export default function PortalBrandingSettings() {
             value={form.portalWelcomeText}
             onChange={(e) => setForm({ ...form, portalWelcomeText: e.target.value.slice(0, 160) })}
           />
+
+          <div>
+            <Input
+              label={t('branding.supportWhatsApp')}
+              placeholder={t('branding.supportWhatsAppPh')}
+              value={form.portalSupportWhatsApp}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  portalSupportWhatsApp: e.target.value.replace(/\D/g, '').slice(0, 9),
+                })
+              }
+              inputMode="tel"
+            />
+            <p className="text-xs text-navy/50 mt-1">{t('branding.supportWhatsAppHint')}</p>
+          </div>
 
           <div>
             <label className="label-field">{t('branding.accent')}</label>
@@ -268,6 +298,10 @@ export default function PortalBrandingSettings() {
             </div>
           </div>
         </div>
+        <PortalWhatsAppSupport
+          phone={previewSupportPhone}
+          locationName={t('branding.sampleLocation')}
+        />
         <PortalCredit />
       </Card>
     </div>

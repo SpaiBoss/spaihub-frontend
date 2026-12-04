@@ -5,7 +5,7 @@ import { CheckCircle, Loader, Clock, Ticket, KeyRound, LogOut } from 'lucide-rea
 import api from '../../services/api';
 import { getPortalDeviceId, getPortalSubscriberPhone, savePortalSubscriberPhone, clearPortalSubscriberPhone } from '../../utils/portalDevice';
 import { savePendingPayment, loadPendingPayment, clearPendingPayment } from '../../utils/portalPayment';
-import PortalBrand, { PortalCredit } from '../../components/PortalBrand';
+import PortalBrand, { PortalCredit, PortalWhatsAppSupport } from '../../components/PortalBrand';
 import LanguageToggle from '../../components/LanguageToggle';
 
 function detectOperator(phone) {
@@ -148,7 +148,7 @@ function Countdown({ endTime, onExpired }) {
   return <span className="font-mono font-semibold">{remaining}</span>;
 }
 
-function PortalShell({ children, branding }) {
+function PortalShell({ children, branding, supportWhatsApp, locationName }) {
   const headerStyle = branding?.accentColor
     ? { backgroundColor: branding.accentColor }
     : undefined;
@@ -171,6 +171,7 @@ function PortalShell({ children, branding }) {
 
       <main className="relative z-10 mx-auto w-full max-w-md flex-1 px-4 -mt-14 pb-[max(2rem,env(safe-area-inset-bottom))]">
         {children}
+        <PortalWhatsAppSupport phone={supportWhatsApp} locationName={locationName} />
         <PortalCredit />
       </main>
     </div>
@@ -793,10 +794,14 @@ export default function Portal() {
   const welcomeText = branding?.welcomeText || t('welcomeDefault');
   const accentStyle = branding?.accentColor ? { backgroundColor: branding.accentColor } : undefined;
   const familyPlan = (session?.maxSharedDevices ?? 1) > 1;
+  const portalShellProps = {
+    supportWhatsApp: portal?.branding?.supportWhatsApp,
+    locationName: portal?.locationName,
+  };
 
   if (session?.active) {
     return (
-      <PortalShell branding={branding}>
+      <PortalShell branding={branding} {...portalShellProps}>
         <PortalCard className="text-center">
           <CheckCircle className="w-8 h-8 text-signal mx-auto" strokeWidth={1.75} />
           <h1 className="text-xl font-semibold text-navy mt-4">{t('accessReady')}</h1>
@@ -872,7 +877,7 @@ export default function Portal() {
 
   if (waiting) {
     return (
-      <PortalShell branding={branding}>
+      <PortalShell branding={branding} {...portalShellProps}>
         <PortalCard className="text-center py-8">
           <Loader className="w-10 h-10 animate-spin text-brand mx-auto" />
           <h1 className="text-lg font-semibold text-navy mt-5">{t('waitingTitle')}</h1>
@@ -915,7 +920,7 @@ export default function Portal() {
 
   if (!portal?.packages?.length) {
     return (
-      <PortalShell branding={branding}>
+      <PortalShell branding={branding} {...portalShellProps}>
         <PortalCard className="text-center py-10">
           <h1 className="text-lg font-semibold text-navy">{portal?.locationName}</h1>
           <p className="text-navy/55 mt-2 text-sm">
@@ -930,7 +935,7 @@ export default function Portal() {
   const operator = detectOperator(phone);
 
   return (
-    <PortalShell branding={branding}>
+    <PortalShell branding={branding} {...portalShellProps}>
       <PortalCard>
         <div className="text-center mb-6">
           <p className="text-xs font-medium text-navy/45 tracking-wide mb-2">{t('hotspot')}</p>

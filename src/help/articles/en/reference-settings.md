@@ -9,7 +9,7 @@ intents: ["reference", "reference-settings", "branding", "password"]
 buttons: ["Save name", "Update password", "Upload image", "Remove", "Save branding", "Enable authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.branding", "own.tut.account", "own.tut.authenticator"]
-updatedAt: 2026-10-01
+updatedAt: 2026-12-04
 minutes: 11
 ---
 
@@ -99,6 +99,10 @@ Placeholder **e.g. Mbingfibieh WiFi**. This is the large name on the portal head
 ### **Welcome message**
 
 Placeholder **Pay with MoMo to get online**. Max 160 characters. Appears under the location name on the guest page. Default if blank: **Pay with Mobile Money to get online**.
+
+### **Guest support WhatsApp**
+
+Placeholder **677 123 456**. Nine-digit Cameroon mobile (MTN or Orange). Saved on **Save branding**. When set, every captive portal for your account shows **WhatsApp — vouchers & help** under the pay card; the chat opens with the hotspot site name prefilled. Leave blank to hide the button.
 
 ### **Accent color**
 

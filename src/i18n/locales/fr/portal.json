@@ -79,5 +79,8 @@
   "uploadSpeed": "{{n}} Mo/s en envoi",
   "upToDevices": "Jusqu’à {{n}} appareils",
   "pkgData": "{{cap}} de téléchargement · expire dans {{duration}}",
-  "pkgTime": "{{duration}} de navigation · Data illimitée"
+  "pkgTime": "{{duration}} de navigation · Data illimitée",
+  "whatsappButton": "WhatsApp — bons & aide",
+  "whatsappPrefill": "Bonjour, j’ai besoin d’aide pour le WiFi à {{location}} (bon ou paiement).",
+  "whatsappPrefillShort": "Bonjour, j’ai besoin d’aide pour le hotspot WiFi (bon ou paiement)."
 }
