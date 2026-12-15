@@ -41,6 +41,22 @@ export default function AdminOwners() {
     }
   }
 
+  async function setVouchers(id, action) {
+    try {
+      await api.post(`/api/admin/owners/${id}/vouchers`, { action });
+      toast.success(
+        action === 'enable'
+          ? t('owners.vouchersEnabled')
+          : action === 'fine'
+            ? t('owners.vouchersFined')
+            : t('owners.vouchersSuspended')
+      );
+      load(page);
+    } catch (err) {
+      toast.error(err.response?.data?.error || t('owners.vouchersFailed'));
+    }
+  }
+
   async function toggleStatus(id, currentStatus) {
     const newStatus = currentStatus === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
     try {
@@ -74,6 +90,7 @@ export default function AdminOwners() {
                 <th>{t('cols.revenue')}</th>
                 <th>{t('cols.wallet')}</th>
                 <th>{t('cols.joined')}</th>
+                <th>{t('owners.vouchersOn')}</th>
                 <th className="sticky-actions">{t('cols.actions')}</th>
               </tr>
             </thead>
@@ -81,12 +98,12 @@ export default function AdminOwners() {
               {loading ? (
                 [...Array(5)].map((_, i) => (
                   <tr key={i}>
-                    <td colSpan={9}><Skeleton className="h-10 my-1" /></td>
+                    <td colSpan={10}><Skeleton className="h-10 my-1" /></td>
                   </tr>
                 ))
               ) : owners.length === 0 ? (
                 <tr>
-                  <td colSpan={9}>
+                  <td colSpan={10}>
                     <EmptyState title={t('owners.emptyTitle')} description={t('owners.emptyBody')} />
                   </td>
                 </tr>
@@ -101,6 +118,13 @@ export default function AdminOwners() {
                     <td>{o.totalRevenue.toLocaleString()} XAF</td>
                     <td>{o.walletBalance.toLocaleString()} XAF</td>
                     <td>{new Date(o.createdAt).toLocaleDateString()}</td>
+                    <td className="text-xs">
+                      {o.vouchersEnabled
+                        ? t('owners.vouchersOn')
+                        : o.voucherAccessRequestedAt
+                          ? t('owners.vouchersRequested')
+                          : '—'}
+                    </td>
                     <td className="sticky-actions">
                       <div className="flex flex-wrap gap-2">
                         {o.status === 'PENDING' && (
@@ -121,6 +145,19 @@ export default function AdminOwners() {
                             {o.status === 'ACTIVE' ? t('actions.suspend') : t('actions.activate')}
                           </button>
                         )}
+                        {!o.vouchersEnabled && (
+                          <button type="button" className="admin-action-success" onClick={() => setVouchers(o.id, 'enable')}>
+                            {t('owners.enableVouchers')}
+                          </button>
+                        )}
+                        {o.vouchersEnabled && (
+                          <button type="button" className="admin-action-danger" onClick={() => setVouchers(o.id, 'suspend')}>
+                            {t('owners.suspendVouchers')}
+                          </button>
+                        )}
+                        <button type="button" className="admin-action-danger" onClick={() => setVouchers(o.id, 'fine')}>
+                          {t('owners.fineVouchers')}
+                        </button>
                       </div>
                     </td>
                   </tr>

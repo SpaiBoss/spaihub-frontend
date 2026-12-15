@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Retirer vers MoMo", "Valider le retrait", "Code authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-10-01
+updatedAt: 2026-12-15
 minutes: 11
 ---
 
@@ -22,7 +22,7 @@ Cet écran aujourd’hui montre :
 1. Un héros de solde : **Solde disponible** ou **Disponible au retrait**, optionnellement **Total portefeuille** et **Réservé aux contributeurs**, puis **Retirer vers MoMo**, plus une note de commission.
 2. **Historique des retraits** — seulement les lignes de retrait.
 
-Il n’y a **pas de tableau ledger** sur cet écran aujourd’hui. Vous n’y trouverez pas une liste courante de chaque vente MoMo, bon, ou ligne de commission. Les ventes sont sur **Transactions** et **Tableau de bord**. Le cash des bons n’entre jamais dans ce portefeuille.
+Il n’y a **pas de tableau ledger** sur cet écran aujourd’hui. Vous n’y trouverez pas une liste courante de chaque vente MoMo, bon, ou ligne de commission. Les ventes sont sur **Transactions** et **Tableau de bord**. La valeur faciale d’un bon n’entre jamais dans ce portefeuille. La première utilisation du code en prélève le pourcentage de commission.
 
 ## Vocabulaire
 
@@ -34,7 +34,7 @@ Il n’y a **pas de tableau ledger** sur cet écran aujourd’hui. Vous n’y tr
 
 **Réservé aux contributeurs** — XAF que **SpaiHub** retient pour que les contributeurs de liaison montante puissent être payés pour les Go relevés. Vous ne pouvez pas retirer la tranche réservée. L’icône d’aide à côté du montant ouvre [Disponible vs réservé contributeurs](/fr/help/contributor-reserve). Si vous n’avez pas de liaisons contributeurs sur vos sites, vous voyez en général seulement **Solde disponible**.
 
-**Commission plateforme** — pourcentage pris sur les **ventes MoMo réussies** avant crédit. Le pourcentage en vigueur est imprimé sur la page. Le stock de bons n’ajoute pas de solde (vous avez déjà encaissé le cash).
+**Commission plateforme** — pourcentage pris sur les **ventes MoMo réussies** avant crédit, et le même pourcentage pris sur ce portefeuille à la première utilisation d’un code bon. Le pourcentage en vigueur est imprimé sur la page. La valeur faciale n’ajoute pas de solde (vous avez déjà encaissé le cash). Les bons restent désactivés jusqu’à votre demande et l’activation par SpaiHub. La demande prévient qu’un usage malveillant peut entraîner une amende de 10 000 XAF et la suspension. Les appareils supplémentaires sur un même code partagent une seule commission. Le code ne fonctionne pas si le portefeuille ne couvre pas cette commission.
 
 **En file** — Campay n’a pas pu terminer automatiquement ; un opérateur termine le transfert MoMo. C’est un **chemin de succès**, pas une demande ratée.
 
@@ -59,9 +59,9 @@ Ce n’est pas un graphique et pas une liste de ventes.
 
 Sous le bouton :
 
-**Les ventes MoMo créditent votre portefeuille après la commission (X %). Les bons vendus hors ligne n’ajoutent pas de solde.**
+**Les ventes MoMo créditent votre portefeuille après la commission (X %). Un bon utilisé n’ajoute pas son prix. Le même pourcentage est prélevé sur ce portefeuille à la première utilisation du code.**
 
-Le pourcentage est la config publique en vigueur, pas une estimation. Si un invité a payé 500 XAF MoMo, vous ne retirez pas 500. S’ils ont utilisé un bon, ce portefeuille ne bouge pas.
+Le pourcentage est la config publique en vigueur, pas une estimation. Si un invité a payé 500 XAF MoMo, vous ne retirez pas 500. S’il utilise un bon, la valeur faciale reste hors du portefeuille et la commission en sort.
 
 ### **Retirer vers MoMo**
 
@@ -136,7 +136,7 @@ Un montant ou un téléphone invalide revient comme **Retrait impossible** ou la
 
 ### Comment cette page se relie à **Tableau de bord** et **Transactions**
 
-**Solde portefeuille** sur **Tableau de bord** est une carte coup d’œil. Ce n’est pas toujours le même chiffre que **Disponible au retrait** quand une réserve est retenue. **Revenu du jour** inclut la valeur faciale des bons qui **n’atterrit jamais** ici.
+**Solde portefeuille** sur **Tableau de bord** est une carte coup d’œil. Ce n’est pas toujours le même chiffre que **Disponible au retrait** quand une réserve est retenue. **Revenu du jour** et **Ce mois** incluent le Mobile Money et la valeur faciale des bons utilisés, avec une répartition sous chaque carte. Cette valeur faciale n’atterrit jamais ici. Le pourcentage de commission du bon, oui.
 
 **Transactions** liste chaque ligne de paiement Campay/bon. C’est le plus proche d’un journal de ventes. **Portefeuille** liste seulement les **paiements sortants**. Si un invité vient de payer 1 000 XAF MoMo, cherchez SUCCESS sur **Transactions** ; cette page ne bouge qu’après que le crédit (moins commission) est déjà dans le portefeuille et que vous (ou un retrait précédent) changez le solde.
 

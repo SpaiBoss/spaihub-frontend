@@ -148,12 +148,13 @@ export function EmptyState({ icon: Icon, title, description, action }) {
   );
 }
 
-export function StatCard({ title, value, icon: Icon, trend, trendLabel = 'vs yesterday', accent = 'brand' }) {
+export function StatCard({ title, value, icon: Icon, trend, trendLabel = 'vs yesterday', accent = 'brand', note }) {
   return (
     <Card className="hover:shadow-card-hover transition-shadow duration-200">
       <div className="min-w-0">
         <p className="text-xs font-medium tracking-wide text-navy/55 uppercase">{title}</p>
         <p className="text-2xl font-semibold text-navy mt-2 tracking-tight tabular-nums">{value}</p>
+        {note && <p className="text-xs text-navy/50 mt-2 leading-snug">{note}</p>}
         {trend !== undefined && (
           <p className={`text-xs font-medium mt-2 ${trend >= 0 ? 'text-signal' : 'text-red-600'}`}>
             {trend >= 0 ? '+' : ''}

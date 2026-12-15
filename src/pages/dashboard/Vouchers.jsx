@@ -7,6 +7,7 @@ import { StatusBadge, Button, Card, EmptyState, Pagination, TableShell } from '.
 import VoucherFormModal from '../../components/VoucherFormModal';
 import VoucherPdfModal from '../../components/VoucherPdfModal';
 import { formatOwnerPackageSummary } from '../../utils/packages';
+import { usePublicConfig } from '../../hooks/usePublicConfig';
 
 const STATUS_OPTIONS = ['', 'UNUSED', 'REDEEMED', 'EXPIRED', 'REVOKED'];
 
@@ -24,6 +25,10 @@ export default function Vouchers() {
   const [branding, setBranding] = useState(null);
   const [filters, setFilters] = useState({ locationId: '', status: '', page: 1 });
   const [syncing, setSyncing] = useState(false);
+  const [access, setAccess] = useState({ vouchersEnabled: false, pending: false });
+  const [confirmWarning, setConfirmWarning] = useState(false);
+  const [requesting, setRequesting] = useState(false);
+  const { platformFeePercent } = usePublicConfig();
 
   async function loadLocations() {
     try {
@@ -66,6 +71,12 @@ export default function Vouchers() {
   useEffect(() => {
     loadLocations();
     api.get('/api/owner/branding').then((res) => setBranding(res.data.resolved)).catch(() => {});
+    api.get('/api/owner/me').then(({ data: me }) => {
+      setAccess({
+        vouchersEnabled: me.vouchersEnabled === true,
+        pending: Boolean(me.voucherAccessRequestedAt) && me.vouchersEnabled !== true,
+      });
+    }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -150,14 +161,56 @@ export default function Vouchers() {
     toast.success(t('vouchers.codeCopied'));
   }
 
-  const emptyAction = (
+  async function requestAccess() {
+    setRequesting(true);
+    try {
+      const { data: result } = await api.post('/api/owner/voucher-access', { confirmed: true });
+      setAccess({ vouchersEnabled: result.vouchersEnabled === true, pending: result.pending === true });
+      toast.success(t('vouchers.requestSent'));
+    } catch (err) {
+      toast.error(err.response?.data?.error || t('vouchers.requestFailed'));
+    } finally {
+      setRequesting(false);
+    }
+  }
+
+  const emptyAction = access.vouchersEnabled ? (
     <Button onClick={() => setShowCreate(true)}>
       <Plus className="w-4 h-4" /> {t('vouchers.generate')}
     </Button>
-  );
+  ) : null;
 
   return (
     <div>
+      {!access.vouchersEnabled && (
+        <Card className="mb-6">
+          <h3 className="font-semibold text-navy">{t('vouchers.requestTitle')}</h3>
+          <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-3">
+            {t('vouchers.warning')}
+          </p>
+          {access.pending ? (
+            <p className="text-sm text-navy/70 mt-3">{t('vouchers.requestPending')}</p>
+          ) : (
+            <label className="mt-4 flex items-start gap-2 text-sm text-navy">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={confirmWarning}
+                onChange={(e) => setConfirmWarning(e.target.checked)}
+              />
+              <span>{t('vouchers.warningConfirm')}</span>
+            </label>
+          )}
+          {!access.pending && (
+            <Button className="mt-4" disabled={!confirmWarning || requesting} onClick={requestAccess}>
+              {requesting ? t('vouchers.requesting') : t('vouchers.requestButton')}
+            </Button>
+          )}
+        </Card>
+      )}
+      {access.vouchersEnabled && (
+        <p className="text-sm text-navy/60 mb-4">{t('vouchers.feeHint', { fee: platformFeePercent })}</p>
+      )}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
           {[
@@ -193,9 +246,12 @@ export default function Vouchers() {
             <option key={s} value={s}>{tc(`status.${s}`)}</option>
           ))}
         </select>
+        {access.vouchersEnabled && (
         <Button onClick={() => setShowCreate(true)} className="gap-2 w-full sm:w-auto min-h-[44px]">
           <Plus className="w-4 h-4" /> {t('vouchers.generate')}
         </Button>
+        )}
+        {access.vouchersEnabled && (
         <Button
           variant="secondary"
           onClick={syncUnusedToRouter}
@@ -206,6 +262,8 @@ export default function Vouchers() {
           <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
           {syncing ? t('vouchers.syncing') : t('vouchers.syncShort')}
         </Button>
+        )}
+        {access.vouchersEnabled && (
         <div className="flex gap-3 w-full sm:w-auto sm:ml-auto">
           <Button variant="secondary" onClick={() => setShowPdfExport(true)} className="gap-2 flex-1 sm:flex-none min-h-[44px]">
             <FileText className="w-4 h-4" /> {t('vouchers.pdfShort')}
@@ -214,6 +272,7 @@ export default function Vouchers() {
             <Download className="w-4 h-4" /> {t('vouchers.csvShort')}
           </Button>
         </div>
+        )}
       </div>
 
       {error && (

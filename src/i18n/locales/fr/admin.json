@@ -106,7 +106,16 @@
     "activateFailed": "Impossible d’activer le propriétaire",
     "statusFailed": "Impossible de mettre à jour le statut",
     "emptyTitle": "Aucun propriétaire",
-    "emptyBody": "Les propriétaires de hotspots inscrits apparaîtront ici."
+    "emptyBody": "Les propriétaires de hotspots inscrits apparaîtront ici.",
+    "vouchersOn": "Bons activés",
+    "vouchersRequested": "Bons demandés",
+    "enableVouchers": "Activer les bons",
+    "suspendVouchers": "Suspendre les bons",
+    "fineVouchers": "Amende 10 000 XAF et suspendre",
+    "vouchersEnabled": "Bons activés",
+    "vouchersSuspended": "Bons suspendus",
+    "vouchersFined": "Amende de 10 000 XAF appliquée et bons suspendus",
+    "vouchersFailed": "Impossible de modifier les bons"
   },
   "locations": {
     "title": "Sites",

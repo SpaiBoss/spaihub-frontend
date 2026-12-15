@@ -11,6 +11,7 @@
   "pin": "PIN",
   "pinPh": "6-digit PIN",
   "redeem": "Redeem voucher",
+  "voucherAskStaff": "This voucher cannot be used right now. Ask the staff.",
   "redeeming": "Redeeming...",
   "phonePh": "6XX XXX XXX",
   "operator": "{{op}} Mobile Money detected",

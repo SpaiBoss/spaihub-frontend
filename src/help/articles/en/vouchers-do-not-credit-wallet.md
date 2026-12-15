@@ -9,7 +9,7 @@ intents: ["vouchers wallet", "cash stock", "MoMo credits wallet"]
 buttons: ["Create vouchers", "Wallet", "Available Balance", "Withdraw"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "own.ref.wallet"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-15
 minutes: 5
 ---
 
@@ -17,7 +17,9 @@ minutes: 5
 
 A **voucher** is a prepaid code **SPAI-XXXX-XXXX** plus a **WiFi PIN**. You generate it under **Vouchers**, print it, sell it for cash (or credit) at the counter.
 
-**Wallet** **Available Balance** is MoMo money SpaiHub can send you via **Withdraw**. Hint on the wallet: MoMo sales credit your wallet after the platform fee. **Voucher stock you sold offline does not add wallet balance.**
+Vouchers stay off until you request them and SpaiHub enables them. The request warns: **Any malicious activity detected around the use of vouchers will lead to a fine of 10,000 XAF plus suspension of vouchers by an admin.**
+
+**Wallet** **Available Balance** is money SpaiHub can send you via **Withdraw**. MoMo sales credit the wallet after the platform fee. A redeemed voucher does **not** add its price. The same percent is taken from the wallet the first time that code is used, on the package price in SpaiHub. If the wallet cannot cover the fee, the code does not work. Phones that share one multi-device code share one fee. A router login is charged from the active-user report the connection script already sends.
 
 **Redeem** is the guest button **Redeem voucher**. That consumes the code and grants Wi‑Fi. It is not a Campay payment and not a wallet top-up.
 
@@ -43,7 +45,7 @@ A second Douala pattern: contributor standing at the shop sees **Wallet** on the
 
 **Transactions** lists portal payments. Voucher redemptions are not MoMo rows that raise Available.
 
-Dashboard **Payment mix** can show voucher vs MoMo *business* volume for your eyes. That still is not cash SpaiHub is holding for **Withdraw**.
+Dashboard **Today's Revenue** and **This Month** include redeemed voucher face value next to Mobile Money, with percents under each card. That face value is still not cash SpaiHub is holding for **Withdraw**. The fee already left the wallet at first use.
 
 ## What to do
 

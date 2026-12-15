@@ -9,7 +9,7 @@ intents: ["csv", "accounting", "reports", "dashboard", "wallet", "transactions"]
 buttons: ["Exporter CSV"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.ref.home", "own.ref.wallet"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-15
 minutes: 10
 ---
 
@@ -32,13 +32,13 @@ Une image claire pour le comptable : instantané tableau de bord, un CSV sur le 
 - Quelques ventes aident. Vide **Pas encore de transactions** / **Aucun revenu sur cette période** c’est honnête le premier jour.
 - Un programme tableur si tu **Exporter CSV**.
 - Sache quel site est lequel. « Tous les sites » va pour une seule boutique ; deux corridors doivent être filtrés.
-- Une idée qui marche de MoMo vs bon. **Répartition des paiements** sur Tableau de bord existe parce que ces deux-là ne sont pas la même histoire cash. MoMo (après commission) peut être retiré. Les bons étaient déjà dans le tiroir.
+- Une idée qui marche de MoMo vs bon. **Revenu du jour** et **Ce mois** additionnent les deux. Sous chaque carte, le Mobile Money et les bons utilisés sont des montants et des pourcentages de cette carte. La commission est une ligne à part : le pourcentage Mobile Money a déjà été retenu au paiement, et le pourcentage d’un bon a été pris sur le portefeuille à la première utilisation. Ces pourcentages ne sont pas une troisième part de la carte. MoMo (après commission) peut être retiré. La valeur faciale était déjà dans le tiroir.
 
 ## Étapes — lire le tableau de bord
 
 1. Ouvre **Tableau de bord**.
 2. Lis les quatre cartes : **Revenu du jour**, **Ce mois**, **Sessions actives**, **Solde portefeuille**. Les comparaisons **vs hier** / **vs mois dernier** peuvent être à zéro.
-3. Graphiques : **Tendance des revenus** (net journalier, 30 derniers jours), **Répartition des paiements** (MoMo vs bons), **Revenu par site**, **Performance des bons** (inutilisés / utilisés / expirés / taux d’utilisation), **Meilleurs forfaits du jour**.
+3. Graphiques : **Tendance des revenus** (ventes journalières, bons utilisés compris, 30 derniers jours), **Répartition des paiements** (MoMo vs bons), **Revenu par site**, **Performance des bons** (inutilisés / utilisés / expirés / taux d’utilisation), **Meilleurs forfaits du jour**.
 4. **État des routeurs** / **Par site**. **Jamais vu** c’est normal sans MikroTik. **En ligne** / **Dégradé** / **Hors ligne** suivent le heartbeat : ≤ 2 min / 2–5 / jamais ou > 5 min.
 5. Si une bannière de script de connexion apparaît (**Mettez à jour le script de connexion du routeur**), finis le script 2 puis **Masquer**. Masquer cache la bannière ; ça ne colle pas le script pour toi.
 
@@ -64,7 +64,7 @@ _Emplacement capture : cartes Tableau de bord et Transactions Exporter CSV (stag
 ## Ce que tu dois voir
 
 - Journée MoMo chargée : aujourd’hui Tableau de bord monte, lignes Transactions **Réussi**, disponible Portefeuille monte (après commission).
-- Journée bons chargée : la répartition Tableau de bord bascule vers les bons, lignes Transactions bons, Portefeuille **ne** monte **pas**.
+- Journée bons chargée : la répartition Tableau de bord bascule vers les bons, Transactions montre la valeur faciale, le Portefeuille **ne** monte **pas** de cette valeur. Le pourcentage de commission quitte le portefeuille à la première utilisation. Les appareils supplémentaires sur le même code ne sont pas facturés à nouveau.
 - Le CSV s’ouvre avec dates et XAF que tu peux donner à un comptable. Vous gardez XAF c’est la part propriétaire, pas le prix affiché invité si une commission s’applique.
 
 ## Si ça échoue

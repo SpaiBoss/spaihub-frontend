@@ -106,7 +106,16 @@
     "activateFailed": "Failed to activate owner",
     "statusFailed": "Failed to update owner status",
     "emptyTitle": "No owners yet",
-    "emptyBody": "Registered hotspot owners will appear here."
+    "emptyBody": "Registered hotspot owners will appear here.",
+    "vouchersOn": "Vouchers on",
+    "vouchersRequested": "Vouchers requested",
+    "enableVouchers": "Enable vouchers",
+    "suspendVouchers": "Suspend vouchers",
+    "fineVouchers": "Fine 10,000 XAF and suspend",
+    "vouchersEnabled": "Vouchers enabled",
+    "vouchersSuspended": "Vouchers suspended",
+    "vouchersFined": "10,000 XAF fine applied and vouchers suspended",
+    "vouchersFailed": "Could not update vouchers"
   },
   "locations": {
     "title": "Locations",

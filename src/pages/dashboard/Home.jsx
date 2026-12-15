@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { Card, EmptyState, Skeleton, StatCard, StatusBadge } from '../../components/ui';
 import AccountingExportBar from '../../components/AccountingExportBar';
+import { usePublicConfig } from '../../hooks/usePublicConfig';
 import {
   ChartTooltip,
   ChartGradientDefs,
@@ -30,6 +31,7 @@ import {
 
 export default function Home() {
   const { t } = useTranslation('owner');
+  const { platformFeePercent } = usePublicConfig();
   const [stats, setStats] = useState(null);
   const [analytics, setAnalytics] = useState(null);
   const [chart, setChart] = useState([]);
@@ -79,6 +81,24 @@ export default function Home() {
         : [],
     [analytics, t]
   );
+
+  function mixNote(mix) {
+    const momo = Number(mix?.momo) || 0;
+    const voucher = Number(mix?.voucher) || 0;
+    const total = momo + voucher;
+    if (!total) return t('home.mixEmpty');
+    const momoPct = Math.round((momo / total) * 100);
+    const voucherPct = 100 - momoPct;
+    return t('home.mixNote', {
+      momo: momo.toLocaleString(),
+      voucher: voucher.toLocaleString(),
+      momoPct,
+      voucherPct,
+      momoFee: (Number(mix?.momoFee) || 0).toLocaleString(),
+      voucherFee: (Number(mix?.voucherFee) || 0).toLocaleString(),
+      fee: platformFeePercent,
+    });
+  }
 
   const locationChart = useMemo(
     () => (analytics?.revenueByLocation || []).slice(0, 6).map((loc) => ({ name: loc.name, revenue: loc.revenue })),
@@ -142,8 +162,8 @@ export default function Home() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard title={t('home.todayRevenue')} value={formatXaf(stats.todayRevenue)} icon={TrendingUp} trend={trend} trendLabel={t('home.vsYesterday')} accent="green" />
-        <StatCard title={t('home.thisMonth')} value={formatXaf(stats.monthRevenue)} icon={BarChart3} trend={stats.monthChangePercent} trendLabel={t('home.vsLastMonth')} accent="brand" />
+        <StatCard title={t('home.todayRevenue')} value={formatXaf(stats.todayRevenue)} icon={TrendingUp} trend={trend} trendLabel={t('home.vsYesterday')} accent="green" note={mixNote(stats.todayMix)} />
+        <StatCard title={t('home.thisMonth')} value={formatXaf(stats.monthRevenue)} icon={BarChart3} trend={stats.monthChangePercent} trendLabel={t('home.vsLastMonth')} accent="brand" note={mixNote(stats.monthMix)} />
         <StatCard title={t('home.activeSessions')} value={stats.activeSessions} icon={Users} accent="navy" />
         <StatCard title={t('home.walletBalance')} value={formatXaf(stats.walletBalance)} icon={Wallet} accent="amber" />
       </div>

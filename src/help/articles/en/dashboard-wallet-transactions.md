@@ -9,7 +9,7 @@ intents: ["csv", "accounting", "reports", "dashboard", "wallet", "transactions"]
 buttons: ["Export CSV"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.ref.home", "own.ref.wallet"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-15
 minutes: 10
 ---
 
@@ -32,13 +32,13 @@ A head-clear picture for the comptable: dashboard snapshot, a CSV on the laptop,
 - Some sales help. Empty **No transactions yet** / **No revenue in this period** is honest on day one.
 - A spreadsheet program if you **Export CSV**.
 - Know which location is which. “All locations” is fine for a single shop; two corridors should be filtered.
-- A working idea of MoMo vs voucher. **Payment mix** on Dashboard exists because those two are not the same cash story. MoMo (after fee) can be withdrawn. Vouchers already sat in the drawer.
+- A working idea of MoMo vs voucher. **Today's Revenue** and **This Month** add both. Under each card, Mobile Money and redeemed vouchers are amounts and percents of that card. The platform fee is a separate line: MoMo already had its percent kept at payment, and a voucher has its percent taken from the wallet at first use. Those percents are not a third share of the card. MoMo (after fee) can be withdrawn. Voucher face value already sat in the drawer.
 
 ## Steps — read the dashboard
 
 1. Open **Dashboard**.
 2. Read the four cards: **Today's Revenue**, **This Month**, **Active Sessions**, **Wallet Balance**. Comparisons **vs yesterday** / **vs last month** can be zero.
-3. Charts: **Revenue trend** (daily net, last 30 days), **Payment mix** (MoMo vs vouchers), **Revenue by location**, **Voucher performance** (unused / redeemed / expired / redemption rate), **Top packages today**.
+3. Charts: **Revenue trend** (daily sales, including redeemed vouchers, last 30 days), **Payment mix** (MoMo vs vouchers), **Revenue by location**, **Voucher performance** (unused / redeemed / expired / redemption rate), **Top packages today**.
 4. **Router status** / **By location**. **Never seen** is normal without a MikroTik. **Online** / **Degraded** / **Offline** follow heartbeat: ≤2 min / 2–5 / never or >5 min.
 5. If a connection-script banner appears (**Update your router connection script**), finish Script 2 then **Dismiss**. Dismiss hides the banner; it does not paste the script for you.
 
@@ -64,7 +64,7 @@ _Screenshot slot: Dashboard cards and Transactions Export CSV (staging)._
 ## What you should see
 
 - Busy MoMo day: Dashboard today up, Transactions SUCCESS rows, Wallet available up (after fee).
-- Busy voucher day: Dashboard mix shifts to vouchers, Transactions voucher rows, Wallet **not** up.
+- Busy voucher day: Dashboard mix shifts to vouchers, Transactions shows the face value, Wallet does **not** rise by that face value. The platform percent leaves the wallet at first use. Extra devices on the same code are not charged again.
 - CSV opens with dates and XAF you can give a comptable. You keep XAF is owner share, not the guest’s sticker price if a fee applied.
 
 ## If it fails

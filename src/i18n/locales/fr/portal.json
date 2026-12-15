@@ -11,6 +11,7 @@
   "pin": "PIN",
   "pinPh": "PIN à 6 chiffres",
   "redeem": "Utiliser le bon",
+  "voucherAskStaff": "Ce bon ne peut pas être utilisé pour le moment. Demandez au personnel.",
   "redeeming": "Validation...",
   "phonePh": "6XX XXX XXX",
   "operator": "{{op}} Mobile Money détecté",

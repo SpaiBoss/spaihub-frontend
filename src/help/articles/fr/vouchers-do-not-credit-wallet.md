@@ -9,7 +9,7 @@ intents: ["bons portefeuille", "stock cash", "MoMo crédite le portefeuille"]
 buttons: ["Créer des bons", "Portefeuille", "Solde disponible", "Retirer"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "own.ref.wallet"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-15
 minutes: 5
 ---
 
@@ -17,7 +17,9 @@ minutes: 5
 
 Un **bon** est un code prépayé **SPAI-XXXX-XXXX** plus un **PIN WiFi**. Tu le génères sous **Bons**, tu l’imprimes, tu le vends cash (ou à crédit) au comptoir.
 
-**Portefeuille** **Solde disponible** = l’argent MoMo que SpaiHub peut t’envoyer via **Retirer**. Astuce sur le portefeuille : les ventes MoMo créditent ton portefeuille après la commission. **Les bons vendus hors ligne n’ajoutent pas de solde.**
+Les bons restent désactivés jusqu’à ta demande et l’activation par SpaiHub. La demande affiche : **Toute activité malveillante détectée autour de l’usage des bons entraînera une amende de 10 000 XAF et la suspension des bons par un administrateur.**
+
+**Portefeuille** **Solde disponible** = l’argent que SpaiHub peut t’envoyer via **Retirer**. Les ventes MoMo créditent le portefeuille après la commission. Un bon utilisé **n’ajoute pas** son prix. Le même pourcentage est prélevé à la première utilisation, sur le prix du forfait dans SpaiHub. Si le portefeuille ne couvre pas la commission, le code ne fonctionne pas. Les téléphones qui partagent un bon multi-appareils partagent une seule commission. Une connexion au routeur est facturée à partir du rapport d’utilisateurs actifs que le script de connexion envoie déjà.
 
 **Utiliser le bon** est le bouton abonné. Ça consomme le code et grant le Wi‑Fi. Ce n’est pas un paiement Campay et pas un rechargement de portefeuille.
 
@@ -43,7 +45,7 @@ Un second schéma Douala : un contributeur debout à la boutique voit **Portefeu
 
 **Transactions** liste les paiements du portail. Les utilisations de bons ne sont pas des lignes MoMo qui montent Disponible.
 
-**Répartition des paiements** du tableau de bord peut montrer le volume *business* bons vs MoMo pour tes yeux. Ça n’est toujours pas du cash que SpaiHub tient pour **Retirer**.
+**Revenu du jour** et **Ce mois** incluent la valeur faciale des bons utilisés à côté du Mobile Money, avec des pourcentages sous chaque carte. Cette valeur faciale n’est toujours pas du cash que SpaiHub tient pour **Retirer**. La commission a déjà quitté le portefeuille à la première utilisation.
 
 ## Quoi faire
 

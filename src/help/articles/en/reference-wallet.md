@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Withdraw to MoMo", "Submit Withdrawal", "Authenticator code"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-10-01
+updatedAt: 2026-12-15
 minutes: 11
 ---
 
@@ -22,7 +22,7 @@ This screen today shows:
 1. A balance hero: **Available Balance** or **Available to withdraw**, optional **Wallet total** and **Reserved for contributors**, then **Withdraw to MoMo**, plus a fee note.
 2. **Withdrawal History** — only withdrawal rows.
 
-There is **no ledger table** on this screen today. You will not find a running list of every MoMo sale, voucher, or fee line here. Sales sit on **Transactions** and **Dashboard**. Voucher cash never enters this wallet.
+There is **no ledger table** on this screen today. You will not find a running list of every MoMo sale, voucher, or fee line here. Sales sit on **Transactions** and **Dashboard**. Voucher face value never enters this wallet. The first use of a code takes the platform percent out of it.
 
 ## Terms
 
@@ -34,7 +34,7 @@ There is **no ledger table** on this screen today. You will not find a running l
 
 **Reserved for contributors** — XAF SpaiHub holds so spare-uplink contributors can be paid for metered GB. You cannot withdraw the reserved slice. Help icon next to the amount opens [Available vs reserved for contributors](/help/contributor-reserve). If you have no contributor links on your sites, you typically only see **Available Balance**.
 
-**Platform fee** — percent taken from **successful MoMo sales** before credit. The live percent is printed on the page. Voucher stock does not add balance (you already collected cash).
+**Platform fee** — percent taken from **successful MoMo sales** before credit, and the same percent taken from this wallet the first time a voucher code is used. The live percent is printed on the page. Voucher face value does not add balance (you already collected the cash). Vouchers stay off until you request them and SpaiHub enables them. The request warns that malicious voucher use can lead to a fine of 10,000 XAF plus suspension. Extra devices on one code share one fee. The code does not work if the wallet cannot cover that fee.
 
 **Queued** — Campay could not finish automatically; an operator completes the MoMo transfer. This is a **success path**, not a failed request.
 
@@ -59,9 +59,9 @@ This is not a chart and not a list of sales.
 
 Under the button:
 
-**MoMo sales credit your wallet after the platform fee (X%). Voucher stock you sold offline does not add wallet balance.**
+**MoMo sales credit your wallet after the platform fee (X%). A redeemed voucher does not add its price. The same percent is taken from this wallet the first time that code is used.**
 
-The percent is the live public config, not a guess. If a guest paid 500 XAF MoMo, you do not withdraw 500. If they redeemed a voucher, this wallet does not move.
+The percent is the live public config, not a guess. If a guest paid 500 XAF MoMo, you do not withdraw 500. If they redeem a voucher, the face value stays out of the wallet and the fee leaves it.
 
 ### **Withdraw to MoMo**
 
@@ -136,7 +136,7 @@ Invalid amount or phone comes back as **Withdrawal failed** or the API error str
 
 ### How this page relates to **Dashboard** and **Transactions**
 
-**Dashboard** **Wallet Balance** is a glance card. It is not always the same as **Available to withdraw** when reserve is held. **Today's Revenue** includes voucher face value that **never** lands here.
+**Dashboard** **Wallet Balance** is a glance card. It is not always the same as **Available to withdraw** when reserve is held. **Today's Revenue** and **This Month** include Mobile Money and redeemed voucher face value, with a split under each card. That face value never lands here. The voucher percent of the fee does.
 
 **Transactions** lists each Campay/voucher payment row. That is the closest thing to a sales journal. **Wallet** only lists **payouts**. If a guest just paid 1 000 XAF MoMo, look at **Transactions** for SUCCESS; this page only moves after the feeed credit is already in the wallet and you (or a previous withdraw) change the balance.
 
