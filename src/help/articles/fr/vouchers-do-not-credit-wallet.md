@@ -9,7 +9,7 @@ intents: ["bons portefeuille", "stock cash", "MoMo crédite le portefeuille"]
 buttons: ["Créer des bons", "Portefeuille", "Solde disponible", "Retirer"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "own.ref.wallet"]
-updatedAt: 2026-12-15
+updatedAt: 2026-12-16
 minutes: 5
 ---
 
@@ -45,7 +45,7 @@ Un second schéma Douala : un contributeur debout à la boutique voit **Portefeu
 
 **Transactions** liste les paiements du portail. Les utilisations de bons ne sont pas des lignes MoMo qui montent Disponible.
 
-**Revenu du jour** et **Ce mois** incluent la valeur faciale des bons utilisés à côté du Mobile Money, avec des pourcentages sous chaque carte. Cette valeur faciale n’est toujours pas du cash que SpaiHub tient pour **Retirer**. La commission a déjà quitté le portefeuille à la première utilisation.
+**Revenu du jour** et **Ce mois** incluent la valeur faciale des bons utilisés à côté du Mobile Money ; l’icône d’info sur ces cartes affiche les pourcentages. Cette valeur faciale n’est toujours pas du cash que SpaiHub tient pour **Retirer**. La commission a déjà quitté le portefeuille à la première utilisation.
 
 ## Quoi faire
 

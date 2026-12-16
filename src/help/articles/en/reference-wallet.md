@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Withdraw to MoMo", "Submit Withdrawal", "Authenticator code"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-12-15
+updatedAt: 2026-12-16
 minutes: 11
 ---
 
@@ -136,7 +136,7 @@ Invalid amount or phone comes back as **Withdrawal failed** or the API error str
 
 ### How this page relates to **Dashboard** and **Transactions**
 
-**Dashboard** **Wallet Balance** is a glance card. It is not always the same as **Available to withdraw** when reserve is held. **Today's Revenue** and **This Month** include Mobile Money and redeemed voucher face value, with a split under each card. That face value never lands here. The voucher percent of the fee does.
+**Dashboard** **Wallet Balance** is a glance card. It is not always the same as **Available to withdraw** when reserve is held. **Today's Revenue** and **This Month** include Mobile Money and redeemed voucher face value. Tap or hover the info icon on those cards for the split. That face value never lands here. The voucher percent of the fee does.
 
 **Transactions** lists each Campay/voucher payment row. That is the closest thing to a sales journal. **Wallet** only lists **payouts**. If a guest just paid 1 000 XAF MoMo, look at **Transactions** for SUCCESS; this page only moves after the feeed credit is already in the wallet and you (or a previous withdraw) change the balance.
 

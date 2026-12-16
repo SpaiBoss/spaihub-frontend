@@ -9,7 +9,7 @@ intents: ["vouchers wallet", "cash stock", "MoMo credits wallet"]
 buttons: ["Create vouchers", "Wallet", "Available Balance", "Withdraw"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "own.ref.wallet"]
-updatedAt: 2026-12-15
+updatedAt: 2026-12-16
 minutes: 5
 ---
 
@@ -45,7 +45,7 @@ A second Douala pattern: contributor standing at the shop sees **Wallet** on the
 
 **Transactions** lists portal payments. Voucher redemptions are not MoMo rows that raise Available.
 
-Dashboard **Today's Revenue** and **This Month** include redeemed voucher face value next to Mobile Money, with percents under each card. That face value is still not cash SpaiHub is holding for **Withdraw**. The fee already left the wallet at first use.
+Dashboard **Today's Revenue** and **This Month** include redeemed voucher face value next to Mobile Money; use the info icon on those cards for percents. That face value is still not cash SpaiHub is holding for **Withdraw**. The fee already left the wallet at first use.
 
 ## What to do
 

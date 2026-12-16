@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Retirer vers MoMo", "Valider le retrait", "Code authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-12-15
+updatedAt: 2026-12-16
 minutes: 11
 ---
 
@@ -136,7 +136,7 @@ Un montant ou un téléphone invalide revient comme **Retrait impossible** ou la
 
 ### Comment cette page se relie à **Tableau de bord** et **Transactions**
 
-**Solde portefeuille** sur **Tableau de bord** est une carte coup d’œil. Ce n’est pas toujours le même chiffre que **Disponible au retrait** quand une réserve est retenue. **Revenu du jour** et **Ce mois** incluent le Mobile Money et la valeur faciale des bons utilisés, avec une répartition sous chaque carte. Cette valeur faciale n’atterrit jamais ici. Le pourcentage de commission du bon, oui.
+**Solde portefeuille** sur **Tableau de bord** est une carte coup d’œil. Ce n’est pas toujours le même chiffre que **Disponible au retrait** quand une réserve est retenue. **Revenu du jour** et **Ce mois** incluent le Mobile Money et la valeur faciale des bons utilisés. Touchez ou survolez l’icône d’info sur ces cartes pour la répartition. Cette valeur faciale n’atterrit jamais ici. Le pourcentage de commission du bon, oui.
 
 **Transactions** liste chaque ligne de paiement Campay/bon. C’est le plus proche d’un journal de ventes. **Portefeuille** liste seulement les **paiements sortants**. Si un invité vient de payer 1 000 XAF MoMo, cherchez SUCCESS sur **Transactions** ; cette page ne bouge qu’après que le crédit (moins commission) est déjà dans le portefeuille et que vous (ou un retrait précédent) changez le solde.
 

@@ -1,4 +1,5 @@
-import { X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CircleHelp, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const STATUS_LABELS = {
@@ -148,13 +149,66 @@ export function EmptyState({ icon: Icon, title, description, action }) {
   );
 }
 
-export function StatCard({ title, value, icon: Icon, trend, trendLabel = 'vs yesterday', accent = 'brand', note }) {
+function StatDetailTip({ content, label }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    function onPointerDown(event) {
+      if (wrapRef.current && !wrapRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [open]);
+
+  if (!content) return null;
+
+  return (
+    <span
+      ref={wrapRef}
+      className={`relative inline-flex shrink-0 group/stat-tip ${open ? 'stat-tip-open' : ''}`}
+    >
+      <button
+        type="button"
+        className="inline-flex items-center justify-center w-7 h-7 text-navy/40 hover:text-brand rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+        aria-label={label}
+        aria-expanded={open}
+        onClick={(event) => {
+          event.preventDefault();
+          setOpen((value) => !value);
+        }}
+      >
+        <CircleHelp className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden />
+      </button>
+      <div
+        role="tooltip"
+        className="absolute z-30 left-0 sm:left-auto sm:right-0 top-full mt-1 w-[min(18rem,calc(100vw-2rem))] p-3 text-xs font-normal normal-case tracking-normal text-navy/80 leading-relaxed bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible pointer-events-none transition-opacity duration-150 group-hover/stat-tip:opacity-100 group-hover/stat-tip:visible group-hover/stat-tip:pointer-events-auto group-[.stat-tip-open]/stat-tip:opacity-100 group-[.stat-tip-open]/stat-tip:visible group-[.stat-tip-open]/stat-tip:pointer-events-auto"
+      >
+        {content}
+      </div>
+    </span>
+  );
+}
+
+export function StatCard({
+  title,
+  value,
+  trend,
+  trendLabel = 'vs yesterday',
+  detail,
+  detailLabel = 'Details',
+}) {
   return (
     <Card className="hover:shadow-card-hover transition-shadow duration-200">
       <div className="min-w-0">
-        <p className="text-xs font-medium tracking-wide text-navy/55 uppercase">{title}</p>
+        <p className="text-xs font-medium tracking-wide text-navy/55 uppercase flex items-center gap-0.5">
+          <span className="min-w-0">{title}</span>
+          {detail ? <StatDetailTip content={detail} label={detailLabel} /> : null}
+        </p>
         <p className="text-2xl font-semibold text-navy mt-2 tracking-tight tabular-nums">{value}</p>
-        {note && <p className="text-xs text-navy/50 mt-2 leading-snug">{note}</p>}
         {trend !== undefined && (
           <p className={`text-xs font-medium mt-2 ${trend >= 0 ? 'text-signal' : 'text-red-600'}`}>
             {trend >= 0 ? '+' : ''}

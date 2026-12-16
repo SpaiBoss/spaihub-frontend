@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
-import { TrendingUp, Users, Wallet, BarChart3, Ticket, AlertTriangle } from 'lucide-react';
+import { Ticket, AlertTriangle } from 'lucide-react';
 import {
   AreaChart,
   Area,
@@ -162,10 +162,24 @@ export default function Home() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard title={t('home.todayRevenue')} value={formatXaf(stats.todayRevenue)} icon={TrendingUp} trend={trend} trendLabel={t('home.vsYesterday')} accent="green" note={mixNote(stats.todayMix)} />
-        <StatCard title={t('home.thisMonth')} value={formatXaf(stats.monthRevenue)} icon={BarChart3} trend={stats.monthChangePercent} trendLabel={t('home.vsLastMonth')} accent="brand" note={mixNote(stats.monthMix)} />
-        <StatCard title={t('home.activeSessions')} value={stats.activeSessions} icon={Users} accent="navy" />
-        <StatCard title={t('home.walletBalance')} value={formatXaf(stats.walletBalance)} icon={Wallet} accent="amber" />
+        <StatCard
+          title={t('home.todayRevenue')}
+          value={formatXaf(stats.todayRevenue)}
+          trend={trend}
+          trendLabel={t('home.vsYesterday')}
+          detail={mixNote(stats.todayMix)}
+          detailLabel={t('home.revenueBreakdown')}
+        />
+        <StatCard
+          title={t('home.thisMonth')}
+          value={formatXaf(stats.monthRevenue)}
+          trend={stats.monthChangePercent}
+          trendLabel={t('home.vsLastMonth')}
+          detail={mixNote(stats.monthMix)}
+          detailLabel={t('home.revenueBreakdown')}
+        />
+        <StatCard title={t('home.activeSessions')} value={stats.activeSessions} />
+        <StatCard title={t('home.walletBalance')} value={formatXaf(stats.walletBalance)} />
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">

@@ -44,6 +44,7 @@
     "revenueTrendHint": "Ventes journalières, bons utilisés compris — 30 derniers jours",
     "mixEmpty": "Aucune vente Mobile Money ou bon sur cette période.",
     "mixNote": "Mobile Money {{momo}} XAF ({{momoPct}} %). Bons utilisés {{voucher}} XAF ({{voucherPct}} %). Commission ({{fee}} %) : {{momoFee}} XAF déjà retenus sur le Mobile Money, {{voucherFee}} XAF pris sur le portefeuille à la première utilisation d’un bon.",
+    "revenueBreakdown": "Afficher la répartition Mobile Money et bons",
     "live": "Live",
     "netEarnings": "Gains nets",
     "paymentMix": "Répartition des paiements",

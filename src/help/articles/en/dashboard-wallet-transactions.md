@@ -9,7 +9,7 @@ intents: ["csv", "accounting", "reports", "dashboard", "wallet", "transactions"]
 buttons: ["Export CSV"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.ref.home", "own.ref.wallet"]
-updatedAt: 2026-12-15
+updatedAt: 2026-12-16
 minutes: 10
 ---
 
@@ -32,7 +32,7 @@ A head-clear picture for the comptable: dashboard snapshot, a CSV on the laptop,
 - Some sales help. Empty **No transactions yet** / **No revenue in this period** is honest on day one.
 - A spreadsheet program if you **Export CSV**.
 - Know which location is which. “All locations” is fine for a single shop; two corridors should be filtered.
-- A working idea of MoMo vs voucher. **Today's Revenue** and **This Month** add both. Under each card, Mobile Money and redeemed vouchers are amounts and percents of that card. The platform fee is a separate line: MoMo already had its percent kept at payment, and a voucher has its percent taken from the wallet at first use. Those percents are not a third share of the card. MoMo (after fee) can be withdrawn. Voucher face value already sat in the drawer.
+- A working idea of MoMo vs voucher. **Today's Revenue** and **This Month** add both. Use the info icon on those cards (hover or tap) for Mobile Money and voucher amounts, percents, and how platform fees were collected. MoMo (after fee) can be withdrawn. Voucher face value already sat in the drawer.
 
 ## Steps — read the dashboard
 

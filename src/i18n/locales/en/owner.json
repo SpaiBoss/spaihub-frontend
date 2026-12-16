@@ -44,6 +44,7 @@
     "revenueTrendHint": "Daily sales, including redeemed vouchers — last 30 days",
     "mixEmpty": "No Mobile Money or voucher sales in this period.",
     "mixNote": "Mobile Money {{momo}} XAF ({{momoPct}}%). Vouchers redeemed {{voucher}} XAF ({{voucherPct}}%). Platform fee ({{fee}}%): {{momoFee}} XAF kept from Mobile Money, {{voucherFee}} XAF taken from the wallet when a voucher was first used.",
+    "revenueBreakdown": "Show Mobile Money vs voucher breakdown",
     "live": "Live",
     "netEarnings": "Net earnings",
     "paymentMix": "Payment mix",

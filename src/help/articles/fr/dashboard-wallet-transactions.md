@@ -9,7 +9,7 @@ intents: ["csv", "accounting", "reports", "dashboard", "wallet", "transactions"]
 buttons: ["Exporter CSV"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.ref.home", "own.ref.wallet"]
-updatedAt: 2026-12-15
+updatedAt: 2026-12-16
 minutes: 10
 ---
 
@@ -32,7 +32,7 @@ Une image claire pour le comptable : instantané tableau de bord, un CSV sur le 
 - Quelques ventes aident. Vide **Pas encore de transactions** / **Aucun revenu sur cette période** c’est honnête le premier jour.
 - Un programme tableur si tu **Exporter CSV**.
 - Sache quel site est lequel. « Tous les sites » va pour une seule boutique ; deux corridors doivent être filtrés.
-- Une idée qui marche de MoMo vs bon. **Revenu du jour** et **Ce mois** additionnent les deux. Sous chaque carte, le Mobile Money et les bons utilisés sont des montants et des pourcentages de cette carte. La commission est une ligne à part : le pourcentage Mobile Money a déjà été retenu au paiement, et le pourcentage d’un bon a été pris sur le portefeuille à la première utilisation. Ces pourcentages ne sont pas une troisième part de la carte. MoMo (après commission) peut être retiré. La valeur faciale était déjà dans le tiroir.
+- Une idée qui marche de MoMo vs bon. **Revenu du jour** et **Ce mois** additionnent les deux. Utilisez l’icône d’info sur ces cartes (survol ou toucher) pour les montants, pourcentages et commissions. MoMo (après commission) peut être retiré. La valeur faciale était déjà dans le tiroir.
 
 ## Étapes — lire le tableau de bord
 
