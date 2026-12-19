@@ -6,10 +6,10 @@ description: "Carte propriétaire de la page invité : Payer en MoMo, J’ai un 
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-portal-preview", "momo", "voucher redeem"]
-buttons: ["Payer en MoMo", "J’ai un bon", "Vérifier le paiement", "Annuler et recommencer", "Connecter au WiFi maintenant", "Déconnecter cet appareil", "Terminer pour tous les appareils", "Réessayer", "Ouvrir dans le navigateur"]
+buttons: ["Payer en MoMo", "Connexion WiFi", "J’ai un bon", "Vérifier le paiement", "Annuler et recommencer", "Connecter au WiFi maintenant", "Déconnecter cet appareil", "Terminer pour tous les appareils", "Réessayer", "Ouvrir dans le navigateur"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.preview", "own.tut.paid-no-wifi", "tip.fair-use-message"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-20
 minutes: 13
 ---
 
@@ -77,6 +77,8 @@ Champ téléphone placeholder **6XX XXX XXX**. Indication : **Paiement Campay �
 
 Principal **Payer N XAF** (occupé **Traitement...**). Erreurs **Paiement échoué**, **Choisissez un forfait**, **Paiement échoué. Réessayez.**
 
+Sous le bouton payer : **Déjà payé ?** — le même numéro MoMo et le **PIN WiFi** affiché après paiement, puis **Connexion WiFi** (occupé **Connexion…**). Le temps payé continue après **Déconnexion** ; l’invité revient ainsi jusqu’à la fin du délai. Erreurs **Ce numéro et ce PIN ne correspondent pas à un paiement sur ce hotspot.** / **Votre temps payé est écoulé. Achetez un forfait pour continuer.** L’invité peut aussi taper le numéro sur **J’ai un bon** avec le même PIN.
+
 ### Attente MoMo
 
 **Validez le MoMo sur votre téléphone**
@@ -127,7 +129,7 @@ Si vous avez ouvert la prévisualisation dans un navigateur normal sans `link-lo
 
 ### **Déconnexion** un appareil
 
-**Déconnexion** (occupé **Déconnexion...**). Échec **Impossible de se déconnecter. Réessayez.**
+**Déconnexion** (occupé **Déconnexion...**). Coupe le téléphone mais le temps payé continue (MoMo et bons). L’invité se reconnecte avec le même identifiant WiFi ou le même bon jusqu’à la fin du délai. Échec **Impossible de se déconnecter. Réessayez.**
 
 ### Famille **Déconnecter cet appareil** / **Terminer pour tous les appareils**
 

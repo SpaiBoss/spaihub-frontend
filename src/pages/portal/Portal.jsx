@@ -330,7 +330,9 @@ export default function Portal() {
   const [mode, setMode] = useState('pay');
   const [voucherCode, setVoucherCode] = useState('');
   const [voucherPin, setVoucherPin] = useState('');
+  const [wifiPin, setWifiPin] = useState('');
   const [redeeming, setRedeeming] = useState(false);
+  const [wifiLoggingIn, setWifiLoggingIn] = useState(false);
   const [paymentTimedOut, setPaymentTimedOut] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [checkingPayment, setCheckingPayment] = useState(false);
@@ -615,7 +617,6 @@ export default function Portal() {
         phone: phone || getPortalSubscriberPhone(routerToken) || undefined,
       });
       setSession(null);
-      clearPortalSubscriberPhone(routerToken);
       clearWifiCredentials(routerToken);
       sessionStorage.removeItem(autoLoginStorageKey(routerToken));
       if (linkLogout) {
@@ -652,6 +653,41 @@ export default function Portal() {
     }
   }
 
+  async function applyPortalWifiSession(data) {
+    const readyAt = Date.now() + ROUTER_IMPORT_WAIT_MS;
+    const nextSession = {
+      active: true,
+      sessionEnd: data.sessionEnd,
+      packageName: data.packageName,
+      hotspotUsername: data.hotspotUsername,
+      hotspotPin: data.hotspotPin,
+      connectReadyAt: readyAt,
+    };
+    saveWifiCredentials(routerToken, nextSession.hotspotUsername, nextSession.hotspotPin, readyAt);
+    savePortalSubscriberPhone(routerToken, nextSession.hotspotUsername);
+    setSession(nextSession);
+    setError('');
+  }
+
+  async function handleWifiLogin() {
+    if (!phone.trim() || wifiPin.length < 6 || !deviceId) return;
+    setWifiLoggingIn(true);
+    setError('');
+    try {
+      const { data } = await api.post(`/portal/${routerToken}/wifi-login`, {
+        phone,
+        pin: wifiPin,
+        deviceId,
+        macAddress: mac || undefined,
+      });
+      await applyPortalWifiSession(data);
+    } catch (err) {
+      setError(err.response?.data?.error || 'wifiLoginInvalid');
+    } finally {
+      setWifiLoggingIn(false);
+    }
+  }
+
   async function handleRedeemVoucher() {
     if (!voucherCode.trim() || !voucherPin.trim() || !deviceId) return;
     setRedeeming(true);
@@ -663,17 +699,7 @@ export default function Portal() {
         deviceId,
         macAddress: mac || undefined,
       });
-      const readyAt = Date.now() + ROUTER_IMPORT_WAIT_MS;
-      const nextSession = {
-        active: true,
-        sessionEnd: data.sessionEnd,
-        packageName: data.packageName,
-        hotspotUsername: data.hotspotUsername,
-        hotspotPin: data.hotspotPin,
-        connectReadyAt: readyAt,
-      };
-      saveWifiCredentials(routerToken, nextSession.hotspotUsername, nextSession.hotspotPin, readyAt);
-      setSession(nextSession);
+      await applyPortalWifiSession(data);
     } catch (err) {
       setError(err.response?.data?.error || 'invalidVoucher');
     } finally {
@@ -988,7 +1014,15 @@ export default function Portal() {
             <label className="label-field text-center">{t('voucherCode')}</label>
             <input
               value={voucherCode}
-              onChange={(e) => setVoucherCode(e.target.value.toUpperCase())}
+              onChange={(e) => {
+                const raw = e.target.value;
+                const digitsOnly = raw.replace(/\D/g, '');
+                if (digitsOnly.length === raw.replace(/\s/g, '').length && digitsOnly.length <= 9) {
+                  setVoucherCode(digitsOnly.slice(0, 9));
+                } else {
+                  setVoucherCode(raw.toUpperCase());
+                }
+              }}
               placeholder={t('voucherPh')}
               className="input-field text-center font-mono text-lg tracking-widest uppercase mb-3"
             />
@@ -1070,6 +1104,27 @@ export default function Portal() {
                   ? t('pay', { amount: selected.priceXaf.toLocaleString() })
                   : t('selectPackage')}
             </button>
+
+            <div className="mt-6 pt-5 border-t border-gray-200">
+              <p className="text-sm font-semibold text-navy text-center">{t('wifiLoginTitle')}</p>
+              <p className="text-xs text-navy/50 text-center mt-1">{t('wifiLoginHint')}</p>
+              <label className="label-field text-center mt-3">{t('wifiPin')}</label>
+              <input
+                value={wifiPin}
+                onChange={(e) => setWifiPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                placeholder={t('pinPh')}
+                inputMode="numeric"
+                className="input-field text-center font-mono text-lg tracking-widest mb-3"
+              />
+              <button
+                type="button"
+                onClick={handleWifiLogin}
+                disabled={phone.length < 9 || wifiPin.length < 6 || wifiLoggingIn}
+                className="btn-secondary w-full py-3 text-sm font-medium"
+              >
+                {wifiLoggingIn ? t('wifiLoggingIn') : t('wifiLogin')}
+              </button>
+            </div>
           </>
         )}
       </PortalCard>

@@ -6,10 +6,10 @@ description: "Owner-facing map of the guest page: Pay with MoMo, I have a vouche
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-portal-preview", "momo", "voucher redeem"]
-buttons: ["Pay with MoMo", "I have a voucher", "Check payment status", "Cancel and start over", "Connect to WiFi now", "Disconnect this device", "End session for all devices", "Retry", "Open in browser"]
+buttons: ["Pay with MoMo", "Sign in with WiFi login", "I have a voucher", "Check payment status", "Cancel and start over", "Connect to WiFi now", "Disconnect this device", "End session for all devices", "Retry", "Open in browser"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.preview", "own.tut.paid-no-wifi", "tip.fair-use-message"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-20
 minutes: 13
 ---
 
@@ -77,6 +77,8 @@ Phone field placeholder **6XX XXX XXX**. Hint: **Pay via Campay — your phone n
 
 Primary **Pay N XAF** (busy **Processing...**). Errors **Payment failed**, **Select a package**, **Payment failed. Please try again.**
 
+Below the pay button: **Already paid?** Enter the same MoMo number and the **WiFi PIN** from after payment, then **Sign in with WiFi login** (busy **Signing in…**). Paid time keeps running after **Log out**; this signs them back in until that time ends. Errors **That phone and PIN do not match a paid session at this hotspot.** / **Your paid time has ended. Buy a package to continue.** Guests can also type the phone number on **I have a voucher** with the same PIN — works the same.
+
 ### Waiting for MoMo
 
 **Approve MoMo on your phone**
@@ -127,7 +129,7 @@ If you opened preview in a normal browser without captive `link-login`:
 
 ### Single-device **Log out**
 
-**Log out** (busy **Logging out...**). Failure **Could not log out. Try again.**
+**Log out** (busy **Logging out...**). Disconnects the phone but keeps paid time (MoMo and vouchers). Guests sign in again with the same WiFi login or voucher code until time runs out. Failure **Could not log out. Try again.**
 
 ### Family **Disconnect this device** / **End session for all devices**
 
