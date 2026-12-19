@@ -5,11 +5,11 @@ title: "Référence bons"
 description: "Générer des codes prépayés, filtrer Inutilisés/Utilisés/Expirés/Révoqués, copier, révoquer, Synchroniser les inutilisés vers le routeur, PDF 2–12 par page, CSV, libellé de lot, date limite d’utilisation."
 role: ["owner"]
 section: reference
-intents: ["reference", "reference-vouchers", "pdf", "sync"]
+intents: ["reference", "reference-vouchers", "pdf", "sync", "voucher-logout", "voucher-resume"]
 buttons: ["Générer des bons", "Synchroniser les inutilisés vers le routeur", "PDF", "CSV", "Copier", "Révoquer", "Copier tous les codes", "Télécharger le PDF"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "tip.voucher-not-wallet"]
-updatedAt: 2026-09-17
+updatedAt: 2026-12-18
 minutes: 12
 ---
 
@@ -27,7 +27,9 @@ Les codes ressemblent à **SPAI-XXXX-XXXX**. L’invité a aussi besoin du **PIN
 
 **Inutilisés** — générés, pas utilisés, pas révoqués, pas au-delà de la date limite d’utilisation.
 
-**Utilisés** — saisis sur le portail ; une session existe.
+**Utilisés** — saisis sur le portail. L’horloge du ticket a démarré à la première utilisation.
+
+**Horloge du ticket** — un bon dure le temps du forfait à partir de la **première** utilisation. Se déconnecter (ou un téléphone qui perd le Wi‑Fi) déconnecte seulement ce téléphone ; l’horloge ne s’arrête pas et ne repart pas à zéro. Tant que le temps n’est pas écoulé, l’invité peut retaper le même code et PIN sur **J’ai un bon** et revenir en ligne avec le temps restant. Les appareils supplémentaires d’un forfait partagé s’arrêtent en même temps que le premier. Quand le temps est écoulé, le code ne marche plus et le portail affiche **Le temps de ce bon est écoulé.**
 
 **Expirés** — le délai d’utilisation fixé à la génération est passé sans usage.
 

@@ -5,11 +5,11 @@ title: "Vouchers reference"
 description: "Generate prepaid codes, filter Unused/Redeemed/Expired/Revoked, copy, revoke, Sync unused to router, PDF 2–12 per page, CSV, batch label, redeem-by expiry."
 role: ["owner"]
 section: reference
-intents: ["reference", "reference-vouchers", "pdf", "sync"]
+intents: ["reference", "reference-vouchers", "pdf", "sync", "voucher-logout", "voucher-resume"]
 buttons: ["Generate vouchers", "Sync unused to router", "PDF", "CSV", "Copy", "Revoke", "Copy all codes", "Download PDF"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "tip.voucher-not-wallet"]
-updatedAt: 2026-09-17
+updatedAt: 2026-12-18
 minutes: 12
 ---
 
@@ -27,7 +27,9 @@ Codes look like **SPAI-XXXX-XXXX**. The guest also needs the **6-digit PIN** pri
 
 **Unused** — generated, not redeemed, not revoked, not past redeem-by.
 
-**Redeemed** — used on the portal; a session exists.
+**Redeemed** — used on the portal. The ticket's clock started at first use.
+
+**Ticket clock** — a voucher runs for its package duration from the **first** redeem. Logging out (or a phone losing Wi‑Fi) only disconnects that phone; it does not stop or reset the clock. Until the time ends, the guest can type the same code and PIN again on **I have a voucher** and get back online with the time that is left. Extra devices on a shared package end at the same time as the first one. When the time ends, the code stops working and the portal shows **This voucher's time has ended.**
 
 **Expired** — redeem-by time you set at generate has passed unused.
 
