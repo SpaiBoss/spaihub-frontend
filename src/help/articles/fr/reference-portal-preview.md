@@ -6,10 +6,10 @@ description: "Carte propriétaire de la page invité : Payer en MoMo, J’ai un 
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-portal-preview", "momo", "voucher redeem"]
-buttons: ["Payer en MoMo", "Connexion WiFi", "J’ai un bon", "Vérifier le paiement", "Annuler et recommencer", "Connecter au WiFi maintenant", "Déconnecter cet appareil", "Terminer pour tous les appareils", "Réessayer", "Ouvrir dans le navigateur"]
+buttons: ["Payer en MoMo", "Bon", "Reprendre", "Reconnecter", "Vérifier le paiement", "Annuler et recommencer", "Connecter au WiFi maintenant", "Compris", "Déconnecter cet appareil", "Terminer pour tous les appareils", "Réessayer", "Ouvrir dans le navigateur"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.preview", "own.tut.paid-no-wifi", "tip.fair-use-message"]
-updatedAt: 2026-12-20
+updatedAt: 2026-12-21
 minutes: 13
 ---
 
@@ -69,15 +69,21 @@ Ou **Connexion routeur dégradée — les paiements peuvent tarder.**
 
 Nom du site, texte d’accueil (depuis la marque ou **Payez en Mobile Money pour vous connecter tout de suite**). Les forfaits au temps se résument **… de navigation · Data illimitée**. Les forfaits au volume montrent volume + expiration. **Jusqu’à N appareils** si partagé. Mo/s d’envoi seulement si vous avez activé **Afficher le débit montant sur les forfaits**.
 
-L’invité appuie sur un forfait, puis un onglet.
+L’invité choisit un forfait, puis un des trois onglets : **Payer en MoMo**, **Bon**, **Reprendre**.
 
 ### Onglet **Payer en MoMo**
 
-Champ téléphone placeholder **6XX XXX XXX**. Indication : **Paiement Campay — votre numéro devient l’identifiant WiFi. Un PIN s’affiche après paiement ; puis appuyez sur Connecter.** Ligne opérateur **MTN Mobile Money détecté** / **Orange Mobile Money détecté**.
+Indication : **Première fois ? Choisissez un forfait et payez en MoMo sur ce téléphone.** Liste des forfaits, téléphone **6XX XXX XXX**, **Campay demandera la validation sur votre téléphone. Votre numéro devient l’identifiant WiFi.** Ligne opérateur MTN / Orange.
 
-Principal **Payer N XAF** (occupé **Traitement...**). Erreurs **Paiement échoué**, **Choisissez un forfait**, **Paiement échoué. Réessayez.**
+**Payer N XAF** (occupé **Traitement...**). Après confirmation Campay, modale **Paiement OK — notez ces identifiants** avec **Identifiant**, **PIN WiFi**, texte pour **l’onglet Reprendre**, bouton **Compris**, puis **Accès prêt**.
 
-Sous le bouton payer : **Déjà payé ?** — le même numéro MoMo et le **PIN WiFi** affiché après paiement, puis **Connexion WiFi** (occupé **Connexion…**). Le temps payé continue après **Déconnexion** ; l’invité revient ainsi jusqu’à la fin du délai. Erreurs **Ce numéro et ce PIN ne correspondent pas à un paiement sur ce hotspot.** / **Votre temps payé est écoulé. Achetez un forfait pour continuer.** L’invité peut aussi taper le numéro sur **J’ai un bon** avec le même PIN.
+### Onglet **Reprendre**
+
+**Déjà payé en MoMo ? Le même numéro et le PIN WiFi qu’après le paiement.** Champs **Numéro MoMo (identifiant WiFi)** et **PIN WiFi**. **Reconnecter** (occupé **Connexion…**).
+
+### Onglet **Bon**
+
+**Code papier ou PDF du magasin.** Placeholder **SPAI-XXXX-XXXX** — pas un numéro de téléphone.
 
 ### Attente MoMo
 
@@ -95,13 +101,7 @@ Sous le bouton payer : **Déjà payé ?** — le même numéro MoMo et le **PIN 
 
 Texte de délai : **Toujours en attente du MoMo. Appuyez sur « Vérifier le paiement » si vous avez déjà payé.**
 
-### Onglet **J’ai un bon**
-
-**Code du bon** placeholder **SPAI-XXXX-XXXX**.
-
-**PIN** placeholder **PIN à 6 chiffres**.
-
-**Utiliser le bon** (occupé **Validation...**). Erreur **Code de bon invalide** (ou texte serveur). Il faut le code et six chiffres de PIN.
+**PIN** placeholder **PIN à 6 chiffres**. **Utiliser le bon** (occupé **Validation...**). Erreur **Code de bon invalide**.
 
 ### Accès prêt
 

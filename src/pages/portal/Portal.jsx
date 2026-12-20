@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle, Loader, Clock, Ticket, KeyRound, LogOut } from 'lucide-react';
+import { CheckCircle, Loader, Clock, Ticket, KeyRound, LogOut, RefreshCw } from 'lucide-react';
 import api from '../../services/api';
 import { getPortalDeviceId, getPortalSubscriberPhone, savePortalSubscriberPhone, clearPortalSubscriberPhone } from '../../utils/portalDevice';
 import { savePendingPayment, loadPendingPayment, clearPendingPayment } from '../../utils/portalPayment';
@@ -293,7 +293,10 @@ function sessionFromPayment(data) {
   };
 }
 
-function applyPaidSession(data, { routerToken, phone: paidPhone, setSession, setWaiting, setPaymentTimedOut, setError }) {
+function applyPaidSession(
+  data,
+  { routerToken, phone: paidPhone, setSession, setWaiting, setPaymentTimedOut, setError, onPaidSuccess },
+) {
   const readyAt = Date.now() + ROUTER_IMPORT_WAIT_MS;
   const nextSession = { ...sessionFromPayment(data), connectReadyAt: readyAt };
   const phoneToSave = paidPhone || data.hotspotUsername;
@@ -304,6 +307,7 @@ function applyPaidSession(data, { routerToken, phone: paidPhone, setSession, set
   setPaymentTimedOut(false);
   setError('');
   clearPendingPayment(routerToken);
+  onPaidSuccess?.(nextSession);
   return true;
 }
 
@@ -330,9 +334,11 @@ export default function Portal() {
   const [mode, setMode] = useState('pay');
   const [voucherCode, setVoucherCode] = useState('');
   const [voucherPin, setVoucherPin] = useState('');
-  const [wifiPin, setWifiPin] = useState('');
+  const [resumePhone, setResumePhone] = useState(() => getPortalSubscriberPhone(routerToken) || '');
+  const [resumePin, setResumePin] = useState('');
   const [redeeming, setRedeeming] = useState(false);
-  const [wifiLoggingIn, setWifiLoggingIn] = useState(false);
+  const [resuming, setResuming] = useState(false);
+  const [paidCredModal, setPaidCredModal] = useState(null);
   const [paymentTimedOut, setPaymentTimedOut] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [checkingPayment, setCheckingPayment] = useState(false);
@@ -358,6 +364,27 @@ export default function Portal() {
   const routerUnavailable =
     portal?.routerStatus === 'OFFLINE' || portal?.routerStatus === 'DEGRADED';
 
+  const onMoMoPaymentSuccess = useCallback((nextSession) => {
+    if (!nextSession?.hotspotUsername || !nextSession?.hotspotPin) return;
+    setPaidCredModal({
+      username: nextSession.hotspotUsername,
+      pin: nextSession.hotspotPin,
+    });
+    setResumePhone(nextSession.hotspotUsername);
+  }, []);
+
+  const paidSessionHandlers = useMemo(
+    () => ({
+      routerToken,
+      setSession,
+      setWaiting,
+      setPaymentTimedOut,
+      setError,
+      onPaidSuccess: onMoMoPaymentSuccess,
+    }),
+    [routerToken, onMoMoPaymentSuccess],
+  );
+
   const checkSession = useCallback(async () => {
     if (!deviceId) return null;
     const params = new URLSearchParams({ deviceId });
@@ -377,6 +404,7 @@ export default function Portal() {
       const sessionData = await checkSession();
       if (!sessionData?.active) {
         setSession(null);
+        setMode('resume');
         setError('sessionExpired');
       }
     } catch {
@@ -415,14 +443,7 @@ export default function Portal() {
         const { data } = await api.get(`/portal/${routerToken}/payment-status?${params}`);
 
         if (data.status === 'SUCCESS') {
-          applyPaidSession(data, {
-            routerToken,
-            phone,
-            setSession,
-            setWaiting,
-            setPaymentTimedOut,
-            setError,
-          });
+          applyPaidSession(data, { ...paidSessionHandlers, phone });
           return true;
         }
 
@@ -464,7 +485,7 @@ export default function Portal() {
 
       return false;
     },
-    [deviceId, routerToken, checkSession, phone]
+    [deviceId, routerToken, checkSession, phone, paidSessionHandlers]
   );
 
   useEffect(() => {
@@ -596,6 +617,7 @@ export default function Portal() {
         const sessionData = await checkSession();
         if (!sessionData?.active) {
           setSession(null);
+          setMode('resume');
           setError('sessionExpired');
         }
       } catch {
@@ -617,8 +639,10 @@ export default function Portal() {
         phone: phone || getPortalSubscriberPhone(routerToken) || undefined,
       });
       setSession(null);
+      setPaidCredModal(null);
       clearWifiCredentials(routerToken);
       sessionStorage.removeItem(autoLoginStorageKey(routerToken));
+      setResumePhone(getPortalSubscriberPhone(routerToken) || '');
       if (linkLogout) {
         window.location.href = linkLogout;
         return;
@@ -669,14 +693,14 @@ export default function Portal() {
     setError('');
   }
 
-  async function handleWifiLogin() {
-    if (!phone.trim() || wifiPin.length < 6 || !deviceId) return;
-    setWifiLoggingIn(true);
+  async function handleResumeSession() {
+    if (resumePhone.length < 9 || resumePin.length < 6 || !deviceId) return;
+    setResuming(true);
     setError('');
     try {
       const { data } = await api.post(`/portal/${routerToken}/wifi-login`, {
-        phone,
-        pin: wifiPin,
+        phone: resumePhone,
+        pin: resumePin,
         deviceId,
         macAddress: mac || undefined,
       });
@@ -684,7 +708,7 @@ export default function Portal() {
     } catch (err) {
       setError(err.response?.data?.error || 'wifiLoginInvalid');
     } finally {
-      setWifiLoggingIn(false);
+      setResuming(false);
     }
   }
 
@@ -728,14 +752,7 @@ export default function Portal() {
         reference: paymentReference || undefined,
       });
       if (data.recovered && data.session?.active) {
-        applyPaidSession(data.session, {
-          routerToken,
-          phone,
-          setSession,
-          setWaiting,
-          setPaymentTimedOut,
-          setError,
-        });
+        applyPaidSession(data.session, { ...paidSessionHandlers, phone });
         return;
       }
       setWaiting(false);
@@ -768,14 +785,7 @@ export default function Portal() {
     } catch (err) {
       const data = err.response?.data;
       if (data?.recoverSession && data.active) {
-        applyPaidSession(data, {
-          routerToken,
-          phone,
-          setSession,
-          setWaiting,
-          setPaymentTimedOut,
-          setError,
-        });
+        applyPaidSession(data, { ...paidSessionHandlers, phone });
         return;
       }
       setError(data?.error || 'payFailed');
@@ -828,6 +838,37 @@ export default function Portal() {
   if (session?.active) {
     return (
       <PortalShell branding={branding} {...portalShellProps}>
+        {paidCredModal ? (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="paid-cred-title"
+          >
+            <div className="bg-white rounded-xl max-w-sm w-full p-5 text-center shadow-lg border border-gray-100">
+              <KeyRound className="w-8 h-8 text-brand mx-auto" strokeWidth={1.75} />
+              <h2 id="paid-cred-title" className="text-lg font-semibold text-navy mt-3">
+                {t('paidCredModalTitle')}
+              </h2>
+              <p className="text-sm text-navy/60 mt-2">{t('paidCredModalSave')}</p>
+              <div className="mt-4 p-3 rounded-lg bg-surface-muted border border-gray-200 text-left text-sm">
+                <p className="text-navy/50 text-xs font-medium tracking-wide">{t('username')}</p>
+                <p className="font-mono font-semibold text-navy mt-0.5">{paidCredModal.username}</p>
+                <p className="text-navy/50 text-xs font-medium tracking-wide mt-3">{t('wifiPin')}</p>
+                <p className="font-mono font-semibold text-brand mt-0.5">{paidCredModal.pin}</p>
+              </div>
+              <p className="text-xs text-navy/55 mt-4 leading-relaxed">{t('paidCredModalResume')}</p>
+              <button
+                type="button"
+                className="btn-primary w-full mt-4 py-3 text-sm"
+                style={accentStyle}
+                onClick={() => setPaidCredModal(null)}
+              >
+                {t('paidCredModalOk')}
+              </button>
+            </div>
+          </div>
+        ) : null}
         <PortalCard className="text-center">
           <CheckCircle className="w-8 h-8 text-signal mx-auto" strokeWidth={1.75} />
           <h1 className="text-xl font-semibold text-navy mt-4">{t('accessReady')}</h1>
@@ -990,39 +1031,33 @@ export default function Portal() {
           )}
         </div>
 
-        <div className="flex rounded-lg bg-surface-muted border border-gray-200 p-0.5 mb-6">
+        <div className="flex rounded-lg bg-surface-muted border border-gray-200 p-0.5 mb-6 gap-0.5">
           {[
             { id: 'pay', label: t('payTab'), icon: null },
             { id: 'voucher', label: t('voucherTab'), icon: Ticket },
+            { id: 'resume', label: t('resumeTab'), icon: RefreshCw },
           ].map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => { setMode(tab.id); setError(''); }}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-md text-sm font-medium transition-colors ${
-                mode === tab.id ? 'bg-white text-navy border border-gray-200' : 'text-navy/50 hover:text-navy/70'
+              className={`flex-1 flex items-center justify-center gap-1 px-1 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-colors leading-tight ${
+                mode === tab.id ? 'bg-white text-navy border border-gray-200 shadow-sm' : 'text-navy/50 hover:text-navy/70'
               }`}
             >
-              {tab.icon && <tab.icon className="w-3.5 h-3.5" />}
-              {tab.label}
+              {tab.icon && <tab.icon className="w-3.5 h-3.5 shrink-0" />}
+              <span className="text-center">{tab.label}</span>
             </button>
           ))}
         </div>
 
         {mode === 'voucher' ? (
           <div>
+            <p className="text-xs text-center text-navy/50 mb-4">{t('voucherTabHint')}</p>
             <label className="label-field text-center">{t('voucherCode')}</label>
             <input
               value={voucherCode}
-              onChange={(e) => {
-                const raw = e.target.value;
-                const digitsOnly = raw.replace(/\D/g, '');
-                if (digitsOnly.length === raw.replace(/\s/g, '').length && digitsOnly.length <= 9) {
-                  setVoucherCode(digitsOnly.slice(0, 9));
-                } else {
-                  setVoucherCode(raw.toUpperCase());
-                }
-              }}
+              onChange={(e) => setVoucherCode(e.target.value.toUpperCase())}
               placeholder={t('voucherPh')}
               className="input-field text-center font-mono text-lg tracking-widest uppercase mb-3"
             />
@@ -1044,8 +1079,39 @@ export default function Portal() {
               {redeeming ? t('redeeming') : t('redeem')}
             </button>
           </div>
+        ) : mode === 'resume' ? (
+          <div>
+            <p className="text-xs text-center text-navy/50 mb-4">{t('resumeTabHint')}</p>
+            <label className="label-field text-center">{t('resumePhone')}</label>
+            <input
+              type="tel"
+              value={resumePhone}
+              onChange={(e) => setResumePhone(e.target.value.replace(/\D/g, '').slice(0, 9))}
+              placeholder={t('phonePh')}
+              className="input-field text-center text-lg tracking-wide mb-3"
+            />
+            <label className="label-field text-center">{t('wifiPin')}</label>
+            <input
+              value={resumePin}
+              onChange={(e) => setResumePin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              placeholder={t('pinPh')}
+              inputMode="numeric"
+              className="input-field text-center font-mono text-lg tracking-widest mb-4"
+            />
+            {error && <p className="text-red-600 text-sm text-center mb-3 font-medium">{t(error, { defaultValue: error })}</p>}
+            <button
+              type="button"
+              onClick={handleResumeSession}
+              disabled={resumePhone.length < 9 || resumePin.length < 6 || resuming}
+              className="btn-primary w-full py-3.5 text-base"
+              style={accentStyle}
+            >
+              {resuming ? t('resuming') : t('resume')}
+            </button>
+          </div>
         ) : (
           <>
+            <p className="text-xs text-center text-navy/50 mb-4">{t('payTabHint')}</p>
             <div className="space-y-2.5 mb-5">
               {portal?.packages.map((pkg) => (
                 <button
@@ -1085,9 +1151,6 @@ export default function Portal() {
                   {t('operator', { op: operator })}
                 </p>
               )}
-              <p className="text-xs text-center text-navy/45 mt-2">
-                {t('payHint')}
-              </p>
             </div>
 
             {error && <p className="text-red-600 text-sm text-center mb-3 font-medium">{t(error, { defaultValue: error })}</p>}
@@ -1104,27 +1167,6 @@ export default function Portal() {
                   ? t('pay', { amount: selected.priceXaf.toLocaleString() })
                   : t('selectPackage')}
             </button>
-
-            <div className="mt-6 pt-5 border-t border-gray-200">
-              <p className="text-sm font-semibold text-navy text-center">{t('wifiLoginTitle')}</p>
-              <p className="text-xs text-navy/50 text-center mt-1">{t('wifiLoginHint')}</p>
-              <label className="label-field text-center mt-3">{t('wifiPin')}</label>
-              <input
-                value={wifiPin}
-                onChange={(e) => setWifiPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder={t('pinPh')}
-                inputMode="numeric"
-                className="input-field text-center font-mono text-lg tracking-widest mb-3"
-              />
-              <button
-                type="button"
-                onClick={handleWifiLogin}
-                disabled={phone.length < 9 || wifiPin.length < 6 || wifiLoggingIn}
-                className="btn-secondary w-full py-3 text-sm font-medium"
-              >
-                {wifiLoggingIn ? t('wifiLoggingIn') : t('wifiLogin')}
-              </button>
-            </div>
           </>
         )}
       </PortalCard>

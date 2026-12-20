@@ -6,10 +6,10 @@ description: "Owner-facing map of the guest page: Pay with MoMo, I have a vouche
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-portal-preview", "momo", "voucher redeem"]
-buttons: ["Pay with MoMo", "Sign in with WiFi login", "I have a voucher", "Check payment status", "Cancel and start over", "Connect to WiFi now", "Disconnect this device", "End session for all devices", "Retry", "Open in browser"]
+buttons: ["Pay with MoMo", "Voucher", "Resume", "Reconnect", "Check payment status", "Cancel and start over", "Connect to WiFi now", "Got it", "Disconnect this device", "End session for all devices", "Retry", "Open in browser"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.preview", "own.tut.paid-no-wifi", "tip.fair-use-message"]
-updatedAt: 2026-12-20
+updatedAt: 2026-12-21
 minutes: 13
 ---
 
@@ -69,15 +69,23 @@ Or **Router connectivity is degraded — payments may be delayed.**
 
 Location name, welcome text (from branding or **Pay with Mobile Money to get online instantly**). Time packages summarise as **… browse · Unlimited data**. Data packages show download + expiry. **Up to N devices** if shared. Upload MB/s only if you enabled **Show upload speed on packages**.
 
-Guest taps a package, then a tab.
+Guest taps a package, then one of three tabs: **Pay with MoMo**, **Voucher**, **Resume**.
 
 ### Tab **Pay with MoMo**
 
-Phone field placeholder **6XX XXX XXX**. Hint: **Pay via Campay — your phone number becomes your WiFi username. A PIN appears here after payment; then tap Connect.** Operator line **MTN Mobile Money detected** / **Orange Mobile Money detected**.
+Hint: **New here? Pick a package and pay with MoMo on this phone.** Package list, then phone placeholder **6XX XXX XXX**. Secondary hint: **Campay will prompt on your phone. Your number becomes your WiFi username.** Operator line **MTN Mobile Money detected** / **Orange Mobile Money detected**.
 
 Primary **Pay N XAF** (busy **Processing...**). Errors **Payment failed**, **Select a package**, **Payment failed. Please try again.**
 
-Below the pay button: **Already paid?** Enter the same MoMo number and the **WiFi PIN** from after payment, then **Sign in with WiFi login** (busy **Signing in…**). Paid time keeps running after **Log out**; this signs them back in until that time ends. Errors **That phone and PIN do not match a paid session at this hotspot.** / **Your paid time has ended. Buy a package to continue.** Guests can also type the phone number on **I have a voucher** with the same PIN — works the same.
+After Campay confirms, a modal **Payment OK — save this login** shows **Username** and **WiFi PIN**, short save text, and **Next time, open the Resume tab and enter the same number and WiFi PIN.** Button **Got it** — then **Access ready** as before.
+
+### Tab **Resume**
+
+For guests who already paid with MoMo. Hint: **Already paid with MoMo? Same number and WiFi PIN as after payment.** Fields **MoMo number (WiFi username)** and **WiFi PIN**. Button **Reconnect** (busy **Reconnecting…**). Errors **That number and PIN do not match a paid session at this hotspot.** / **Your paid time has ended. Buy a package to continue.** Paid time keeps running after **Log out** until the package clock ends.
+
+### Tab **Voucher** (label **Voucher** on small screens; was **I have a voucher**)
+
+Hint: **Paper or PDF code from the shop.** **Voucher code** placeholder **SPAI-XXXX-XXXX** only — not a phone number.
 
 ### Waiting for MoMo
 
@@ -95,13 +103,7 @@ Below the pay button: **Already paid?** Enter the same MoMo number and the **WiF
 
 Timeout copy: **Still waiting for MoMo approval. Tap “Check payment status” if you already paid.**
 
-### Tab **I have a voucher**
-
-**Voucher code** placeholder **SPAI-XXXX-XXXX**.
-
-**PIN** placeholder **6-digit PIN**.
-
-**Redeem voucher** (busy **Redeeming...**). Error **Invalid voucher code** (or server text). Needs both code and six PIN digits.
+**PIN** placeholder **6-digit PIN**. **Redeem voucher** (busy **Redeeming...**). Error **Invalid voucher code**.
 
 ### Access ready
 
