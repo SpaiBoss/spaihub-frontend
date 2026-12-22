@@ -302,5 +302,25 @@
     "ctaTitle": "Ready to contribute?",
     "ctaSubtitle": "Create a contributor account. SpaiHub will match you to a nearby site and handle the physical link."
   },
-  "finalCtaEyebrow": "Deploy"
+  "finalCtaEyebrow": "Deploy",
+  "ownerApp": {
+    "seoTitle": "SpaiHub Owner app for Android",
+    "seoDescription": "Download the SpaiHub Owner APK: revenue, live sessions, vouchers, and MoMo withdrawals on your phone.",
+    "eyebrow": "Android · Owners",
+    "title": "Run your hotspot from your pocket.",
+    "subtitle": "The owner app uses the same account as the web dashboard. Guests still pay on the captive portal.",
+    "body": "Install the APK on your Android phone, sign in with email and password (and authenticator if enabled), then use Today, Live, Vouchers, Wallet, and Account.",
+    "version": "Current release: {{version}}",
+    "comingSoon": "No APK is published yet.",
+    "downloadCount": "{{count}} downloads via SpaiHub",
+    "download": "Download APK",
+    "steps": [
+      "On your phone, allow installs from your browser (Unknown apps) if Android asks.",
+      "Tap Download APK and wait for the file to finish.",
+      "Open the file and install. Sign in with your owner email."
+    ],
+    "signInHint": "Already have an account?",
+    "signIn": "Owner sign in",
+    "helpLink": "Sideload help →"
+  }
 }

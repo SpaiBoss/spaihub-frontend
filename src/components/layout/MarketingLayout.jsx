@@ -21,6 +21,7 @@ const FOOTER_PRODUCT = [
   { to: '/features', key: 'nav.features' },
   { to: '/how-it-works', key: 'nav.howItWorks' },
   { to: '/pricing', key: 'nav.pricing' },
+  { to: '/app', key: 'nav.ownerApp' },
   { to: '/for/mikrotik', key: 'nav.mikrotik' },
   { to: '/for/mobile-money', key: 'nav.mobileMoney' },
   { to: '/for/vouchers', key: 'nav.vouchers' },

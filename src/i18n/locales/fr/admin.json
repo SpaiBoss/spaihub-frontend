@@ -241,6 +241,24 @@
     "posting": "Envoi…",
     "postSample": "Envoyer le relevé"
   },
+  "ownerApp": {
+    "title": "APK Owner Android",
+    "subtitle": "Envoyez d’abord l’APK sur R2, puis enregistrez la clé objet ici. Les téléchargements passent par /api/public/owner-app/download.",
+    "versionLabel": "Libellé de version",
+    "r2Key": "Clé objet R2",
+    "notes": "Notes de version (optionnel)",
+    "publishActivate": "Publier et activer",
+    "publishing": "Publication…",
+    "published": "Version publiée",
+    "publishError": "Publication impossible",
+    "activateError": "Activation impossible",
+    "activated": "Version activée",
+    "loadError": "Chargement des versions impossible",
+    "loading": "Chargement…",
+    "active": "En ligne : {{version}} · {{count}} téléchargements · {{key}}",
+    "live": "actif",
+    "setActive": "Activer"
+  },
   "cWithdrawals": {
     "title": "Paiements contributeurs",
     "description": "Retraits MoMo pour la bande passante.",

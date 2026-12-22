@@ -49,6 +49,7 @@ import ForMikrotik from './pages/marketing/ForMikrotik';
 import ForMobileMoney from './pages/marketing/ForMobileMoney';
 import ForVouchers from './pages/marketing/ForVouchers';
 import ForContributors from './pages/marketing/ForContributors';
+import OwnerApp from './pages/marketing/OwnerApp';
 
 import ContributorLogin from './pages/contributor/ContributorLogin';
 import ContributorRegister from './pages/contributor/ContributorRegister';
@@ -91,6 +92,7 @@ export default function App() {
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/faq" element={<Faq />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/app" element={<OwnerApp />} />
               <Route path="/for/mikrotik" element={<ForMikrotik />} />
               <Route path="/for/mobile-money" element={<ForMobileMoney />} />
               <Route path="/for/vouchers" element={<ForVouchers />} />
@@ -108,13 +110,14 @@ export default function App() {
               </Route>
             </Route>
 
-            <Route path="/fr" element={<MarketingLayout />}>
+              <Route path="/fr" element={<MarketingLayout />}>
               <Route index element={<Landing />} />
               <Route path="features" element={<Features />} />
               <Route path="how-it-works" element={<HowItWorks />} />
               <Route path="pricing" element={<Pricing />} />
               <Route path="faq" element={<Faq />} />
               <Route path="contact" element={<Contact />} />
+              <Route path="app" element={<OwnerApp />} />
               <Route path="for/mikrotik" element={<ForMikrotik />} />
               <Route path="for/mobile-money" element={<ForMobileMoney />} />
               <Route path="for/vouchers" element={<ForVouchers />} />

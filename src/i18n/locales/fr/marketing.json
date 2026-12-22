@@ -302,5 +302,25 @@
     "ctaTitle": "Prêt à contribuer ?",
     "ctaSubtitle": "Créez un compte contributeur. SpaiHub vous relie à un site proche et gère la liaison physique."
   },
-  "finalCtaEyebrow": "Déployer"
+  "finalCtaEyebrow": "Déployer",
+  "ownerApp": {
+    "seoTitle": "Application SpaiHub Owner pour Android",
+    "seoDescription": "Téléchargez l’APK SpaiHub Owner : revenus, sessions en direct, bons et retraits MoMo sur votre téléphone.",
+    "eyebrow": "Android · Propriétaires",
+    "title": "Gérez votre hotspot depuis votre poche.",
+    "subtitle": "L’app propriétaire utilise le même compte que le tableau de bord web. Les clients paient toujours sur le portail captif.",
+    "body": "Installez l’APK sur votre téléphone Android, connectez-vous avec e-mail et mot de passe (et l’authentificateur si activé), puis utilisez Aujourd’hui, En direct, Bons, Portefeuille et Compte.",
+    "version": "Version actuelle : {{version}}",
+    "comingSoon": "Aucun APK n’est publié pour le moment.",
+    "downloadCount": "{{count}} téléchargements via SpaiHub",
+    "download": "Télécharger l’APK",
+    "steps": [
+      "Sur le téléphone, autorisez l’installation depuis le navigateur si Android le demande.",
+      "Appuyez sur Télécharger l’APK et attendez la fin du téléchargement.",
+      "Ouvrez le fichier et installez. Connectez-vous avec votre e-mail propriétaire."
+    ],
+    "signInHint": "Vous avez déjà un compte ?",
+    "signIn": "Connexion propriétaire",
+    "helpLink": "Aide sideload →"
+  }
 }

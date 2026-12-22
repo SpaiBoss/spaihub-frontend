@@ -241,6 +241,24 @@
     "posting": "Posting…",
     "postSample": "Post sample"
   },
+  "ownerApp": {
+    "title": "Owner Android APK",
+    "subtitle": "Upload the APK to R2 first, then register the object key here. Download counts come from /api/public/owner-app/download.",
+    "versionLabel": "Version label",
+    "r2Key": "R2 object key",
+    "notes": "Release notes (optional)",
+    "publishActivate": "Publish and activate",
+    "publishing": "Publishing…",
+    "published": "Release published",
+    "publishError": "Could not publish release",
+    "activateError": "Could not activate release",
+    "activated": "Release activated",
+    "loadError": "Could not load releases",
+    "loading": "Loading releases…",
+    "active": "Live: {{version}} · {{count}} downloads · {{key}}",
+    "live": "active",
+    "setActive": "Set active"
+  },
   "cWithdrawals": {
     "title": "Contributor payouts",
     "description": "MoMo withdrawals for spare-uplink earnings.",

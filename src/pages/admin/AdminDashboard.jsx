@@ -17,6 +17,7 @@ import api from '../../services/api';
 import { AdminGuard, AdminLayout } from './AdminLogin';
 import { Card, Skeleton, EmptyState, Button } from '../../components/ui';
 import AccountingExportBar from '../../components/AccountingExportBar';
+import AdminOwnerAppPanel from '../../components/admin/AdminOwnerAppPanel';
 import {
   ChartTooltip,
   ChartGradientDefs,
@@ -154,6 +155,8 @@ export default function AdminDashboard() {
               </ResponsiveContainer>
             </Card>
           )}
+
+          <AdminOwnerAppPanel />
           </>
           )}
         </div>
