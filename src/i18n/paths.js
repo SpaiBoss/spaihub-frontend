@@ -68,5 +68,5 @@ export function publicSiteUrl() {
   const fromEnv = String(import.meta.env.VITE_PUBLIC_SITE_URL || '').replace(/\/$/, '');
   if (fromEnv) return fromEnv;
   if (typeof window !== 'undefined' && window.location?.origin) return window.location.origin;
-  return 'https://spaihub.net';
+  return 'https://spaihub-frontend.onrender.com';
 }

@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const site = (process.env.VITE_PUBLIC_SITE_URL || 'https://spaihub.net').replace(/\/$/, '');
+const site = (process.env.VITE_PUBLIC_SITE_URL || 'https://spaihub-frontend.onrender.com').replace(/\/$/, '');
 const today = new Date().toISOString().slice(0, 10);
 
 const marketing = [

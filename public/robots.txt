@@ -10,4 +10,4 @@ Disallow: /contributor
 Disallow: /login
 Disallow: /register
 
-Sitemap: https://spaihub.net/sitemap.xml
+Sitemap: https://spaihub-frontend.onrender.com/sitemap.xml
