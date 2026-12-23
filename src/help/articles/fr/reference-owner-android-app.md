@@ -8,7 +8,7 @@ section: reference
 intents: ["android", "application propriétaire", "apk", "sideload", "téléchargement"]
 buttons: ["Télécharger l’APK"]
 related: ["own.ref.settings", "own.tut.account"]
-updatedAt: 2026-12-22
+updatedAt: 2026-12-23
 minutes: 5
 ---
 
@@ -21,7 +21,7 @@ minutes: 5
 - Page publique : **[/app](/fr/app)** (anglais : **[/app](/app)**).
 - L’**Accueil** du tableau de bord affiche aussi la version et un lien quand un APK est publié.
 
-Appuyez sur **Télécharger l’APK**. Le navigateur passe par l’API SpaiHub, qui compte le téléchargement puis vous envoie vers le fichier sur Cloudflare R2.
+Appuyez sur **Télécharger l’APK**. Le navigateur passe par l’API SpaiHub, qui compte le téléchargement et envoie le fichier depuis le stockage sécurisé (comme pour les logos propriétaire).
 
 ## Installation sur Android
 

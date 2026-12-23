@@ -8,7 +8,7 @@ section: reference
 intents: ["android", "owner app", "apk", "sideload", "download"]
 buttons: ["Download APK"]
 related: ["own.ref.settings", "own.tut.account"]
-updatedAt: 2026-12-22
+updatedAt: 2026-12-23
 minutes: 5
 ---
 
@@ -21,7 +21,7 @@ minutes: 5
 - Marketing page: **[/app](/app)** (French: **[/fr/app](/fr/app)**).
 - Owner dashboard **Home** also shows version and a download link when an APK is published.
 
-Tap **Download APK**. Your browser hits SpaiHub’s API, which counts the download and sends you to the file on Cloudflare R2.
+Tap **Download APK**. Your browser hits SpaiHub’s API, which counts the download and streams the APK from secure storage (same pattern as owner logos).
 
 ## Install on Android
 
