@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Retirer vers MoMo", "Valider le retrait", "Code authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-12-16
+updatedAt: 2026-12-25
 minutes: 11
 ---
 
@@ -34,7 +34,7 @@ Il n’y a **pas de tableau ledger** sur cet écran aujourd’hui. Vous n’y tr
 
 **Réservé aux contributeurs** — XAF que **SpaiHub** retient pour que les contributeurs de liaison montante puissent être payés pour les Go relevés. Vous ne pouvez pas retirer la tranche réservée. L’icône d’aide à côté du montant ouvre [Disponible vs réservé contributeurs](/fr/help/contributor-reserve). Si vous n’avez pas de liaisons contributeurs sur vos sites, vous voyez en général seulement **Solde disponible**.
 
-**Commission plateforme** — pourcentage pris sur les **ventes MoMo réussies** avant crédit, et le même pourcentage pris sur ce portefeuille à la première utilisation d’un code bon. Le pourcentage en vigueur est imprimé sur la page. La valeur faciale n’ajoute pas de solde (vous avez déjà encaissé le cash). Les bons restent désactivés jusqu’à votre demande et l’activation par SpaiHub. La demande prévient qu’un usage malveillant peut entraîner une amende de 10 000 XAF et la suspension. Les appareils supplémentaires sur un même code partagent une seule commission. Le code ne fonctionne pas si le portefeuille ne couvre pas cette commission.
+**Commission plateforme** — pourcentage pris sur les **ventes MoMo réussies** avant crédit, et le même pourcentage pris sur ce portefeuille à la première utilisation d’un code bon. **Votre** pourcentage s’affiche sur **Portefeuille**, **Bons** et **Tableau de bord** (il peut différer du tarif par défaut du site public si SpaiTrace applique un tarif partenaire sur votre compte). La valeur faciale n’ajoute pas de solde (vous avez déjà encaissé le cash). Les bons restent désactivés jusqu’à votre demande et l’activation par SpaiHub. La demande prévient qu’un usage malveillant peut entraîner une amende de 10 000 XAF et la suspension. Les appareils supplémentaires sur un même code partagent une seule commission. Le code ne fonctionne pas si le portefeuille ne couvre pas cette commission.
 
 **En file** — Campay n’a pas pu terminer automatiquement ; un opérateur termine le transfert MoMo. C’est un **chemin de succès**, pas une demande ratée.
 
@@ -61,7 +61,7 @@ Sous le bouton :
 
 **Les ventes MoMo créditent votre portefeuille après la commission (X %). Un bon utilisé n’ajoute pas son prix. Le même pourcentage est prélevé sur ce portefeuille à la première utilisation du code.**
 
-Le pourcentage est la config publique en vigueur, pas une estimation. Si un invité a payé 500 XAF MoMo, vous ne retirez pas 500. S’il utilise un bon, la valeur faciale reste hors du portefeuille et la commission en sort.
+Le pourcentage correspond à votre compte connecté (le même chiffre sur Portefeuille et Bons), pas une estimation du site marketing. Si un invité a payé 500 XAF MoMo, vous ne retirez pas 500. S’il utilise un bon, la valeur faciale reste hors du portefeuille et la commission en sort.
 
 ### **Retirer vers MoMo**
 

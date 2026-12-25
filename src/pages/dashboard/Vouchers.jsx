@@ -7,7 +7,7 @@ import { StatusBadge, Button, Card, EmptyState, InfoTooltip, Pagination, TableSh
 import VoucherFormModal from '../../components/VoucherFormModal';
 import VoucherPdfModal from '../../components/VoucherPdfModal';
 import { formatOwnerPackageSummary } from '../../utils/packages';
-import { usePublicConfig } from '../../hooks/usePublicConfig';
+import { useOwnerPlatformFee } from '../../hooks/useOwnerPlatformFee';
 
 const STATUS_OPTIONS = ['', 'UNUSED', 'REDEEMED', 'EXPIRED', 'REVOKED'];
 
@@ -28,7 +28,7 @@ export default function Vouchers() {
   const [access, setAccess] = useState({ vouchersEnabled: false, pending: false });
   const [confirmWarning, setConfirmWarning] = useState(false);
   const [requesting, setRequesting] = useState(false);
-  const { platformFeePercent } = usePublicConfig();
+  const { platformFeePercent } = useOwnerPlatformFee();
 
   async function loadLocations() {
     try {

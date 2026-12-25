@@ -10,6 +10,7 @@ import { usePublicConfig, whatsappUrl } from '../../hooks/usePublicConfig';
 
 export default function ForMikrotik() {
   const { t } = useTranslation('marketing');
+  const { t: tc } = useTranslation();
   const { contactWhatsApp } = usePublicConfig();
   const wa = whatsappUrl(contactWhatsApp, t('waMikrotik'));
 
@@ -45,6 +46,19 @@ export default function ForMikrotik() {
       </MarketingSection>
 
       <MarketingSection className="py-14 sm:py-16">
+        <MarketingHeading
+          title={t('forMikrotik.securityTitle')}
+          subtitle={t('forMikrotik.securitySub')}
+        />
+        <LocaleLink to="/for/mobile-money" className="mt-6 inline-block font-mono text-xs tracking-wide text-brand font-medium hover:text-brand-dark transition-colors">
+          {tc('nav.mobileMoney')} →
+        </LocaleLink>
+        <LocaleLink to="/for/vouchers" className="mt-3 sm:mt-0 sm:ml-6 inline-block font-mono text-xs tracking-wide text-brand font-medium hover:text-brand-dark transition-colors">
+          {tc('nav.vouchers')} →
+        </LocaleLink>
+      </MarketingSection>
+
+      <MarketingSection tone="muted" className="py-14 sm:py-16">
         <MarketingHeading
           title={t('forMikrotik.onlineTitle')}
           subtitle={t('forMikrotik.onlineSub')}

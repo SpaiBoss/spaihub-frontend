@@ -13,6 +13,9 @@ export default function AdminOwners() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [feeEdit, setFeeEdit] = useState(null);
+  const [feeDraft, setFeeDraft] = useState('');
+  const [feeSaving, setFeeSaving] = useState(false);
 
   async function load(currentPage = page) {
     setLoading(true);
@@ -57,6 +60,37 @@ export default function AdminOwners() {
     }
   }
 
+  function openFeeEdit(owner) {
+    setFeeEdit(owner);
+    setFeeDraft(
+      owner.platformFeePercentOverride != null ? String(owner.platformFeePercentOverride) : ''
+    );
+  }
+
+  async function savePlatformFee(nullOverride = false) {
+    if (!feeEdit) return;
+    let platformFeePercent = null;
+    if (!nullOverride) {
+      const n = Number(feeDraft);
+      if (!Number.isInteger(n) || n < 5 || n > 30) {
+        toast.error(t('owners.platformFeeInvalid'));
+        return;
+      }
+      platformFeePercent = n;
+    }
+    setFeeSaving(true);
+    try {
+      await api.patch(`/api/admin/owners/${feeEdit.id}/platform-fee`, { platformFeePercent });
+      toast.success(nullOverride ? t('owners.platformFeeReset') : t('owners.platformFeeSaved'));
+      setFeeEdit(null);
+      load(page);
+    } catch (err) {
+      toast.error(err.response?.data?.error || t('owners.platformFeeFailed'));
+    } finally {
+      setFeeSaving(false);
+    }
+  }
+
   async function toggleStatus(id, currentStatus) {
     const newStatus = currentStatus === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
     try {
@@ -89,6 +123,7 @@ export default function AdminOwners() {
                 <th>{t('cols.transactions')}</th>
                 <th>{t('cols.revenue')}</th>
                 <th>{t('cols.wallet')}</th>
+                <th>{t('cols.platformFee')}</th>
                 <th>{t('cols.joined')}</th>
                 <th>{t('owners.vouchersOn')}</th>
                 <th className="sticky-actions">{t('cols.actions')}</th>
@@ -98,12 +133,12 @@ export default function AdminOwners() {
               {loading ? (
                 [...Array(5)].map((_, i) => (
                   <tr key={i}>
-                    <td colSpan={10}><Skeleton className="h-10 my-1" /></td>
+                    <td colSpan={11}><Skeleton className="h-10 my-1" /></td>
                   </tr>
                 ))
               ) : owners.length === 0 ? (
                 <tr>
-                  <td colSpan={10}>
+                  <td colSpan={11}>
                     <EmptyState title={t('owners.emptyTitle')} description={t('owners.emptyBody')} />
                   </td>
                 </tr>
@@ -117,6 +152,19 @@ export default function AdminOwners() {
                     <td>{o.totalTransactions}</td>
                     <td>{o.totalRevenue.toLocaleString()} XAF</td>
                     <td>{o.walletBalance.toLocaleString()} XAF</td>
+                    <td className="text-xs whitespace-nowrap">
+                      {o.platformFeePercent}%
+                      {o.platformFeePercentOverride == null && (
+                        <span className="text-navy/45 ml-1">{t('owners.feeDefault')}</span>
+                      )}
+                      <button
+                        type="button"
+                        className="block mt-1 text-brand font-medium hover:underline"
+                        onClick={() => openFeeEdit(o)}
+                      >
+                        {t('owners.editPlatformFee')}
+                      </button>
+                    </td>
                     <td>{new Date(o.createdAt).toLocaleDateString()}</td>
                     <td className="text-xs">
                       {o.vouchersEnabled
@@ -176,6 +224,48 @@ export default function AdminOwners() {
           limit={pagination.limit}
           onPageChange={setPage}
         />
+
+        {feeEdit && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 p-4"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg border border-navy/10">
+              <h2 className="text-lg font-semibold text-navy">
+                {t('owners.platformFeeTitle', { name: feeEdit.name })}
+              </h2>
+              <p className="mt-2 text-sm text-navy/60">{t('owners.platformFeeHint')}</p>
+              <p className="mt-3 text-sm text-navy/70">
+                {t('cols.platformFee')}: <strong>{feeEdit.platformFeePercent}%</strong>
+              </p>
+              <label className="block mt-4 text-sm font-medium text-navy">
+                {t('cols.platformFee')} (%)
+                <input
+                  type="number"
+                  min={5}
+                  max={30}
+                  step={1}
+                  className="mt-1 w-full rounded border border-navy/20 px-3 py-2 font-mono"
+                  value={feeDraft}
+                  onChange={(e) => setFeeDraft(e.target.value)}
+                  placeholder="10"
+                />
+              </label>
+              <div className="mt-6 flex flex-wrap gap-2 justify-end">
+                <Button type="button" variant="secondary" onClick={() => setFeeEdit(null)} disabled={feeSaving}>
+                  {tc('actions.cancel')}
+                </Button>
+                <Button type="button" variant="secondary" onClick={() => savePlatformFee(true)} disabled={feeSaving}>
+                  {t('owners.resetFee')}
+                </Button>
+                <Button type="button" onClick={() => savePlatformFee(false)} disabled={feeSaving}>
+                  {t('owners.saveFee')}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </AdminLayout>
     </AdminGuard>
   );

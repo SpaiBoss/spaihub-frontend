@@ -1,5 +1,5 @@
 {
-  "footerTagline": "Vendez le WiFi avec le Mobile Money. Prêt pour MikroTik. Fait pour les propriétaires hotspot au Cameroun.",
+  "footerTagline": "Facturation hotspot MikroTik au Cameroun — MoMo, bons, retrait portefeuille et appli Owner Android.",
   "waLearn": "Bonjour — je veux en savoir plus sur SpaiHub pour mon hotspot.",
   "waSetup": "Bonjour — j’ai besoin d’aide pour installer SpaiHub.",
   "waPricing": "Bonjour — j’ai une question sur les tarifs SpaiHub.",
@@ -21,7 +21,7 @@
     "h1Line1": "Vendez le WiFi.",
     "h1Line2": "Encaissez en MoMo.",
     "h1Line3": "Puis dormez.",
-    "heroLead": "Campay sur le portail. Bons imprimés pour les clients cash. Portefeuille vers MoMo — sur le MikroTik que vous avez déjà.",
+    "heroLead": "WiFi au comptoir : Campay sur le portail, bons imprimés, retrait MoMo sur votre téléphone — et l’appli Owner Android pour le direct et le portefeuille.",
     "problemEyebrow": "Le problème",
     "problemTitle": "Les bons à la main et le MoMo à courir après, ce n’est pas un commerce.",
     "problemSubtitle": "Codes Excel, routeurs hors ligne et sessions non payées font fuir le chiffre. SpaiHub remplace ce bricolage pour les propriétaires qui vendent à l’heure ou au mégaoctet.",
@@ -98,6 +98,7 @@
       { "time": "07:00", "title": "Vous ouvrez le tableau de bord", "detail": "Ventes, sessions et santé des routeurs — déjà totalisés.", "tag": "Rapports" }
     ],
     "features": [
+      { "title": "Appli Owner Android", "body": "Aujourd’hui, En direct, bons et portefeuille sur votre téléphone — même compte que le tableau de bord. Installez via /app." },
       { "title": "Paiements MoMo", "body": "Les abonnés paient avec MTN ou Orange via Campay. Ils valident sur le téléphone et reçoivent les identifiants WiFi tout de suite." },
       { "title": "Bons et PDF", "body": "Imprimez des lots avec PIN pour cafés, cités universitaires et événements. Révoquez au besoin." },
       { "title": "Commandes MikroTik", "body": "Heartbeat, grant et kick passent par des planificateurs sur le routeur que vous avez déjà." },
@@ -184,6 +185,7 @@
     "subscriberPays": "L’abonné paie",
     "youReceive": "Vous recevez",
     "feeLine": "SpaiHub ({{fee}} %)",
+    "partnerRates": "Un tarif partenaire ou volume peut être appliqué sur votre compte par l’admin SpaiTrace. Le site public affiche le tarif par défaut.",
     "whiteLabel": "Questions de marque blanche ou d’accord sur mesure ?",
     "contactLink": "Contactez-nous",
     "ctaTitle": "Créez votre compte gratuit.",
@@ -199,7 +201,8 @@
     "ctaSubtitle": "Écrivez-nous sur WhatsApp ou créez un compte gratuit. Les guides détaillés sont dans l’Aide.",
     "helpLink": "Ouvrir le centre d’aide",
     "items": [
-      { "q": "Qu’est-ce que SpaiHub ?", "a": "SpaiHub est une plateforme de facturation hotspot pour les opérateurs camerounais. Les abonnés paient en Mobile Money ou utilisent un bon ; vous gérez sites MikroTik, forfaits et retraits depuis un seul tableau de bord." },
+      { "q": "Pour qui est SpaiHub ?", "a": "Pour les propriétaires de hotspots MikroTik de quartier ou de boutique au Cameroun — cafés, couloirs, auberges, petites zones WiFi. Ce n’est pas une console FAI fibre ; c’est MoMo + bons + retrait sur le routeur que vous avez déjà." },
+      { "q": "Qu’est-ce que SpaiHub ?", "a": "Facturation hotspot pour le Cameroun : Campay MoMo, bons imprimés, scripts MikroTik, retraits portefeuille, aide FR/EN et appli Owner Android — depuis un tableau de bord." },
       { "q": "Faut-il du matériel neuf ?", "a": "Non. SpaiHub est fait pour les MikroTik que vous avez déjà. Depuis le tableau de bord vous copiez un script hotspot (une fois) et un script de connexion SpaiHub (heartbeat + commandes)." },
       { "q": "Comment les abonnés paient-ils ?", "a": "Via Campay sur le portail captif — MTN MoMo ou Orange Money. Ils valident sur le téléphone et reçoivent identifiant WiFi et PIN tout de suite. Les bons imprimés restent pour le cash." },
       { "q": "Quand suis-je payé ?", "a": "Chaque vente MoMo réussie crédite votre portefeuille SpaiHub après {{fee}} % de commission. Retirez vers votre numéro MoMo. Les bons ne créditent pas le portefeuille — c’est du stock déjà vendu hors ligne." },
@@ -238,7 +241,9 @@
     "onlineTitle": "En ligne veut dire que le Hex parle.",
     "onlineSub": "Si les abonnés paient sans jamais se connecter, vérifiez /system scheduler print — il faut spaihub-heartbeat et spaihub-commands. Le heartbeat seul ne suffit pas.",
     "ctaTitle": "Collez les scripts depuis votre tableau de bord.",
-    "ctaSub": "Sites → routeur → Setup. MikroTik physique ou CHR."
+    "ctaSub": "Sites → routeur → Setup. MikroTik physique ou CHR.",
+    "securityTitle": "Contrôle en pull — pas de port Winbox.",
+    "securitySub": "Votre routeur se connecte selon un planning et récupère les grants. SpaiHub n’a pas besoin d’un Winbox ou API entrant sur votre LAN — moins de trous sur un Hex de boutique."
   },
   "forMoMo": {
     "seoTitle": "Paiements WiFi Mobile Money | SpaiHub",

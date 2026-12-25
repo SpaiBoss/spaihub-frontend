@@ -1,5 +1,5 @@
 {
-  "footerTagline": "Sell WiFi with Mobile Money. MikroTik-ready. Built for Cameroon hotspot owners.",
+  "footerTagline": "MikroTik hotspot billing in Cameroon — MoMo, vouchers, wallet payout, and the Owner Android app.",
   "waLearn": "Hi — I want to learn about SpaiHub for my hotspot.",
   "waSetup": "Hi — I need help setting up SpaiHub.",
   "waPricing": "Hi — I have a question about SpaiHub pricing.",
@@ -21,7 +21,7 @@
     "h1Line1": "Sell WiFi.",
     "h1Line2": "Get paid on MoMo.",
     "h1Line3": "Then sleep.",
-    "heroLead": "Campay on the portal. Printed vouchers for walk-ins. Wallet out to MoMo — on the MikroTik you already run.",
+    "heroLead": "Shop-counter WiFi: Campay on the portal, printed vouchers for walk-ins, withdraw to MoMo from your phone — plus the Owner Android app for live sales and wallet.",
     "problemEyebrow": "The problem",
     "problemTitle": "Manual vouchers and chasing MoMo are not a business.",
     "problemSubtitle": "Spreadsheet codes, offline routers, and unpaid sessions leak revenue. SpaiHub replaces that stack for hotspot owners who sell by the hour or the megabyte.",
@@ -98,6 +98,7 @@
       { "time": "07:00", "title": "You check the dashboard", "detail": "Sales, sessions, and router health — already totalled.", "tag": "Reports" }
     ],
     "features": [
+      { "title": "Owner Android app", "body": "Today, Live, vouchers, and wallet on your phone — same login as the dashboard. Install from /app." },
       { "title": "MoMo payments", "body": "Subscribers pay with MTN or Orange via Campay. Approve on the phone, get WiFi credentials instantly." },
       { "title": "Vouchers & PDFs", "body": "Print batches with PIN codes for cafés, hostels, and events. Revoke when you need to." },
       { "title": "MikroTik commands", "body": "Heartbeat, grant, and kick run through schedulers on the router you already own." },
@@ -184,6 +185,7 @@
     "subscriberPays": "Subscriber pays",
     "youReceive": "You receive",
     "feeLine": "SpaiHub ({{fee}}%)",
+    "partnerRates": "Partner or volume rates may be set on your account by SpaiTrace admin. Public pricing shows the default fee.",
     "whiteLabel": "Questions about white-label or custom agreements?",
     "contactLink": "Contact us",
     "ctaTitle": "Create your free account.",
@@ -199,7 +201,8 @@
     "ctaSubtitle": "Message us on WhatsApp or start a free account and explore the dashboard. Longer how-tos live in Help.",
     "helpLink": "Open the Help Center",
     "items": [
-      { "q": "What is SpaiHub?", "a": "SpaiHub is a hotspot billing platform for Cameroon operators. Subscribers pay with Mobile Money or redeem vouchers; you manage MikroTik locations, packages, and wallet withdrawals from one dashboard." },
+      { "q": "Who is SpaiHub for?", "a": "Neighborhood and shop-counter MikroTik hotspot owners in Cameroon — cafés, corridors, hostels, and small WiFi zones. SpaiHub is not a fibre WISP console; it is MoMo + vouchers + payout on the router you already run." },
+      { "q": "What is SpaiHub?", "a": "SpaiHub is hotspot billing for Cameroon: Campay MoMo, printed vouchers, MikroTik scripts, wallet withdrawals, EN/FR help, and an Owner Android app — from one dashboard." },
       { "q": "Do I need new hardware?", "a": "No. SpaiHub is built for MikroTik routers you already run. From the dashboard you copy a hotspot setup script (once) and a SpaiHub connection script (heartbeat + commands)." },
       { "q": "How do subscribers pay?", "a": "Through Campay on the captive portal — MTN MoMo or Orange Money. They approve on their phone and receive WiFi username and PIN immediately. Printed vouchers work when cash still rules." },
       { "q": "When do I get paid?", "a": "Each successful MoMo sale credits your SpaiHub wallet after the {{fee}}% platform fee. Withdraw to your MoMo number from the wallet page. Voucher redemptions do not credit the wallet — they are prepaid stock you sold offline." },
@@ -238,7 +241,9 @@
     "onlineTitle": "Online means the Hex is talking.",
     "onlineSub": "If subscribers pay but never get online, check /system scheduler print — you need both spaihub-heartbeat and spaihub-commands. Heartbeat alone is not enough.",
     "ctaTitle": "Paste the scripts from your dashboard.",
-    "ctaSub": "Locations → router → Setup. Physical MikroTik or CHR."
+    "ctaSub": "Locations → router → Setup. Physical MikroTik or CHR.",
+    "securityTitle": "Pull-based control — no Winbox port-forward.",
+    "securitySub": "Your router checks in on a schedule and picks up grants. SpaiHub does not need inbound Winbox or API on your LAN — fewer open holes on a shop Hex."
   },
   "forMoMo": {
     "seoTitle": "Mobile Money WiFi payments | SpaiHub",

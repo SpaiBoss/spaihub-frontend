@@ -42,6 +42,7 @@
     "transactions": "Transactions",
     "revenue": "Revenue",
     "wallet": "Wallet",
+    "platformFee": "Platform fee",
     "joined": "Joined",
     "actions": "Actions",
     "owner": "Owner",
@@ -115,7 +116,17 @@
     "vouchersEnabled": "Vouchers enabled",
     "vouchersSuspended": "Vouchers suspended",
     "vouchersFined": "10,000 XAF fine applied and vouchers suspended",
-    "vouchersFailed": "Could not update vouchers"
+    "vouchersFailed": "Could not update vouchers",
+    "feeDefault": "(default)",
+    "editPlatformFee": "Edit fee",
+    "platformFeeTitle": "Platform fee for {{name}}",
+    "platformFeeHint": "Integer 5–30%. Applies to MoMo sales and voucher first-use debits. Reset to use the global default (10% on public pricing).",
+    "platformFeeSaved": "Platform fee updated",
+    "platformFeeReset": "Reset to default fee",
+    "platformFeeFailed": "Could not update platform fee",
+    "platformFeeInvalid": "Enter a whole number from 5 to 30",
+    "saveFee": "Save",
+    "resetFee": "Reset to default"
   },
   "locations": {
     "title": "Locations",

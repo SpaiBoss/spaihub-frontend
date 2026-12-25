@@ -20,7 +20,7 @@ import api from '../../services/api';
 import { Card, EmptyState, Skeleton, StatCard, StatusBadge } from '../../components/ui';
 import AccountingExportBar from '../../components/AccountingExportBar';
 import OwnerAppDownloadCard from '../../components/OwnerAppDownloadCard';
-import { usePublicConfig } from '../../hooks/usePublicConfig';
+import { useOwnerPlatformFee } from '../../hooks/useOwnerPlatformFee';
 import {
   ChartTooltip,
   ChartGradientDefs,
@@ -32,7 +32,7 @@ import {
 
 export default function Home() {
   const { t } = useTranslation('owner');
-  const { platformFeePercent } = usePublicConfig();
+  const { platformFeePercent } = useOwnerPlatformFee();
   const [stats, setStats] = useState(null);
   const [analytics, setAnalytics] = useState(null);
   const [chart, setChart] = useState([]);

@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Withdraw to MoMo", "Submit Withdrawal", "Authenticator code"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-12-16
+updatedAt: 2026-12-25
 minutes: 11
 ---
 
@@ -34,7 +34,7 @@ There is **no ledger table** on this screen today. You will not find a running l
 
 **Reserved for contributors** — XAF SpaiHub holds so spare-uplink contributors can be paid for metered GB. You cannot withdraw the reserved slice. Help icon next to the amount opens [Available vs reserved for contributors](/help/contributor-reserve). If you have no contributor links on your sites, you typically only see **Available Balance**.
 
-**Platform fee** — percent taken from **successful MoMo sales** before credit, and the same percent taken from this wallet the first time a voucher code is used. The live percent is printed on the page. Voucher face value does not add balance (you already collected the cash). Vouchers stay off until you request them and SpaiHub enables them. The request warns that malicious voucher use can lead to a fine of 10,000 XAF plus suspension. Extra devices on one code share one fee. The code does not work if the wallet cannot cover that fee.
+**Platform fee** — percent taken from **successful MoMo sales** before credit, and the same percent taken from this wallet the first time a voucher code is used. **Your** percent is printed on **Wallet**, **Vouchers**, and **Dashboard** (it can differ from the default on the public pricing page when SpaiTrace sets a partner rate on your account). Voucher face value does not add balance (you already collected the cash). Vouchers stay off until you request them and SpaiHub enables them. The request warns that malicious voucher use can lead to a fine of 10,000 XAF plus suspension. Extra devices on one code share one fee. The code does not work if the wallet cannot cover that fee.
 
 **Queued** — Campay could not finish automatically; an operator completes the MoMo transfer. This is a **success path**, not a failed request.
 
@@ -61,7 +61,7 @@ Under the button:
 
 **MoMo sales credit your wallet after the platform fee (X%). A redeemed voucher does not add its price. The same percent is taken from this wallet the first time that code is used.**
 
-The percent is the live public config, not a guess. If a guest paid 500 XAF MoMo, you do not withdraw 500. If they redeem a voucher, the face value stays out of the wallet and the fee leaves it.
+The percent matches your signed-in account (same number on Wallet and Vouchers), not a guess from the marketing site. If a guest paid 500 XAF MoMo, you do not withdraw 500. If they redeem a voucher, the face value stays out of the wallet and the fee leaves it.
 
 ### **Withdraw to MoMo**
 

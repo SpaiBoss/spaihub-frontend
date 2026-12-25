@@ -39,6 +39,9 @@ export default function Pricing() {
           <p className="mt-6 text-base text-navy/55 leading-relaxed max-w-xl">
             {t('pricing.feeBody')}
           </p>
+          <p className="mt-4 text-sm text-navy/55 leading-relaxed max-w-xl">
+            {t('pricing.partnerRates')}
+          </p>
           <ul className="mt-10 space-y-4 text-sm sm:text-base text-navy/70">
             <li className="flex gap-3">
               <span className="font-mono text-brand text-xs mt-1">01</span>

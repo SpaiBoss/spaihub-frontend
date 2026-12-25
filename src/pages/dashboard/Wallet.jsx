@@ -7,14 +7,14 @@ import api from '../../services/api';
 import { Modal, Pagination, StatusBadge, Button, Input, Skeleton, EmptyState } from '../../components/ui';
 import HelpTip from '../../components/HelpTip';
 import { detectCameroonOperator, paymentMethodForOperator } from '../../utils/phone';
-import { usePublicConfig } from '../../hooks/usePublicConfig';
+import { useOwnerPlatformFee } from '../../hooks/useOwnerPlatformFee';
 import { useAuth } from '../../context/AuthContext';
 import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function Wallet() {
   const { t } = useTranslation('owner');
   const { t: tc } = useTranslation('common');
-  const { platformFeePercent } = usePublicConfig();
+  const { platformFeePercent } = useOwnerPlatformFee();
   const { currentOwner } = useAuth();
   const totpEnabled = Boolean(currentOwner?.totpEnabled);
   const [wallet, setWallet] = useState(null);
