@@ -279,6 +279,7 @@
     "requestSent": "Demande envoyée. Les bons restent désactivés jusqu’à ce qu’un administrateur les active.",
     "requestPending": "Votre demande attend un administrateur.",
     "requestFailed": "Impossible d’envoyer la demande de bons",
+    "feeHintLabel": "Commission plateforme sur les bons",
     "feeHint": "La première utilisation d’un bon prélève {{fee}} % de son prix de forfait imprimé sur votre portefeuille. Le code ne fonctionne pas si le portefeuille ne couvre pas ce montant. Les appareils supplémentaires sur le même code ne sont pas facturés à nouveau. La commission se calcule sur le prix du forfait dans SpaiHub, pas sur un autre prix au comptoir.",
     "syncing": "Sync...",
     "syncTitle": "Mettre les bons inutilisés en file sur le MikroTik",

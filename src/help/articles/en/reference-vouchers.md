@@ -9,7 +9,7 @@ intents: ["reference", "reference-vouchers", "pdf", "sync", "voucher-logout", "v
 buttons: ["Generate vouchers", "Sync unused to router", "PDF", "CSV", "Copy", "Revoke", "Copy all codes", "Download PDF"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "tip.voucher-not-wallet"]
-updatedAt: 2026-12-18
+updatedAt: 2026-12-25
 minutes: 12
 ---
 
@@ -20,6 +20,8 @@ minutes: 12
 Open **Vouchers** in the sidebar (phone: **Codes**). Title **Vouchers**. Subtitle **Prepaid access codes.**
 
 A voucher is **not** Mobile Money. The guest already paid you in cash (or you are giving a promo). Redeeming a code **does not credit Wallet**. Only successful MoMo sales (after the platform fee) do that.
+
+When vouchers are enabled, an **info** icon above the stats explains how the platform fee leaves **Wallet** at first code use (hover or tap).
 
 Codes look like **SPAI-XXXX-XXXX**. The guest also needs the **6-digit PIN** printed on the ticket (**WIFI PIN**). On the captive portal they open **I have a voucher**, type the code and PIN, then **Redeem voucher**.
 

@@ -149,7 +149,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
   );
 }
 
-function StatDetailTip({ content, label }) {
+export function InfoTooltip({ content, label = 'Details' }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
 
@@ -206,7 +206,7 @@ export function StatCard({
       <div className="min-w-0">
         <p className="text-xs font-medium tracking-wide text-navy/55 uppercase flex items-center gap-0.5">
           <span className="min-w-0">{title}</span>
-          {detail ? <StatDetailTip content={detail} label={detailLabel} /> : null}
+          {detail ? <InfoTooltip content={detail} label={detailLabel} /> : null}
         </p>
         <p className="text-2xl font-semibold text-navy mt-2 tracking-tight tabular-nums">{value}</p>
         {trend !== undefined && (

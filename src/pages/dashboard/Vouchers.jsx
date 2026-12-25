@@ -3,7 +3,7 @@ import { Plus, Download, Copy, Ban, Ticket, FileText, RefreshCw } from 'lucide-r
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
-import { StatusBadge, Button, Card, EmptyState, Pagination, TableShell } from '../../components/ui';
+import { StatusBadge, Button, Card, EmptyState, InfoTooltip, Pagination, TableShell } from '../../components/ui';
 import VoucherFormModal from '../../components/VoucherFormModal';
 import VoucherPdfModal from '../../components/VoucherPdfModal';
 import { formatOwnerPackageSummary } from '../../utils/packages';
@@ -209,7 +209,12 @@ export default function Vouchers() {
         </Card>
       )}
       {access.vouchersEnabled && (
-        <p className="text-sm text-navy/60 mb-4">{t('vouchers.feeHint', { fee: platformFeePercent })}</p>
+        <div className="flex justify-end mb-2 -mt-1">
+          <InfoTooltip
+            content={t('vouchers.feeHint', { fee: platformFeePercent })}
+            label={t('vouchers.feeHintLabel')}
+          />
+        </div>
       )}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">

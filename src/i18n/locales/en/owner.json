@@ -279,6 +279,7 @@
     "requestSent": "Request sent. Vouchers stay off until an admin enables them.",
     "requestPending": "Your request is waiting for an admin.",
     "requestFailed": "Could not send the voucher request",
+    "feeHintLabel": "Voucher platform fee",
     "feeHint": "The first use of a voucher takes {{fee}}% of its printed package price from your wallet. The code does not work if the wallet cannot cover that fee. Extra devices on the same code are not charged again. The fee uses the package price in SpaiHub, not a different cash price at the counter.",
     "syncing": "Syncing...",
     "syncTitle": "Queue unused vouchers onto the MikroTik",

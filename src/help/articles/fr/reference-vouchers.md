@@ -9,7 +9,7 @@ intents: ["reference", "reference-vouchers", "pdf", "sync", "voucher-logout", "v
 buttons: ["Générer des bons", "Synchroniser les inutilisés vers le routeur", "PDF", "CSV", "Copier", "Révoquer", "Copier tous les codes", "Télécharger le PDF"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.vouchers", "tip.voucher-not-wallet"]
-updatedAt: 2026-12-18
+updatedAt: 2026-12-25
 minutes: 12
 ---
 
@@ -20,6 +20,8 @@ minutes: 12
 Ouvrez **Bons** dans la barre latérale (téléphone : **Codes**). Titre **Bons**. Sous-titre **Codes d’accès prépayés.**
 
 Un bon **n’est pas** du Mobile Money. L’invité vous a déjà payé en cash (ou vous offrez une promo). Utiliser un code **ne crédite pas le Portefeuille**. Seules les ventes MoMo réussies (après la commission plateforme) le font.
+
+Une fois les bons activés, une icône **info** au-dessus des statistiques explique comment la commission plateforme quitte le **Portefeuille** à la première utilisation d’un code (survol ou appui).
 
 Les codes ressemblent à **SPAI-XXXX-XXXX**. L’invité a aussi besoin du **PIN à 6 chiffres** imprimé sur le ticket (**PIN WiFi**). Sur le portail captif ils ouvrent **J’ai un bon**, tapent le code et le PIN, puis **Utiliser le bon**.
 
