@@ -90,7 +90,7 @@
     "failedMonth": "Paiements échoués (mois)",
     "deadLetter": "Commandes routeur en échec (24 h)",
     "revenueTitle": "Revenu plateforme",
-    "revenueSubtitle": "Paiements bruts vs frais plateforme — 30 derniers jours",
+    "revenueSubtitle": "Paiements bruts (axe gauche, courbe) et commissions plateforme (axe droit, barres) — 30 derniers jours",
     "noRevenue": "Aucune donnée de revenu sur 30 jours",
     "chartGross": "Revenu brut",
     "chartFees": "Frais plateforme",

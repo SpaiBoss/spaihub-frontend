@@ -90,7 +90,7 @@
     "failedMonth": "Failed payments (month)",
     "deadLetter": "Dead-letter router commands (24h)",
     "revenueTitle": "Platform revenue",
-    "revenueSubtitle": "Gross payments vs platform fees — last 30 days",
+    "revenueSubtitle": "Gross payments (left axis, area) and platform fees (right axis, bars) — last 30 days",
     "noRevenue": "No revenue data for the last 30 days",
     "chartGross": "Gross revenue",
     "chartFees": "Platform fees",

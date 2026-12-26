@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  AreaChart,
   Area,
-  BarChart,
   Bar,
   XAxis,
   YAxis,
@@ -25,6 +23,13 @@ import {
   formatXaf,
   formatChartDate,
 } from '../../components/charts/ChartPrimitives';
+
+function formatAxisXaf(v) {
+  const n = Number(v) || 0;
+  if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M`;
+  if (n >= 1000) return `${Math.round(n / 1000)}k`;
+  return String(Math.round(n));
+}
 
 export default function AdminDashboard() {
   const { t } = useTranslation('admin');
@@ -116,15 +121,29 @@ export default function AdminDashboard() {
                 <p className="text-sm text-navy/50 text-center py-16">{t('dashboard.noRevenue')}</p>
               )
             ) : (
-              <ResponsiveContainer width="100%" height={320}>
-                <ComposedChart data={chart} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+              <ResponsiveContainer width="100%" height={360}>
+                <ComposedChart data={chart} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
                   <ChartGradientDefs />
                   <CartesianGrid strokeDasharray="4 4" stroke="#eef2f6" vertical={false} />
                   <XAxis dataKey="date" {...CHART_AXIS} tickFormatter={(d) => d.slice(5)} />
-                  <YAxis {...CHART_AXIS} width={56} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
+                  <YAxis
+                    yAxisId="gross"
+                    orientation="left"
+                    {...CHART_AXIS}
+                    width={56}
+                    tickFormatter={formatAxisXaf}
+                  />
+                  <YAxis
+                    yAxisId="fees"
+                    orientation="right"
+                    {...CHART_AXIS}
+                    width={56}
+                    tickFormatter={formatAxisXaf}
+                  />
                   <Tooltip content={<ChartTooltip />} labelFormatter={formatChartDate} />
                   <Legend wrapperStyle={{ fontSize: 12, paddingTop: 12 }} />
                   <Area
+                    yAxisId="gross"
                     type="monotone"
                     dataKey="gross"
                     name={t('dashboard.chartGross')}
@@ -133,28 +152,18 @@ export default function AdminDashboard() {
                     fill="url(#navyArea)"
                     dot={false}
                   />
-                  <Bar dataKey="fees" name={t('dashboard.chartFees')} fill="url(#brandBar)" radius={[6, 6, 0, 0]} barSize={14} />
+                  <Bar
+                    yAxisId="fees"
+                    dataKey="fees"
+                    name={t('dashboard.chartFees')}
+                    fill="url(#brandBar)"
+                    radius={[6, 6, 0, 0]}
+                    barSize={14}
+                  />
                 </ComposedChart>
               </ResponsiveContainer>
             )}
           </Card>
-
-          {chart.length > 0 && (
-            <Card>
-              <h3 className="font-semibold text-navy mb-1">{t('dashboard.dailyFees')}</h3>
-              <p className="text-xs text-navy/50 mb-5">{t('dashboard.feeTrend')}</p>
-              <ResponsiveContainer width="100%" height={220}>
-                <AreaChart data={chart}>
-                  <ChartGradientDefs />
-                  <CartesianGrid strokeDasharray="4 4" stroke="#eef2f6" vertical={false} />
-                  <XAxis dataKey="date" {...CHART_AXIS} tickFormatter={(d) => d.slice(5)} />
-                  <YAxis {...CHART_AXIS} width={56} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
-                  <Tooltip content={<ChartTooltip />} labelFormatter={formatChartDate} />
-                  <Area type="monotone" dataKey="fees" name={t('dashboard.chartFees')} stroke="#0F766E" strokeWidth={2} fill="url(#brandArea)" dot={false} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </Card>
-          )}
 
           <AdminOwnerAppPanel />
           </>
