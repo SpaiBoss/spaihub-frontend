@@ -104,7 +104,7 @@ export default function AdminOwners() {
 
   return (
     <AdminGuard>
-      <AdminLayout title={t('owners.title')} description={t('owners.description')}>
+      <AdminLayout title={t('owners.title')} description={t('owners.descriptionWithFees')}>
         {error ? (
           <EmptyState
             title={t('owners.couldNotLoad')}
@@ -175,6 +175,14 @@ export default function AdminOwners() {
                     </td>
                     <td className="sticky-actions">
                       <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          className="admin-action-success"
+                          onClick={() => openFeeEdit(o)}
+                          title={t('owners.platformFeeHint')}
+                        >
+                          {t('owners.feeAction', { pct: o.platformFeePercent ?? 10 })}
+                        </button>
                         {o.status === 'PENDING' && (
                           <button
                             type="button"

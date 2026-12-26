@@ -100,6 +100,8 @@
   "owners": {
     "title": "Owners",
     "description": "Accounts, status, and wallet balances.",
+    "descriptionWithFees": "Accounts, status, wallet balances, and per-owner platform fee (5–30% or default). Use Fee % in Actions or the Platform fee column.",
+    "feeAction": "Fee {{pct}}%",
     "loadError": "Failed to load owners",
     "couldNotLoad": "Could not load owners",
     "activated": "Owner activated",
