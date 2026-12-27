@@ -140,8 +140,6 @@ export default function Home() {
     <div className="space-y-6">
       <AccountingExportBar mode="owner" />
 
-      <OwnerAppDownloadCard />
-
       {showRouterScriptBanner && routers.length > 0 && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex gap-3 items-start">
           <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
@@ -385,6 +383,8 @@ export default function Home() {
           )}
         </Card>
       </div>
+
+      <OwnerAppDownloadCard />
     </div>
   );
 }
