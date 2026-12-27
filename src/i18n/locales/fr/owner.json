@@ -420,7 +420,6 @@
     "paymentMethod": "Méthode de paiement",
     "mtn": "MTN MoMo",
     "orange": "Orange Money",
-    "feeNote": "Les ventes MoMo créditent votre portefeuille après la commission ({{fee}} %). Un bon utilisé n’ajoute pas son prix. Le même pourcentage est prélevé sur ce portefeuille à la première utilisation du code.",
     "history": "Historique des retraits",
     "empty": "Pas encore de retrait",
     "date": "Date",

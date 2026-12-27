@@ -420,7 +420,6 @@
     "paymentMethod": "Payment Method",
     "mtn": "MTN MoMo",
     "orange": "Orange Money",
-    "feeNote": "MoMo sales credit your wallet after the platform fee ({{fee}}%). A redeemed voucher does not add its price. The same percent is taken from this wallet the first time that code is used.",
     "history": "Withdrawal History",
     "empty": "No withdrawals yet",
     "date": "Date",

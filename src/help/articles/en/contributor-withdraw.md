@@ -121,7 +121,7 @@ You expected owner **Available to withdraw** minus reserve: wrong role. Contribu
 
 A MoMo hit on the number you typed, or a **queued** row that will become that hit. **Withdrawal history** as the only on-screen journal. **Contributor balance** reduced by the amount (when the server accepts the request).
 
-You will not have a platform-fee sentence on this contributor page (that fee note is on **owner** Wallet: MoMo sales minus percent). Your rate was already applied when GB was credited.
+You will not have a platform-fee sentence on this contributor page (owner fee rules are on **Dashboard**, **Vouchers**, and Help — not on owner Wallet). Your rate was already applied when GB was credited.
 
 You will not have **Submit Withdrawal** (owner capitalisation). Yours is **Submit withdrawal**.
 
@@ -139,7 +139,7 @@ If Campay SMS says the money arrived but history still **Pending**, wait; do not
 
 Never tell hotspot guests remaining fair-use GB while you wait for SMS. That number is not on your Wallet and not on their portal.
 
-Before you start, know the owner **Wallet** is a different building: **Withdraw to MoMo**, **Submit Withdrawal**, fee note, optional reserve. Yours is **Withdraw**, **Submit withdrawal**, single balance.
+Before you start, know the owner **Wallet** is a different building: **Withdraw to MoMo**, **Submit Withdrawal**, optional reserve. Yours is **Withdraw**, **Submit withdrawal**, single balance.
 
 After a sent toast, stay on **Withdrawal history** until the badge is clearly **Success** or you have the SMS. Then **Sign out** if you are on a shared phone in the shop.
 

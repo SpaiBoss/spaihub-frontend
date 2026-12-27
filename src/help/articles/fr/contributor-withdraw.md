@@ -127,7 +127,7 @@ Vous attendiez **Disponible au retrait** propriétaire moins réserve : mauvais 
 
 Un coup MoMo sur le numéro que vous avez tapé, ou une ligne **en file** qui deviendra ce coup. **Historique des retraits** comme seul journal à l’écran. **Solde contributeur** réduit du montant (quand le serveur accepte la demande).
 
-Vous n’aurez pas de phrase de commission plateforme sur cette page contributeur (cette note de commission est sur le Portefeuille **propriétaire** : ventes MoMo moins pourcentage). Votre tarif a déjà été appliqué quand les Go ont été crédités.
+Vous n’aurez pas de phrase de commission plateforme sur cette page contributeur (les règles propriétaire sont sur **Tableau de bord**, **Bons** et l’Aide — pas sur Portefeuille). Votre tarif a déjà été appliqué quand les Go ont été crédités.
 
 Vous n’aurez pas **Valider le retrait** (capitalisation / libellé propriétaire). Le vôtre est **Demander le retrait**.
 
@@ -145,7 +145,7 @@ Si le SMS Campay dit que l’argent est arrivé mais que l’historique est enco
 
 Ne dites jamais aux invités hotspot les Go restants d’usage raisonnable pendant que vous attendez le SMS. Ce chiffre n’est pas sur votre Portefeuille et pas sur leur portail.
 
-Avant de commencer, sachez que le **Portefeuille** propriétaire est un autre bâtiment : **Retirer vers MoMo**, **Valider le retrait**, note de commission, réserve optionnelle. Le vôtre est **Retirer**, **Demander le retrait**, un seul solde.
+Avant de commencer, sachez que le **Portefeuille** propriétaire est un autre bâtiment : **Retirer vers MoMo**, **Valider le retrait**, réserve optionnelle. Le vôtre est **Retirer**, **Demander le retrait**, un seul solde.
 
 Après un toast envoyé, restez sur **Historique des retraits** jusqu’à ce que le badge soit clairement **Réussi** ou que vous ayez le SMS. Puis **Déconnexion** si vous êtes sur un téléphone partagé dans la boutique.
 

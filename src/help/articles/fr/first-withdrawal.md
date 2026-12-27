@@ -33,14 +33,14 @@ La page montre **Historique des retraits** — date, montant, statut — pas un 
 - Dix minutes calmes. Le double-tap, c’est comme ça que tu te disputes avec toi-même.
 - Application **authenticator** déjà active dans **Paramètres**. Si **Portefeuille** dit de l’activer d’abord, finis [Activer une appli authenticator](/fr/help/authenticator-withdraw) avant ce job. **Valider le retrait** reste désactivé jusque-là.
 
-Il n’y a pas de cloche de notification dans **Paramètres** pour « payout fait ». Regarde **Historique des retraits** et le SMS MoMo. Si tu viens d’un weekend chargé en bons, lis la note de commission deux fois avant d’accuser la page de vol.
+Il n’y a pas de cloche de notification dans **Paramètres** pour « payout fait ». Regarde **Historique des retraits** et le SMS MoMo. Si tu viens d’un weekend chargé en bons, relis [Les bons ne créditent pas le portefeuille](/fr/help/vouchers-do-not-credit-wallet) avant d’accuser la page de vol.
 
 **MTN MoMo** vs **Orange Money** doit coller au numéro. Un numéro 67x MTN avec Orange comme méthode, c’est comme ça que les payouts s’assoient dans la mauvaise file. Le formulaire peut montrer **Détecté : MTN MoMo** ou Orange — crois-le. Minimum **100 XAF** c’est un plancher dur, pas une suggestion de la cité.
 
 ## Étapes
 
 1. Ouvre **Portefeuille** (raccourci téléphone : **Caisse**).
-2. Lis **Disponible au retrait**, **Total portefeuille**, et **Réservé aux contributeurs**. La note de commission sur la page : les ventes MoMo créditent après la commission plateforme ; les bons vendus hors ligne n’ajoutent pas de solde portefeuille.
+2. Lis **Disponible au retrait**, **Total portefeuille**, et **Réservé aux contributeurs**. Les ventes MoMo créditent après la commission plateforme ; les bons vendus hors ligne n’ajoutent pas de solde — voir [Les bons ne créditent pas le portefeuille](/fr/help/vouchers-do-not-credit-wallet) si besoin.
 3. Appuie sur **Retirer vers MoMo** (tu peux aussi voir **Retirer** selon la mise en page). Titre **Demander un retrait**.
 4. **Montant (XAF)** — au moins 100, au plus le disponible. **Numéro MoMo**. **Méthode** : **MTN MoMo** ou **Orange Money**. L’opérateur détecté doit avoir du sens. **Code authenticator** — six chiffres de l’appli (ou un code de secours inutilisé si le téléphone a disparu).
 5. Appuie sur **Valider le retrait** une fois. Attends **Envoi du retrait vers votre MoMo — veuillez patienter…** / **Traitement du retrait…**.

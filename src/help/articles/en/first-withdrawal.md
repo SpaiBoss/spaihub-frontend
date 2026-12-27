@@ -33,14 +33,14 @@ The page shows **Withdrawal History** — date, amount, status — not a full ac
 - Quiet ten minutes. Double-tap is how you argue with yourself.
 - Authenticator app already on in **Settings**. If **Wallet** says turn it on first, finish [Turn on an authenticator app](/help/authenticator-withdraw) before this job. **Submit Withdrawal** stays disabled until then.
 
-There is no notification bell in **Settings** for “payout done”. Watch **Withdrawal History** and the MoMo SMS. If you came from a voucher-heavy weekend, read the fee note twice before you accuse the page of theft.
+There is no notification bell in **Settings** for “payout done”. Watch **Withdrawal History** and the MoMo SMS. If you came from a voucher-heavy weekend, re-read [Vouchers do not credit Wallet](/help/vouchers-do-not-credit-wallet) before you accuse the page of theft.
 
 **MTN MoMo** vs **Orange Money** must match the number. A 67x MTN number on Orange as the method is how payouts sit in the wrong queue. The form may show **Detected: MTN MoMo** or Orange — believe it. Minimum **100 XAF** is a hard floor, not a suggestion from the cité.
 
 ## Steps
 
 1. Open **Wallet** (phone short: **Cash**).
-2. Read **Available to withdraw**, **Wallet total**, and **Reserved for contributors**. The fee note on the page: MoMo sales credit after the platform fee; voucher stock you sold offline does not add wallet balance.
+2. Read **Available to withdraw**, **Wallet total**, and **Reserved for contributors**. MoMo sales credit after the platform fee; voucher stock you sold offline does not add wallet balance — see [Vouchers do not credit Wallet](/help/vouchers-do-not-credit-wallet) if that surprises you.
 3. Tap **Withdraw to MoMo** (you may also see **Withdraw** depending on layout). Title **Request Withdrawal**.
 4. **Amount (XAF)** — at least 100, at most available. **MoMo number**. **Method**: **MTN MoMo** or **Orange Money**. Detected operator should make sense. **Authenticator code** — six digits from the app (or an unused backup code if the phone is gone).
 5. Tap **Submit Withdrawal** once. Wait for **Sending withdrawal to your MoMo — please wait…** / **Processing withdrawal…**.

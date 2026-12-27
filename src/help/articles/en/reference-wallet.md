@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Withdraw to MoMo", "Submit Withdrawal", "Authenticator code"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-12-25
+updatedAt: 2026-12-27
 minutes: 11
 ---
 
@@ -19,7 +19,7 @@ minutes: 11
 
 This screen today shows:
 
-1. A balance hero: **Available Balance** or **Available to withdraw**, optional **Wallet total** and **Reserved for contributors**, then **Withdraw to MoMo**, plus a fee note.
+1. A balance hero: **Available Balance** or **Available to withdraw**, optional **Wallet total** and **Reserved for contributors**, then **Withdraw to MoMo**.
 2. **Withdrawal History** — only withdrawal rows.
 
 There is **no ledger table** on this screen today. You will not find a running list of every MoMo sale, voucher, or fee line here. Sales sit on **Transactions** and **Dashboard**. Voucher face value never enters this wallet. The first use of a code takes the platform percent out of it.
@@ -55,13 +55,7 @@ If reserve exists:
 
 This is not a chart and not a list of sales.
 
-### Fee note
-
-Under the button:
-
-**MoMo sales credit your wallet after the platform fee (X%). A redeemed voucher does not add its price. The same percent is taken from this wallet the first time that code is used.**
-
-The percent matches your signed-in account (same number on Wallet and Vouchers), not a guess from the marketing site. If a guest paid 500 XAF MoMo, you do not withdraw 500. If they redeem a voucher, the face value stays out of the wallet and the fee leaves it.
+Platform fee rules (MoMo credit after percent, voucher first-use fee) are explained on **Dashboard**, **Vouchers**, and [Vouchers do not credit Wallet](/help/vouchers-do-not-credit-wallet) — not as inline copy on Wallet today.
 
 ### **Withdraw to MoMo**
 

@@ -9,7 +9,7 @@ intents: ["reference", "reference-wallet", "withdraw", "momo"]
 buttons: ["Retirer vers MoMo", "Valider le retrait", "Code authenticator"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.withdraw", "tip.contributor-reserve", "tip.withdraw-queued", "own.tut.authenticator"]
-updatedAt: 2026-12-25
+updatedAt: 2026-12-27
 minutes: 11
 ---
 
@@ -19,7 +19,7 @@ minutes: 11
 
 Cet écran aujourd’hui montre :
 
-1. Un héros de solde : **Solde disponible** ou **Disponible au retrait**, optionnellement **Total portefeuille** et **Réservé aux contributeurs**, puis **Retirer vers MoMo**, plus une note de commission.
+1. Un héros de solde : **Solde disponible** ou **Disponible au retrait**, optionnellement **Total portefeuille** et **Réservé aux contributeurs**, puis **Retirer vers MoMo**.
 2. **Historique des retraits** — seulement les lignes de retrait.
 
 Il n’y a **pas de tableau ledger** sur cet écran aujourd’hui. Vous n’y trouverez pas une liste courante de chaque vente MoMo, bon, ou ligne de commission. Les ventes sont sur **Transactions** et **Tableau de bord**. La valeur faciale d’un bon n’entre jamais dans ce portefeuille. La première utilisation du code en prélève le pourcentage de commission.
@@ -55,13 +55,7 @@ Si une réserve existe :
 
 Ce n’est pas un graphique et pas une liste de ventes.
 
-### Note de commission
-
-Sous le bouton :
-
-**Les ventes MoMo créditent votre portefeuille après la commission (X %). Un bon utilisé n’ajoute pas son prix. Le même pourcentage est prélevé sur ce portefeuille à la première utilisation du code.**
-
-Le pourcentage correspond à votre compte connecté (le même chiffre sur Portefeuille et Bons), pas une estimation du site marketing. Si un invité a payé 500 XAF MoMo, vous ne retirez pas 500. S’il utilise un bon, la valeur faciale reste hors du portefeuille et la commission en sort.
+Les règles de commission (MoMo crédité après pourcentage, commission à la première utilisation d’un bon) sont sur **Tableau de bord**, **Bons** et [Les bons ne créditent pas le portefeuille](/fr/help/vouchers-do-not-credit-wallet) — pas en texte sous le bouton sur Portefeuille aujourd’hui.
 
 ### **Retirer vers MoMo**
 

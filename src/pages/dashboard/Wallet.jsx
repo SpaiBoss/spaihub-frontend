@@ -7,14 +7,12 @@ import api from '../../services/api';
 import { Modal, Pagination, StatusBadge, Button, Input, Skeleton, EmptyState } from '../../components/ui';
 import HelpTip from '../../components/HelpTip';
 import { detectCameroonOperator, paymentMethodForOperator } from '../../utils/phone';
-import { useOwnerPlatformFee } from '../../hooks/useOwnerPlatformFee';
 import { useAuth } from '../../context/AuthContext';
 import { totpRequestBody, totpToastMessage } from '../../utils/totp';
 
 export default function Wallet() {
   const { t } = useTranslation('owner');
   const { t: tc } = useTranslation('common');
-  const { platformFeePercent } = useOwnerPlatformFee();
   const { currentOwner } = useAuth();
   const totpEnabled = Boolean(currentOwner?.totpEnabled);
   const [wallet, setWallet] = useState(null);
@@ -145,9 +143,6 @@ export default function Wallet() {
             </Link>
           </p>
         )}
-        <p className="mt-4 text-xs text-navy/45 max-w-sm mx-auto leading-relaxed">
-          {t('wallet.feeNote', { fee: platformFeePercent })}
-        </p>
       </div>
 
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
