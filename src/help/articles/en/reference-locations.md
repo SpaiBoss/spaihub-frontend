@@ -6,10 +6,10 @@ description: "Exhaustive screen map of Locations: add a site, routers (physical 
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-locations", "router", "package", "chr"]
-buttons: ["Add Location", "Suspend", "Activate", "Edit location", "Add Router", "Edit router", "Setup script", "Setup CHR", "Preview portal", "Remove", "Add Package", "Deactivate", "Kick", "Save access policy", "Create", "Add CHR & open wizard", "Router brand", "Capabilities", "Setup guide", "Rotate agent token", "Rotate RADIUS secret"]
+buttons: ["Add Location", "Suspend", "Activate", "Edit location", "Add Router", "Edit router", "Setup script", "Setup CHR", "Preview portal", "Remove", "Add Package", "Deactivate", "Kick", "Save access policy", "Enable free trial", "Disable free trial", "Create", "Add CHR & open wizard", "Router brand", "Capabilities", "Setup guide", "Rotate agent token", "Rotate RADIUS secret"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.location", "own.tut.hex-existing", "own.tut.time-package", "own.ref.sessions", "own.ref.access-policy", "own.ref.router-types", "own.tut.radius", "own.tut.opennds"]
-updatedAt: 2026-12-04
+related: ["own.tut.location", "own.tut.hex-existing", "own.tut.time-package", "own.ref.sessions", "own.ref.access-policy", "own.tut.free-trial", "own.ref.router-types", "own.tut.radius", "own.tut.opennds"]
+updatedAt: 2026-12-27
 minutes: 15
 ---
 
@@ -124,13 +124,15 @@ Toast **Router added** or **Failed to add router**. Physical MikroTik then opens
 
 ### Routers table columns
 
-**Name**, **Status**, **Last Seen**, **Actions**.
+**Name**, **Status**, **Last Seen**, **Health**, **Actions**.
 
 **Name** plus, for cloud boxes, a **CHR** badge (cloud icon). Non-MikroTik rows show a profile badge and a verification badge instead.
 
 **Status** badge: **Online**, **Offline**, **Degraded**.
 
 **Last Seen**: a timestamp, or **Never (normal without MikroTik)**. Preview-only routers stay Never. That is expected.
+
+**Health**: when the router runs an up-to-date SpaiHub connection script, the heartbeat reports **CPU %** and **free RAM %** (refreshed about every minute). **—** means stale metrics or an older script—open **Setup** and refresh **Script 2** if you need this column. It is a glance only, not a replacement for Winbox.
 
 ### **Setup guide** / **Capabilities** / rotate (non-MikroTik only)
 
@@ -224,6 +226,8 @@ Columns: **Device** (phone + payment source **Voucher** or **Mobile Money**), **
 ### Tab **Access policy**
 
 Title **Access policy**. Intro: **Simultaneous devices are controlled on each package. This location setting is only a fallback for vouchers when a package limit is missing.**
+
+Card **5-minute free trial** (Help → [Enable a 5-minute free trial](/help/enable-free-trial)): default **Off (default)**. **Enable free trial** opens a modal with risk bullets and a confirmation checkbox. When enabled, shows **Enabled on DATE** and **Disable free trial**. **Router command pending** appears while an **UPDATE_FREE_TRIAL** command has not been applied yet.
 
 Field **Devices per access code (fallback)** with a Help icon (**Open the Help article for this setting**) pointing at this policy reference. Hint: **0 = one device.** Prefer **Simultaneous devices** on each package (e.g. 4 for family). Counts distinct Wi‑Fi MACs — not phones behind NAT.
 

@@ -6,6 +6,9 @@ import api from '../../services/api';
 import { getPortalDeviceId, getPortalSubscriberPhone, savePortalSubscriberPhone, clearPortalSubscriberPhone } from '../../utils/portalDevice';
 import { savePendingPayment, loadPendingPayment, clearPendingPayment } from '../../utils/portalPayment';
 import PortalBrand, { PortalCredit, PortalWhatsAppSupport } from '../../components/PortalBrand';
+import PortalTimeAlertBanners from '../../components/portal/PortalTimeAlertBanners';
+import PortalDataAlertBanners from '../../components/portal/PortalDataAlertBanners';
+import { formatBytesCompact } from '../../utils/formatBytes';
 import LanguageToggle from '../../components/LanguageToggle';
 
 function detectOperator(phone) {
@@ -60,6 +63,19 @@ function buildMikrotikLoginUrl(linkLogin, username, password) {
   } catch {
     const separator = linkLogin.includes('?') ? '&' : '?';
     return `${linkLogin}${separator}username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
+  }
+}
+
+/** MikroTik trial login — open hotspot login URL without credentials (trial-uptime on router). */
+function buildMikrotikTrialLoginUrl(linkLogin) {
+  if (!linkLogin) return null;
+  try {
+    const url = new URL(linkLogin, window.location.origin);
+    url.searchParams.delete('username');
+    url.searchParams.delete('password');
+    return url.toString();
+  } catch {
+    return linkLogin.split(/[?&]username=/)[0].replace(/[?&]$/, '');
   }
 }
 
@@ -290,6 +306,9 @@ function sessionFromPayment(data) {
     hotspotUsername: data.hotspotUsername,
     hotspotPin: data.hotspotPin,
     connectReadyAt: data.connectReadyAt,
+    usageBytesSeen: data.usageBytesSeen ?? null,
+    remainingBytes: data.remainingBytes ?? null,
+    usageReportedAt: data.usageReportedAt ?? null,
   };
 }
 
@@ -869,6 +888,17 @@ export default function Portal() {
             </div>
           </div>
         ) : null}
+        <PortalTimeAlertBanners
+          alertKey={`${routerToken}:${session.hotspotUsername}:${session.sessionEnd}`}
+          endTime={session.sessionEnd}
+          packageType={session.packageType}
+        />
+        <PortalDataAlertBanners
+          alertKey={`${routerToken}:${session.hotspotUsername}:${session.sessionEnd}`}
+          packageType={session.packageType}
+          usageBytesSeen={session.usageBytesSeen}
+          dataCapMb={session.dataCapMb}
+        />
         <PortalCard className="text-center">
           <CheckCircle className="w-8 h-8 text-signal mx-auto" strokeWidth={1.75} />
           <h1 className="text-xl font-semibold text-navy mt-4">{t('accessReady')}</h1>
@@ -889,9 +919,26 @@ export default function Portal() {
             </p>
           )}
           {session.packageType === 'DATA_BASED' && session.dataCapMb ? (
-            <p className="text-sm text-navy/50 mt-4">
-              {t('allowance', { cap: formatPortalCap(t, session.dataCapMb) })}
-            </p>
+            <div className="text-sm text-navy/50 mt-4 space-y-1">
+              {session.usageBytesSeen != null ? (
+                <>
+                  <p>
+                    {t('dataUsedApprox', {
+                      used: formatBytesCompact(session.usageBytesSeen),
+                      cap: formatPortalCap(t, session.dataCapMb),
+                    })}
+                  </p>
+                  {session.remainingBytes != null ? (
+                    <p className="text-xs text-navy/45">{t('dataRemainingApprox', {
+                      left: formatBytesCompact(session.remainingBytes),
+                    })}</p>
+                  ) : null}
+                  <p className="text-xs text-navy/40">{t('usageMeterLag')}</p>
+                </>
+              ) : (
+                <p>{t('allowance', { cap: formatPortalCap(t, session.dataCapMb) })}</p>
+              )}
+            </div>
           ) : session.packageType === 'TIME_BASED' ? (
             <p className="text-sm text-navy/50 mt-4">{t('unlimitedTime')}</p>
           ) : null}
@@ -1030,6 +1077,24 @@ export default function Portal() {
             </p>
           )}
         </div>
+
+        {portal?.freeTrialEnabled && linkLogin && !routerUnavailable && (() => {
+          const trialUrl = buildMikrotikTrialLoginUrl(linkLogin);
+          if (!trialUrl) return null;
+          return (
+            <div className="mb-5 rounded-lg border border-brand/20 bg-brand/[0.06] px-3 py-3 text-center">
+              <p className="text-sm font-medium text-navy">{t('freeTrialCta')}</p>
+              <p className="text-xs text-navy/55 mt-1">{t('freeTrialHint')}</p>
+              <a
+                href={trialUrl}
+                className="inline-block mt-3 w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-brand hover:opacity-95"
+                style={accentStyle}
+              >
+                {t('freeTrialCta')}
+              </a>
+            </div>
+          );
+        })()}
 
         <div className="flex rounded-lg bg-surface-muted border border-gray-200 p-0.5 mb-6 gap-0.5">
           {[

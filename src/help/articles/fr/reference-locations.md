@@ -6,10 +6,10 @@ description: "Carte exhaustive de Sites : ajouter un site, routeurs (physique vs
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-locations", "router", "package", "chr"]
-buttons: ["Ajouter un site", "Suspendre", "Activer", "Modifier le site", "Ajouter un routeur", "Modifier le routeur", "Script de setup", "Setup CHR", "Prévisualiser le portail", "Retirer", "Ajouter un forfait", "Désactiver", "Expulser", "Enregistrer la politique", "Créer", "Ajouter le CHR et ouvrir l’assistant", "Marque du routeur", "Capacités", "Guide de configuration", "Renouveler le jeton de l’agent", "Renouveler le secret RADIUS"]
+buttons: ["Ajouter un site", "Suspendre", "Activer", "Modifier le site", "Ajouter un routeur", "Modifier le routeur", "Script de setup", "Setup CHR", "Prévisualiser le portail", "Retirer", "Ajouter un forfait", "Désactiver", "Expulser", "Enregistrer la politique", "Activer l’essai gratuit", "Désactiver l’essai gratuit", "Créer", "Ajouter le CHR et ouvrir l’assistant", "Marque du routeur", "Capacités", "Guide de configuration", "Renouveler le jeton de l’agent", "Renouveler le secret RADIUS"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.location", "own.tut.hex-existing", "own.tut.time-package", "own.ref.sessions", "own.ref.access-policy", "own.ref.router-types", "own.tut.radius", "own.tut.opennds"]
-updatedAt: 2026-12-04
+related: ["own.tut.location", "own.tut.hex-existing", "own.tut.time-package", "own.ref.sessions", "own.ref.access-policy", "own.tut.free-trial", "own.ref.router-types", "own.tut.radius", "own.tut.opennds"]
+updatedAt: 2026-12-27
 minutes: 15
 ---
 
@@ -124,13 +124,15 @@ Toast **Routeur ajouté** ou **Impossible d’ajouter le routeur**. Le MikroTik 
 
 ### Colonnes du tableau Routeurs
 
-**Nom**, **Statut**, **Dernier contact**, **Actions**.
+**Nom**, **Statut**, **Dernier contact**, **Santé**, **Actions**.
 
 **Nom** plus, pour les boîtes cloud, un badge **CHR** (icône nuage). Les lignes non MikroTik affichent à la place un badge de profil et un badge de vérification.
 
 Badge **Statut** : **En ligne**, **Hors ligne**, **Dégradé**.
 
 **Dernier contact** : un horodatage, ou **Jamais (normal sans MikroTik)**. Les routeurs uniquement pour prévisualisation restent à Jamais. C’est attendu.
+
+**Santé** : avec un script de connexion SpaiHub à jour, le heartbeat envoie **CPU %** et **RAM libre %** (environ chaque minute). **—** signifie métriques périmées ou ancien script — ouvrez **Setup** et mettez à jour le **script 2** si vous voulez cette colonne. C’est un coup d’œil, pas un remplacement de Winbox.
 
 ### **Guide de configuration** / **Capacités** / renouvellement (non MikroTik seulement)
 
@@ -224,6 +226,8 @@ Colonnes : **Appareil** (téléphone + source de paiement **Bon** ou **Mobile Mo
 ### Onglet **Politique d’accès**
 
 Titre **Politique d’accès**. Intro : **Les appareils simultanés se règlent sur chaque forfait. Ce réglage de site n’est qu’un repli pour les bons sans limite de forfait.**
+
+Carte **Essai gratuit 5 minutes** (Aide → [Activer un essai gratuit de 5 minutes](/fr/help/enable-free-trial)) : par défaut **Désactivé (défaut)**. **Activer l’essai gratuit** ouvre une modale avec risques et case à cocher. Une fois activé : **Activé le DATE** et **Désactiver l’essai gratuit**. **Commande routeur en attente** tant qu’**UPDATE_FREE_TRIAL** n’est pas appliquée.
 
 Champ **Appareils par code d’accès (repli)** avec une icône d’aide (**Ouvrir l’article d’aide pour ce réglage**) qui pointe vers cette référence de politique. Indication : **0 = un appareil.** Préférez **Appareils simultanés** sur chaque forfait (p. ex. 4 pour la famille). On compte les MAC Wi‑Fi distinctes — pas les téléphones derrière NAT.
 

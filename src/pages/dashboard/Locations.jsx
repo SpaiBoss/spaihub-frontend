@@ -14,6 +14,7 @@ import EditRouterModal from '../../components/EditRouterModal';
 import RadiusConnectivityFields from '../../components/RadiusConnectivityFields';
 import { LocaleLink } from '../../components/LocaleLink';
 import { formatOwnerPackageSummary } from '../../utils/packages';
+import { formatBytesCompact } from '../../utils/formatBytes';
 
 const LOCATION_TABS = [
   { id: 'routers', labelKey: 'tabRouters', shortKey: 'tabRoutersShort' },
@@ -94,6 +95,9 @@ export default function Locations() {
     maxDevicesPerAccessCode: 0,
   });
   const [savingPolicy, setSavingPolicy] = useState(false);
+  const [showFreeTrialModal, setShowFreeTrialModal] = useState(false);
+  const [freeTrialConfirm, setFreeTrialConfirm] = useState(false);
+  const [savingFreeTrial, setSavingFreeTrial] = useState(false);
   const [editingRouter, setEditingRouter] = useState(null);
 
   async function loadLocations() {
@@ -162,6 +166,31 @@ export default function Locations() {
       setSavingPolicy(false);
     }
   }
+
+  async function setFreeTrial(enabled, { confirmed = false } = {}) {
+    if (!expanded) return;
+    setSavingFreeTrial(true);
+    try {
+      const { data } = await api.post(`/api/owner/locations/${expanded}/free-trial`, {
+        enabled,
+        confirmed: confirmed || undefined,
+      });
+      toast.success(
+        enabled ? t('locations.freeTrialToastEnabled') : t('locations.freeTrialToastDisabled')
+      );
+      setLocations((prev) =>
+        prev.map((loc) => (loc.id === expanded ? { ...loc, ...data } : loc))
+      );
+      setShowFreeTrialModal(false);
+      setFreeTrialConfirm(false);
+    } catch (err) {
+      toast.error(err.response?.data?.error || t('toast.policyFailed'));
+    } finally {
+      setSavingFreeTrial(false);
+    }
+  }
+
+  const expandedLocation = locations.find((l) => l.id === expanded);
 
   async function createLocation(e) {
     e.preventDefault();
@@ -518,13 +547,14 @@ export default function Locations() {
                           <th className="pb-2">{t('locations.name')}</th>
                           <th className="pb-2">{t('locations.status')}</th>
                           <th className="pb-2">{t('locations.lastSeen')}</th>
+                          <th className="pb-2">{t('locations.routerHealth')}</th>
                           <th className="pb-2 sticky-actions">{t('locations.actions')}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {routers.length === 0 ? (
                           <tr>
-                            <td colSpan={4} className="py-6 text-center text-navy/50 text-sm">
+                            <td colSpan={5} className="py-6 text-center text-navy/50 text-sm">
                               {t('locations.noRouters')}
                             </td>
                           </tr>
@@ -551,6 +581,21 @@ export default function Locations() {
                             <td className="py-2"><StatusBadge status={r.status} /></td>
                             <td className="py-2 text-gray-400">
                               {r.lastSeenAt ? new Date(r.lastSeenAt).toLocaleString() : t('locations.neverSeen')}
+                            </td>
+                            <td className="py-2 text-gray-500 text-xs whitespace-nowrap">
+                              {(() => {
+                                const at = r.healthAt ? new Date(r.healthAt).getTime() : null;
+                                const fresh = at != null && Date.now() - at < 3 * 60 * 1000;
+                                const snap = r.healthSnapshot;
+                                if (!fresh || !snap) return t('locations.routerHealthStale');
+                                const cpu = snap.cpuLoad;
+                                const mem = snap.freeMemPct;
+                                if (cpu == null && mem == null) return t('locations.routerHealthStale');
+                                return t('locations.routerHealthFmt', {
+                                  cpu: cpu ?? '—',
+                                  mem: mem ?? '—',
+                                });
+                              })()}
                             </td>
                             <td className="py-2 sticky-actions">
                               <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-end gap-2">
@@ -666,6 +711,48 @@ export default function Locations() {
                     </div>
 
                     <div className="space-y-5">
+                      <div className="rounded-xl border border-gray-200 bg-surface-muted/60 p-4">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                          <div>
+                            <h5 className="font-semibold text-navy text-sm flex items-center gap-1.5">
+                              {t('locations.freeTrialTitle')}
+                              <HelpTip slug="enable-free-trial" />
+                            </h5>
+                            <p className="text-sm text-navy/55 mt-1">
+                              {expandedLocation?.freeTrialEnabled && expandedLocation.freeTrialEnabledAt
+                                ? t('locations.freeTrialEnabledOn', {
+                                    date: new Date(expandedLocation.freeTrialEnabledAt).toLocaleDateString(),
+                                  })
+                                : t('locations.freeTrialOff')}
+                            </p>
+                            {expandedLocation?.freeTrialPendingCommands > 0 && (
+                              <p className="text-xs text-amber-800 mt-2">{t('locations.freeTrialPending')}</p>
+                            )}
+                          </div>
+                          <div className="shrink-0">
+                            {expandedLocation?.freeTrialEnabled ? (
+                              <Button
+                                variant="secondary"
+                                disabled={savingFreeTrial}
+                                onClick={() => setFreeTrial(false)}
+                              >
+                                {t('locations.freeTrialDisable')}
+                              </Button>
+                            ) : (
+                              <Button
+                                disabled={savingFreeTrial}
+                                onClick={() => {
+                                  setFreeTrialConfirm(false);
+                                  setShowFreeTrialModal(true);
+                                }}
+                              >
+                                {t('locations.freeTrialEnable')}
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
                       <div>
                         <label className="label-field">
                           {t('locations.devicesFallback')}
@@ -721,6 +808,7 @@ export default function Locations() {
                             <th className="pb-2">{t('locations.router')}</th>
                             <th className="pb-2">{t('locations.status')}</th>
                             <th className="pb-2">{t('locations.ends')}</th>
+                            <th className="pb-2">{t('locations.dataUsed')}</th>
                             <th className="pb-2 sticky-actions">{t('locations.actions')}</th>
                           </tr>
                         </thead>
@@ -750,6 +838,13 @@ export default function Locations() {
                                 )}
                               </td>
                               <td className="py-2 text-gray-400">{new Date(s.sessionEnd).toLocaleString()}</td>
+                              <td className="py-2 text-xs text-navy/55 whitespace-nowrap">
+                                {s.packageType === 'DATA_BASED' && s.dataCapMb
+                                  ? s.usageBytesSeen != null
+                                    ? `${formatBytesCompact(s.usageBytesSeen)} / ${formatBytesCompact(s.dataCapMb * 1024 * 1024)}`
+                                    : '—'
+                                  : '—'}
+                              </td>
                               <td className="py-2 sticky-actions text-right">
                                 <button
                                   type="button"
@@ -860,6 +955,49 @@ export default function Locations() {
         ))}
       </div>
       )}
+
+      <Modal
+        open={showFreeTrialModal}
+        onClose={() => {
+          setShowFreeTrialModal(false);
+          setFreeTrialConfirm(false);
+        }}
+        title={t('locations.freeTrialModalTitle')}
+      >
+        <ul className="text-sm text-navy/70 space-y-2 list-disc pl-5">
+          <li>{t('locations.freeTrialRisk1')}</li>
+          <li>{t('locations.freeTrialRisk2')}</li>
+          <li>{t('locations.freeTrialRisk3')}</li>
+        </ul>
+        <label className="mt-4 flex items-start gap-2 text-sm text-navy/80 cursor-pointer">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={freeTrialConfirm}
+            onChange={(e) => setFreeTrialConfirm(e.target.checked)}
+          />
+          <span>{t('locations.freeTrialConfirmLabel')}</span>
+        </label>
+        <div className="mt-5 flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
+          <Button
+            variant="secondary"
+            type="button"
+            onClick={() => {
+              setShowFreeTrialModal(false);
+              setFreeTrialConfirm(false);
+            }}
+          >
+            {tc('actions.cancel')}
+          </Button>
+          <Button
+            type="button"
+            disabled={!freeTrialConfirm || savingFreeTrial}
+            onClick={() => setFreeTrial(true, { confirmed: true })}
+          >
+            {savingFreeTrial ? tc('actions.saving') : t('locations.freeTrialEnable')}
+          </Button>
+        </div>
+      </Modal>
 
       <Modal open={showEditLocation} onClose={closeEditLocation} title={t('locations.editTitle')}>
         <form onSubmit={updateLocation} className="space-y-4">
@@ -1142,6 +1280,9 @@ export default function Locations() {
 
         {physicalSetupMode === 'create' && scriptTab === 'hotspot' && !dedicatedWipeAcknowledged && (
           <p className="text-xs text-navy/55 mb-2">{t('locations.dedicatedWipeAckHint')}</p>
+        )}
+        {scriptTab === 'connection' && (
+          <p className="text-xs text-navy/55 mb-2">{t('locations.connectionScriptUsageHint')}</p>
         )}
 
         <div className="relative">

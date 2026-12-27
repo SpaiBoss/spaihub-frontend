@@ -8,7 +8,7 @@ section: reference
 intents: ["reference", "reference-portal-preview", "momo", "voucher redeem"]
 buttons: ["Payer en MoMo", "Bon", "Reprendre", "Reconnecter", "Vérifier le paiement", "Annuler et recommencer", "Connecter au WiFi maintenant", "Compris", "Déconnecter cet appareil", "Terminer pour tous les appareils", "Réessayer", "Ouvrir dans le navigateur"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.preview", "own.tut.paid-no-wifi", "tip.fair-use-message"]
+related: ["own.tut.preview", "own.tut.paid-no-wifi", "own.tut.free-trial", "tip.fair-use-message"]
 updatedAt: 2026-12-21
 minutes: 13
 ---
@@ -108,6 +108,8 @@ Texte de délai : **Toujours en attente du MoMo. Appuyez sur « Vérifier le pai
 **Accès prêt**, nom du forfait, **Notez identifiant et PIN, puis connectez-vous au WiFi quand le routeur est prêt.**
 
 Compte à rebours **Temps restant** (puis **Expiré** / **Session expirée. Choisissez un forfait pour renouveler.**).
+
+Si l’invité garde la page **Accès prêt** ouverte sur un forfait temps, des bandeaux orange peuvent apparaître vers **10**, **5** et **1 minute** restantes (une fois chacun).
 
 Phrase famille si partagé.
 

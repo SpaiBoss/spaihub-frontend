@@ -6,10 +6,10 @@ description: "Owner-facing map of the guest page: Pay with MoMo, I have a vouche
 role: ["owner"]
 section: reference
 intents: ["reference", "reference-portal-preview", "momo", "voucher redeem"]
-buttons: ["Pay with MoMo", "Voucher", "Resume", "Reconnect", "Check payment status", "Cancel and start over", "Connect to WiFi now", "Got it", "Disconnect this device", "End session for all devices", "Retry", "Open in browser"]
+buttons: ["Pay with MoMo", "Voucher", "Resume", "Try 5 minutes free", "Reconnect", "Check payment status", "Cancel and start over", "Connect to WiFi now", "Got it", "Disconnect this device", "End session for all devices", "Retry", "Open in browser"]
 do_not_say: ["remaining fair-use GB to guests"]
-related: ["own.tut.preview", "own.tut.paid-no-wifi", "tip.fair-use-message"]
-updatedAt: 2026-12-21
+related: ["own.tut.preview", "own.tut.paid-no-wifi", "own.tut.free-trial", "tip.fair-use-message"]
+updatedAt: 2026-12-27
 minutes: 13
 ---
 
@@ -69,6 +69,8 @@ Or **Router connectivity is degraded — payments may be delayed.**
 
 Location name, welcome text (from branding or **Pay with Mobile Money to get online instantly**). Time packages summarise as **… browse · Unlimited data**. Data packages show download + expiry. **Up to N devices** if shared. Upload MB/s only if you enabled **Show upload speed on packages**.
 
+When you enabled **5-minute free trial** on the location and the router is **online**, guests from Wi‑Fi (with captive `link-login` in the URL) see **Try 5 minutes free** above the tabs — limited speed, no MoMo. Hidden when trial is off or the router is offline. See [Enable a 5-minute free trial](/help/enable-free-trial).
+
 Guest taps a package, then one of three tabs: **Pay with MoMo**, **Voucher**, **Resume**.
 
 ### Tab **Pay with MoMo**
@@ -110,6 +112,8 @@ Timeout copy: **Still waiting for MoMo approval. Tap “Check payment status” 
 **Access ready**, package name, **Save your username and PIN below, then connect to WiFi when the router is ready.**
 
 **Time remaining** countdown (then **Expired** / **Your session has expired. Choose a package to renew.**).
+
+If the guest keeps this **Access ready** page open on time-based packages, amber banners may appear at about **10**, **5**, and **1 minute** left (once each) suggesting they buy another plan before Wi‑Fi stops.
 
 Family sentence if shared.
 

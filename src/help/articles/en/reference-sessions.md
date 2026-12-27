@@ -62,6 +62,10 @@ Above the table:
 
 Read that before you accuse a family of “stealing” because you see one line. See [One MAC on Sessions can be a NAT gateway](/help/one-mac-can-be-nat).
 
+### Column **Data used**
+
+For **data** packages only: **used / cap** when the router runs an up-to-date **Connect to SpaiHub** script (about every 2 minutes). **—** means stale script or time-based plan. The router still enforces the cap; this column is approximate.
+
 ### Column **Device**
 
 - Bold line: Cameroon phone digits (the Wi‑Fi **Username** for MoMo is this number).
