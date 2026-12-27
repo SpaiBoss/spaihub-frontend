@@ -9,7 +9,7 @@ intents: ["reference", "reference-dashboard", "csv", "router health"]
 buttons: ["Export CSV", "Dismiss"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.reports", "own.tut.repaste-script2"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-28
 minutes: 10
 ---
 
@@ -111,11 +111,15 @@ Title **Voucher performance**. Hint: **Inventory and redemption**. Four tiles:
 
 A small pie may appear when there is inventory. Empty: **No voucher data yet**. Revoked codes are managed on **Vouchers**, not on this card.
 
-### **Router status**
+### **Router health**
 
-Title **Router status**. Hint: **By location**. Each row: router name, location name, a status badge (**Online**, **Offline**, **Degraded**), and last-seen time — or **Never seen**.
+Title **Router health**. Hint explains metrics come from **Script 2** heartbeat (~1 min) and stay fresh when the last beat was under three minutes ago.
 
-**Never seen** is not a broken shop. It is the default until the connection script heartbeats. Preview-only routers stay **Never seen** forever and that is fine.
+Each row (table on desktop, cards on phone): router name and location, **Online** / **Offline** / **Degraded**, **Last seen** (or **Never seen**), **CPU load** %, **Free RAM** %, **Uptime** (RouterOS string from the heartbeat), **Metrics at** timestamp — or **No fresh metrics** when the script is old or heartbeat has not reported yet.
+
+If the router sends WAN byte counters in a future script build, a WAN line may appear under the router name.
+
+**Never seen** is not a broken shop. It is the default until the connection script heartbeats. Repaste Script 2 from **Locations** → **Setup script** if CPU/RAM stay **—**.
 
 Empty: **No routers configured yet**. Add them under **Locations** → **Add Router**.
 

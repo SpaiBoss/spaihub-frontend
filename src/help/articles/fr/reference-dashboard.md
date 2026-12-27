@@ -9,7 +9,7 @@ intents: ["reference", "reference-dashboard", "csv", "router health"]
 buttons: ["Exporter CSV", "Masquer"]
 do_not_say: ["remaining fair-use GB to guests"]
 related: ["own.tut.reports", "own.tut.repaste-script2"]
-updatedAt: 2026-09-16
+updatedAt: 2026-12-28
 minutes: 10
 ---
 
@@ -111,9 +111,13 @@ Titre **Performance des bons**. Indication : **Stock et utilisation**. Quatre tu
 
 Un petit camembert peut apparaître quand il y a du stock. Vide : **Pas encore de données de bons**. Les codes révoqués se gèrent sur **Bons**, pas sur cette carte.
 
-### **État des routeurs**
+### **Santé des routeurs**
 
-Titre **État des routeurs**. Indication : **Par site**. Chaque ligne : nom du routeur, nom du site, un badge de statut (**En ligne**, **Hors ligne**, **Dégradé**), et l’heure du dernier contact — ou **Jamais vu**.
+Titre **Santé des routeurs**. L’indication rappelle que les métriques viennent du heartbeat **Script 2** (~1 min) et restent fraîches moins de trois minutes après le dernier beat.
+
+Chaque ligne (tableau bureau, cartes téléphone) : routeur et site, **En ligne** / **Hors ligne** / **Dégradé**, **Dernière vue** (ou **Jamais vu**), **Charge CPU** %, **RAM libre** %, **Uptime** (chaîne RouterOS), **Métriques à** — ou **Pas de métriques récentes**.
+
+**Jamais vu** n’est pas un site cassé : c’est la norme tant que le script de connexion n’a pas encore battu. Recollez Script 2 depuis **Sites** → **Script de setup** si CPU/RAM restent **—**.
 
 **Jamais vu** n’est pas une boutique cassée. C’est le défaut jusqu’au heartbeat du script de connexion. Les routeurs uniquement pour prévisualisation restent **Jamais vu** pour toujours, et c’est correct.
 

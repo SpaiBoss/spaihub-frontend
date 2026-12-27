@@ -17,9 +17,10 @@ import {
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
-import { Card, EmptyState, Skeleton, StatCard, StatusBadge } from '../../components/ui';
+import { Card, EmptyState, Skeleton, StatCard } from '../../components/ui';
 import AccountingExportBar from '../../components/AccountingExportBar';
 import OwnerAppDownloadCard from '../../components/OwnerAppDownloadCard';
+import RouterHealthDashboardCard from '../../components/RouterHealthDashboardCard';
 import { useOwnerPlatformFee } from '../../hooks/useOwnerPlatformFee';
 import {
   ChartTooltip,
@@ -336,53 +337,26 @@ export default function Home() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card>
-          <div className="mb-5">
-            <h3 className="font-semibold text-navy">{t('home.routerStatus')}</h3>
-            <p className="text-xs text-navy/50 mt-1">{t('home.byLocation')}</p>
-          </div>
-          {routers.length === 0 ? (
-            <p className="text-sm text-navy/50 text-center py-6">{t('home.noRouters')}</p>
-          ) : (
-            <div className="space-y-1">
-              {routers.map((r) => (
-                <div key={r.id} className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0">
-                  <div>
-                    <p className="font-medium text-sm text-navy">{r.name}</p>
-                    <p className="text-navy/50 text-xs mt-0.5">{r.locationName}</p>
-                  </div>
-                  <div className="text-right">
-                    <StatusBadge status={r.status} />
-                    <p className="text-navy/40 text-xs mt-1">
-                      {r.lastSeenAt ? new Date(r.lastSeenAt).toLocaleString() : t('home.neverSeen')}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </Card>
+      <RouterHealthDashboardCard routers={routers} />
 
-        <Card>
-          <div className="mb-5">
-            <h3 className="font-semibold text-navy">{t('home.topPackages')}</h3>
-          </div>
-          {stats.topPackages.length === 0 ? (
-            <p className="text-sm text-navy/50 text-center py-6">{t('home.noSales')}</p>
-          ) : (
-            <ResponsiveContainer width="100%" height={Math.max(180, stats.topPackages.length * 48)}>
-              <BarChart data={stats.topPackages.map((p) => ({ name: p.name, sales: p.count }))} layout="vertical" margin={{ left: 8, right: 16 }}>
-                <CartesianGrid strokeDasharray="4 4" stroke="#eef2f6" horizontal={false} />
-                <XAxis type="number" {...CHART_AXIS} allowDecimals={false} />
-                <YAxis type="category" dataKey="name" {...CHART_AXIS} width={100} />
-                <Tooltip content={<ChartTooltip formatter={(v) => t('home.salesCount', { count: v })} />} />
-                <Bar dataKey="sales" name={t('home.sales')} fill="#0E141B" radius={[0, 4, 4, 0]} barSize={16} />
-              </BarChart>
-            </ResponsiveContainer>
-          )}
-        </Card>
-      </div>
+      <Card>
+        <div className="mb-5">
+          <h3 className="font-semibold text-navy">{t('home.topPackages')}</h3>
+        </div>
+        {stats.topPackages.length === 0 ? (
+          <p className="text-sm text-navy/50 text-center py-6">{t('home.noSales')}</p>
+        ) : (
+          <ResponsiveContainer width="100%" height={Math.max(180, stats.topPackages.length * 48)}>
+            <BarChart data={stats.topPackages.map((p) => ({ name: p.name, sales: p.count }))} layout="vertical" margin={{ left: 8, right: 16 }}>
+              <CartesianGrid strokeDasharray="4 4" stroke="#eef2f6" horizontal={false} />
+              <XAxis type="number" {...CHART_AXIS} allowDecimals={false} />
+              <YAxis type="category" dataKey="name" {...CHART_AXIS} width={100} />
+              <Tooltip content={<ChartTooltip formatter={(v) => t('home.salesCount', { count: v })} />} />
+              <Bar dataKey="sales" name={t('home.sales')} fill="#0E141B" radius={[0, 4, 4, 0]} barSize={16} />
+            </BarChart>
+          </ResponsiveContainer>
+        )}
+      </Card>
 
       <OwnerAppDownloadCard />
     </div>
