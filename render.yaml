@@ -12,3 +12,5 @@ services:
     envVars:
       - key: VITE_API_URL
         sync: false
+      - key: VITE_PORTAL_PROMOS_ENABLED
+        sync: false

@@ -610,7 +610,7 @@
     "subtitle": "Optional carousel on your captive portal — {{price}} XAF/month per location. SpaiHub service strip always shows for guests.",
     "loading": "Loading…",
     "loadFailed": "Could not load portal promos",
-    "featureOff": "Portal promos are turned off on this server (PORTAL_PROMOS_ENABLED=false). Ask SpaiTrace to enable them.",
+    "featureOff": "Portal promos are off on this site build. Set VITE_PORTAL_PROMOS_ENABLED=true on the frontend service and redeploy.",
     "backLocations": "Locations",
     "subscription": "Subscription",
     "status": "Status: {{status}}",

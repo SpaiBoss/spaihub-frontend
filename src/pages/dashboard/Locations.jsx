@@ -16,6 +16,7 @@ import RadiusConnectivityFields from '../../components/RadiusConnectivityFields'
 import { LocaleLink } from '../../components/LocaleLink';
 import { formatOwnerPackageSummary } from '../../utils/packages';
 import { formatBytesCompact } from '../../utils/formatBytes';
+import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
 
 const LOCATION_TABS = [
   { id: 'routers', labelKey: 'tabRouters', shortKey: 'tabRoutersShort' },
@@ -525,13 +526,15 @@ export default function Locations() {
                   >
                     <Pencil className="w-3.5 h-3.5" /> {t('locations.edit')}
                   </button>
-                  <Link
-                    to={`/dashboard/locations/${loc.id}/portal-promos`}
-                    className="rounded-lg border border-brand/20 bg-brand/5 px-3 py-2.5 text-sm text-navy hover:bg-brand/10 self-start max-w-md"
-                  >
-                    <span className="font-medium text-brand">{t('locations.portalPromos')}</span>
-                    <span className="block text-xs text-navy/55 mt-0.5 leading-snug">{t('locations.portalPromosHint')}</span>
-                  </Link>
+                  {isPortalPromosEnabled() ? (
+                    <Link
+                      to={`/dashboard/locations/${loc.id}/portal-promos`}
+                      className="rounded-lg border border-brand/20 bg-brand/5 px-3 py-2.5 text-sm text-navy hover:bg-brand/10 self-start max-w-md"
+                    >
+                      <span className="font-medium text-brand">{t('locations.portalPromos')}</span>
+                      <span className="block text-xs text-navy/55 mt-0.5 leading-snug">{t('locations.portalPromosHint')}</span>
+                    </Link>
+                  ) : null}
                 </div>
 
                 {expandLoading ? (

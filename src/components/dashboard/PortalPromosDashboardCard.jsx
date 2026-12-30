@@ -3,20 +3,23 @@ import { Link } from 'react-router-dom';
 import { Megaphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
+import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
 import { Card } from '../ui';
 
 export default function PortalPromosDashboardCard() {
   const { t } = useTranslation('owner');
+  const promosOn = isPortalPromosEnabled();
   const [overview, setOverview] = useState(null);
 
   useEffect(() => {
+    if (!promosOn) return;
     api
       .get('/api/owner/portal-promos/overview')
       .then(({ data }) => setOverview(data))
-      .catch(() => setOverview({ enabled: false, error: true }));
-  }, []);
+      .catch(() => setOverview({ error: true }));
+  }, [promosOn]);
 
-  if (!overview || overview.error || !overview.enabled) return null;
+  if (!promosOn || !overview || overview.error) return null;
 
   const activeCount = (overview.locations || []).filter((loc) =>
     ['ACTIVE', 'COMP'].includes(loc.subscriptionStatus)

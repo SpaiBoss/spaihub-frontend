@@ -1,9 +1,9 @@
-/** Guest portal promos follow the API (`portal.promos`). Build flag only for legacy builds. */
+/**
+ * Sole operator switch for portal promos (guest strip, owner carousel UI).
+ * Set on the **frontend** Render service; requires a new build/deploy.
+ */
 export function isPortalPromosEnabled() {
-  const v = import.meta.env.VITE_PORTAL_PROMOS_ENABLED;
-  if (v === 'false') return false;
-  if (v === 'true') return true;
-  return true;
+  return import.meta.env.VITE_PORTAL_PROMOS_ENABLED === 'true';
 }
 
 export function isAccessClassesEnabled() {

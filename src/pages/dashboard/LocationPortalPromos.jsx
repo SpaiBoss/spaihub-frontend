@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
+import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
 import { Button, Card, Input } from '../../components/ui';
 
 const EMPTY_SLIDE = { title: '', subtitle: '', ctaType: 'whatsapp', ctaValue: '', imageKey: '' };
@@ -78,11 +79,7 @@ export default function LocationPortalPromos() {
     }
   }
 
-  if (loading) {
-    return <p className="text-navy/50 text-sm">{t('portalPromos.loading')}</p>;
-  }
-
-  if (data && !data.enabled) {
+  if (!isPortalPromosEnabled()) {
     return (
       <Card className="p-6">
         <p className="text-navy/60 text-sm">{t('portalPromos.featureOff')}</p>
@@ -91,6 +88,10 @@ export default function LocationPortalPromos() {
         </Link>
       </Card>
     );
+  }
+
+  if (loading) {
+    return <p className="text-navy/50 text-sm">{t('portalPromos.loading')}</p>;
   }
 
   const active = data?.subscription?.status === 'ACTIVE' || data?.subscription?.status === 'COMP';
