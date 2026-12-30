@@ -109,5 +109,16 @@
   "whatsappButton": "WhatsApp — vouchers & help",
   "whatsappNumberHint": "Link may not work until you have data. Save or dial this number in WhatsApp:",
   "whatsappPrefill": "Hello, I need help with WiFi at {{location}} (voucher or payment).",
-  "whatsappPrefillShort": "Hello, I need help with hotspot WiFi (voucher or payment)."
+  "whatsappPrefillShort": "Hello, I need help with hotspot WiFi (voucher or payment).",
+  "promos": {
+    "spaihubSection": "SpaiHub services",
+    "bySpaihub": "By SpaiHub",
+    "fromOwner": "From {{name}}",
+    "yourOperator": "Your operator",
+    "prevSlide": "Previous offer",
+    "nextSlide": "Next offer",
+    "mediaDefaultName": "Media lounge",
+    "mediaOnlyHint": "This access is media lounge only — no full internet on this code.",
+    "openMedia": "Open {{name}}"
+  }
 }

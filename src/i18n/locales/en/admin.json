@@ -16,7 +16,28 @@
     "people": "People",
     "links": "Links",
     "payouts": "Payouts",
-    "security": "Security"
+    "security": "Security",
+    "portalPromos": "Portal promos",
+    "promos": "Promos"
+  },
+  "portalPromos": {
+    "title": "Portal promos",
+    "description": "SpaiHub strip catalog, subscriptions, and platform settings.",
+    "loading": "Loading…",
+    "loadFailed": "Failed to load portal promos",
+    "saveFailed": "Save failed",
+    "settings": "Platform settings",
+    "defaultPrice": "Default price (XAF / location / month)",
+    "killSwitch": "Global kill switch (hide all SpaiHub promos)",
+    "saveSettings": "Save settings",
+    "settingsSaved": "Settings saved",
+    "catalog": "SpaiHub catalog",
+    "addItem": "Add catalog item",
+    "itemSaved": "Item saved",
+    "subscriptions": "Location subscriptions",
+    "analytics": "Promo analytics (30d)",
+    "analyticsSince": "Since {{since}}",
+    "backendMissing": "Backend not updated yet — deploy API + run migration, then refresh."
   },
   "yes": "Yes",
   "no": "No",
@@ -95,7 +116,10 @@
     "chartGross": "Gross revenue",
     "chartFees": "Platform fees",
     "dailyFees": "Daily platform fees",
-    "feeTrend": "Fee collection trend"
+    "feeTrend": "Fee collection trend",
+    "portalPromosCardTitle": "Captive portal promos",
+    "portalPromosCardBody": "SpaiHub service strip, owner carousel billing (2,000 XAF/site), catalog, and subscriptions.",
+    "portalPromosCardCta": "Open portal promos"
   },
   "owners": {
     "title": "Owners",
@@ -158,7 +182,21 @@
     "deleteLoc": "Delete location",
     "deletePkg": "Delete package",
     "confirmRemove": "Permanently remove “{{name}}”? This cannot be undone.",
-    "cannotHardDelete": "This item has history and cannot be permanently deleted. Deactivate it instead."
+    "cannotHardDelete": "This item has history and cannot be permanently deleted. Deactivate it instead.",
+    "portalPromosSection": "Portal promos",
+    "portalPromosOpenAdmin": "Platform catalog & subscriptions",
+    "portalPromosStatus": "Owner carousel subscription",
+    "portalPromosPrice": "{{price}} XAF / month (location)",
+    "portalPromosRenewal": "Next renewal {{date}}",
+    "portalPromosComp": "Grant comp (free carousel)",
+    "portalPromosComped": "Comp subscription applied",
+    "portalPromosApiMissing": "Portal promos API not available — deploy the latest backend and run Prisma migration.",
+    "accessEngineeringSection": "Access engineering (technician)",
+    "mediaEndpointPh": "Media URL (e.g. http://10.0.0.5:8096)",
+    "mediaDisplayNamePh": "Guest label (e.g. Lounge TV)",
+    "compoundFta": "Compound FTA enabled",
+    "saveAccessEngineering": "Save access engineering",
+    "accessEngineeringSaved": "Access engineering saved"
   },
   "transactions": {
     "title": "Transactions",

@@ -16,7 +16,27 @@
     "people": "Personnes",
     "links": "Liaisons",
     "payouts": "Paiements",
-    "security": "Sécurité"
+    "security": "Sécurité",
+    "portalPromos": "Promos portail",
+    "promos": "Promos"
+  },
+  "portalPromos": {
+    "title": "Promos portail",
+    "description": "Catalogue SpaiHub, abonnements et réglages.",
+    "loading": "Chargement…",
+    "loadFailed": "Échec du chargement",
+    "saveFailed": "Échec de l’enregistrement",
+    "settings": "Réglages plateforme",
+    "defaultPrice": "Prix par défaut (XAF / site / mois)",
+    "killSwitch": "Couper toutes les promos SpaiHub",
+    "saveSettings": "Enregistrer",
+    "settingsSaved": "Enregistré",
+    "catalog": "Catalogue SpaiHub",
+    "addItem": "Ajouter une entrée",
+    "itemSaved": "Entrée enregistrée",
+    "subscriptions": "Abonnements par site",
+    "analytics": "Statistiques promos (30 j)",
+    "analyticsSince": "Depuis {{since}}"
   },
   "yes": "Oui",
   "no": "Non",

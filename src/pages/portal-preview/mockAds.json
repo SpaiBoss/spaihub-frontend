@@ -1,0 +1,64 @@
+{
+  "branding": {
+    "brandName": "Molyko Lodge WiFi",
+    "accentColor": "#0F766E",
+    "welcomeText": "Pay with Mobile Money to get online instantly"
+  },
+  "locationName": "Molyko Lodge",
+  "supportWhatsApp": "673015082",
+  "subscribed": true,
+  "spaihubPromos": [
+    {
+      "id": "svc-hotspot",
+      "title": "Hotspot & MikroTik engineering",
+      "subtitle": "On-site setup for billing, vouchers, and captive portal.",
+      "ctaType": "whatsapp",
+      "ctaValue": "237673015082",
+      "ctaMessage": "Hello SpaiHub — I need hotspot engineering at my site.",
+      "isActive": true
+    },
+    {
+      "id": "svc-media",
+      "title": "Media lounge on your NAS",
+      "subtitle": "Jellyfin on your hardware — guests reach it safely via MikroTik.",
+      "ctaType": "whatsapp",
+      "ctaValue": "237673015082",
+      "isActive": true
+    },
+    {
+      "id": "svc-fta",
+      "title": "Compound FTA TV",
+      "subtitle": "Legal free-to-air TV for estates and hostels — consultation + install.",
+      "ctaType": "whatsapp",
+      "ctaValue": "237673015082",
+      "isActive": true
+    }
+  ],
+  "ownerPromos": [
+    {
+      "id": "o1",
+      "title": "Room service menu",
+      "subtitle": "WhatsApp us for breakfast till 11am.",
+      "ctaType": "whatsapp",
+      "ctaValue": "237650000001"
+    },
+    {
+      "id": "o2",
+      "title": "Extended stay discount",
+      "subtitle": "Ask reception for weekly WiFi bundle pricing.",
+      "ctaType": "url",
+      "ctaValue": "https://example.com"
+    },
+    {
+      "id": "o3",
+      "title": "MoMo agent on site",
+      "subtitle": "Cash out at the front desk — MTN & Orange.",
+      "ctaType": "whatsapp",
+      "ctaValue": "237650000001"
+    }
+  ],
+  "mockPackages": [
+    { "id": "1", "name": "1 Hour", "priceXaf": 100, "summary": "60 minutes · unlimited data" },
+    { "id": "2", "name": "24 Hours", "priceXaf": 500, "summary": "1 day · unlimited data" }
+  ]
+}

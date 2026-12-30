@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { Pagination, StatusBadge, EmptyState, Skeleton, Button, Input, Modal } from '../../components/ui';
 import { AdminGuard, AdminLayout } from './AdminLogin';
+import AdminLocationPortalPromosPanel from '../../components/admin/AdminLocationPortalPromosPanel';
 
 export default function AdminLocations() {
   const { t } = useTranslation('admin');
@@ -271,7 +272,7 @@ export default function AdminLocations() {
                             {detailLoading || !detail ? (
                               <Skeleton className="h-24" />
                             ) : (
-                              <div className="grid gap-5 lg:grid-cols-2">
+                              <div className="grid gap-5 lg:grid-cols-3">
                                 <div>
                                   <p className="text-xs font-semibold uppercase tracking-wide text-navy/50 mb-2">
                                     {t('cols.packages')}
@@ -347,6 +348,9 @@ export default function AdminLocations() {
                                       ))}
                                     </div>
                                   )}
+                                </div>
+                                <div>
+                                  <AdminLocationPortalPromosPanel locationId={loc.id} />
                                 </div>
                               </div>
                             )}

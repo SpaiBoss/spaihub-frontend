@@ -5,11 +5,16 @@ import { CheckCircle, Loader, Clock, Ticket, KeyRound, LogOut, RefreshCw } from 
 import api from '../../services/api';
 import { getPortalDeviceId, getPortalSubscriberPhone, savePortalSubscriberPhone, clearPortalSubscriberPhone } from '../../utils/portalDevice';
 import { savePendingPayment, loadPendingPayment, clearPendingPayment } from '../../utils/portalPayment';
-import PortalBrand, { PortalCredit, PortalWhatsAppSupport } from '../../components/PortalBrand';
+import { PortalShell, PortalCard } from '../../components/portal/PortalLayout';
 import PortalTimeAlertBanners from '../../components/portal/PortalTimeAlertBanners';
 import PortalDataAlertBanners from '../../components/portal/PortalDataAlertBanners';
 import { formatBytesCompact } from '../../utils/formatBytes';
-import LanguageToggle from '../../components/LanguageToggle';
+import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
+import { OwnerPromoPlacement, SpaiHubPromoPlacement } from '../../components/portal/promos/PromoPlacement';
+import PortalMediaAccessTile from '../../components/portal/promos/PortalMediaAccessTile';
+import { trackPortalPromoEvent } from '../../utils/portalPromoEvents';
+
+const portalPromosFeatureOn = isPortalPromosEnabled();
 
 function detectOperator(phone) {
   if (phone.startsWith('69')) return 'Orange';
@@ -162,44 +167,6 @@ function Countdown({ endTime, onExpired }) {
   }, [endTime, onExpired, t]);
 
   return <span className="font-mono font-semibold">{remaining}</span>;
-}
-
-function PortalShell({ children, branding, supportWhatsApp, locationName }) {
-  const headerStyle = branding?.accentColor
-    ? { backgroundColor: branding.accentColor }
-    : undefined;
-
-  return (
-    <div className="min-h-[100dvh] bg-surface-muted flex flex-col">
-      <header
-        className={`shrink-0 px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-20 text-center text-white ${
-          branding?.accentColor ? '' : 'bg-navy'
-        }`}
-        style={headerStyle}
-      >
-        <div className="relative z-10 flex min-h-[5rem] items-center justify-center">
-          <PortalBrand branding={branding} theme="dark" className="mx-auto" textClassName="text-2xl" />
-          <div className="absolute right-0 top-0">
-            <LanguageToggle compact className="text-white" />
-          </div>
-        </div>
-      </header>
-
-      <main className="relative z-10 mx-auto w-full max-w-md flex-1 px-4 -mt-14 pb-[max(2rem,env(safe-area-inset-bottom))]">
-        {children}
-        <PortalWhatsAppSupport phone={supportWhatsApp} locationName={locationName} />
-        <PortalCredit />
-      </main>
-    </div>
-  );
-}
-
-function PortalCard({ children, className = '' }) {
-  return (
-    <div className={`card card-body animate-slide-up overflow-hidden ${className}`}>
-      {children}
-    </div>
-  );
 }
 
 function CredentialsPanel({ username, pin, linkLogin, accentColor, routerToken, readyAt }) {
@@ -849,9 +816,40 @@ export default function Portal() {
   const welcomeText = branding?.welcomeText || t('welcomeDefault');
   const accentStyle = branding?.accentColor ? { backgroundColor: branding.accentColor } : undefined;
   const familyPlan = (session?.maxSharedDevices ?? 1) > 1;
+  const ownerPromoSlides = portalPromosFeatureOn ? portal?.promos?.ownerPromos : [];
+  const spaihubPromoItems = portalPromosFeatureOn ? portal?.promos?.spaihubPromos : [];
+  const promosBelowCard =
+    spaihubPromoItems?.length > 0 ? (
+      <SpaiHubPromoPlacement
+        items={spaihubPromoItems}
+        locationName={portal?.locationName}
+        onPromoClick={({ id }) =>
+          trackPortalPromoEvent(routerToken, {
+            eventType: 'CLICK',
+            slot: 'spaihub',
+            platformItemId: id,
+          })}
+      />
+    ) : null;
+  const ownerPromoBlock =
+    ownerPromoSlides?.length > 0 ? (
+      <OwnerPromoPlacement
+        slides={ownerPromoSlides}
+        ownerBrandName={branding?.brandName}
+        locationName={portal?.locationName}
+        onPromoClick={({ id }) =>
+          trackPortalPromoEvent(routerToken, {
+            eventType: 'CLICK',
+            slot: 'owner_carousel',
+            ownerSlideId: id,
+          })}
+      />
+    ) : null;
+
   const portalShellProps = {
     supportWhatsApp: portal?.branding?.supportWhatsApp,
     locationName: portal?.locationName,
+    promosBelowCard,
   };
 
   if (session?.active) {
@@ -903,6 +901,13 @@ export default function Portal() {
           <CheckCircle className="w-8 h-8 text-signal mx-auto" strokeWidth={1.75} />
           <h1 className="text-xl font-semibold text-navy mt-4">{t('accessReady')}</h1>
           <p className="text-navy/55 mt-1 text-sm">{session.packageName}</p>
+          {ownerPromoBlock}
+          <PortalMediaAccessTile
+            accessClass={session.accessClass}
+            mediaDisplayName={session.mediaDisplayName}
+            mediaEndpointUrl={session.mediaEndpointUrl}
+            accentColor={branding?.accentColor}
+          />
           <p className="text-navy/50 mt-2 text-sm">
             {t('saveCreds')}
           </p>
@@ -1055,6 +1060,7 @@ export default function Portal() {
           <p className="text-xs font-medium text-navy/45 tracking-wide mb-2">{t('hotspot')}</p>
           <h1 className="text-xl font-semibold text-navy">{portal?.locationName}</h1>
           <p className="text-navy/55 text-sm mt-1">{welcomeText}</p>
+          {ownerPromoBlock}
           {fairUseNotice && (
             <div className="mt-3 text-left rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
               <p className="text-sm font-medium text-amber-900">

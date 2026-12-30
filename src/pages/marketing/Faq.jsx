@@ -11,10 +11,10 @@ import { usePublicConfig, whatsappUrl } from '../../hooks/usePublicConfig';
 import { getMarketingFaq } from './faqData';
 
 export default function Faq() {
-  const { t } = useTranslation('marketing');
+  const { t, i18n } = useTranslation('marketing');
   const { platformFeePercent, contactWhatsApp } = usePublicConfig();
   const wa = whatsappUrl(contactWhatsApp, t('waFaq'));
-  const items = getMarketingFaq(t, platformFeePercent);
+  const items = getMarketingFaq(t, platformFeePercent, i18n.language);
 
   return (
     <>

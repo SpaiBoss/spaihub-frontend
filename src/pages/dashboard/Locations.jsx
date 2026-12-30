@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Plus, ChevronDown, ChevronUp, Copy, Check, MapPin, ExternalLink, Router, Pencil, Trash2, UserX, Cloud, KeyRound, ListChecks } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Trans, useTranslation } from 'react-i18next';
@@ -524,6 +525,12 @@ export default function Locations() {
                   >
                     <Pencil className="w-3.5 h-3.5" /> {t('locations.edit')}
                   </button>
+                  <Link
+                    to={`/dashboard/locations/${loc.id}/portal-promos`}
+                    className="text-sm text-brand hover:text-brand-dark inline-flex items-center gap-1.5 self-start min-h-[40px]"
+                  >
+                    {t('locations.portalPromos')}
+                  </Link>
                 </div>
 
                 {expandLoading ? (

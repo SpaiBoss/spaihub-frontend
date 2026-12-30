@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Area,
@@ -80,6 +81,19 @@ export default function AdminDashboard() {
       <AdminLayout title={t('dashboard.title')} description={t('dashboard.description')}>
         <div className="space-y-6">
           <AccountingExportBar mode="admin" />
+
+          <Card bodyClassName="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-brand/20 bg-brand/[0.04]">
+            <div>
+              <h3 className="font-semibold text-navy">{t('dashboard.portalPromosCardTitle')}</h3>
+              <p className="text-sm text-navy/55 mt-1 max-w-xl">{t('dashboard.portalPromosCardBody')}</p>
+            </div>
+            <Link
+              to="/admin/portal-promos"
+              className="inline-flex items-center justify-center rounded-lg bg-brand text-white text-sm font-semibold px-4 py-2.5 min-h-[44px] hover:opacity-95 shrink-0"
+            >
+              {t('dashboard.portalPromosCardCta')} →
+            </Link>
+          </Card>
 
           {error && (
             <EmptyState

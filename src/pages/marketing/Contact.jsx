@@ -7,6 +7,7 @@ import {
   MarketingSection,
 } from '../../components/marketing/MarketingPrimitives';
 import { usePublicConfig, whatsappUrl } from '../../hooks/usePublicConfig';
+import OwnerSupportOptions from '../../components/marketing/OwnerSupportOptions';
 
 export default function Contact() {
   const { t } = useTranslation('marketing');
@@ -68,6 +69,10 @@ export default function Contact() {
             <MarketingCtaGroupLight />
           </div>
         )}
+      </MarketingSection>
+
+      <MarketingSection tone="muted" className="py-16 sm:py-20">
+        <OwnerSupportOptions />
       </MarketingSection>
     </>
   );

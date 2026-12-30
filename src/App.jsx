@@ -20,12 +20,18 @@ import ResetPassword from './pages/auth/ResetPassword';
 
 import Home from './pages/dashboard/Home';
 import Locations from './pages/dashboard/Locations';
+import LocationPortalPromos from './pages/dashboard/LocationPortalPromos';
 import Vouchers from './pages/dashboard/Vouchers';
 import Transactions from './pages/dashboard/Transactions';
 import Wallet from './pages/dashboard/Wallet';
 import Settings from './pages/dashboard/Settings';
 
 import Portal from './pages/portal/Portal';
+import PortalPreviewHub from './pages/portal-preview/PortalPreviewHub';
+import PortalPreviewState from './pages/portal-preview/PortalPreviewState';
+
+const portalPreviewEnabled =
+  import.meta.env.DEV || import.meta.env.VITE_PORTAL_PROMO_PREVIEW === 'true';
 
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -34,6 +40,7 @@ import AdminLocations from './pages/admin/AdminLocations';
 import AdminTransactions from './pages/admin/AdminTransactions';
 import AdminWithdrawals from './pages/admin/AdminWithdrawals';
 import AdminSecurity from './pages/admin/AdminSecurity';
+import AdminPortalPromos from './pages/admin/AdminPortalPromos';
 import AdminContributors from './pages/admin/AdminContributors';
 import AdminContributorLinks from './pages/admin/AdminContributorLinks';
 import AdminContributorWithdrawals from './pages/admin/AdminContributorWithdrawals';
@@ -171,6 +178,7 @@ export default function App() {
             >
               <Route index element={<Home />} />
               <Route path="locations" element={<Locations />} />
+              <Route path="locations/:locationId/portal-promos" element={<LocationPortalPromos />} />
               <Route path="vouchers" element={<Vouchers />} />
               <Route path="transactions" element={<Transactions />} />
               <Route path="wallet" element={<Wallet />} />
@@ -178,6 +186,13 @@ export default function App() {
             </Route>
 
             <Route path="/portal/:routerToken" element={<Portal />} />
+
+            {portalPreviewEnabled ? (
+              <>
+                <Route path="/dev/portal-preview" element={<PortalPreviewHub />} />
+                <Route path="/dev/portal-preview/:state" element={<PortalPreviewState />} />
+              </>
+            ) : null}
 
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
@@ -189,6 +204,7 @@ export default function App() {
             <Route path="/admin/transactions" element={<AdminTransactions />} />
             <Route path="/admin/withdrawals" element={<AdminWithdrawals />} />
             <Route path="/admin/security" element={<AdminSecurity />} />
+            <Route path="/admin/portal-promos" element={<AdminPortalPromos />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

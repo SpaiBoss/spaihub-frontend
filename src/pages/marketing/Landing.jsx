@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import BrandLogo from '../../components/BrandLogo';
 import Reveal from '../../components/marketing/Reveal';
+import OnboardingPromoCountdown from '../../components/marketing/OnboardingPromoCountdown';
 import {
   FaqList,
   FeatureGrid,
@@ -43,10 +44,10 @@ function asList(value) {
 }
 
 export default function Landing() {
-  const { t } = useTranslation('marketing');
+  const { t, i18n } = useTranslation('marketing');
   const { platformFeePercent, contactWhatsApp } = usePublicConfig();
   const wa = whatsappUrl(contactWhatsApp, t('waLearn'));
-  const faqTeaser = getMarketingFaq(t, platformFeePercent).slice(1, 4);
+  const faqTeaser = getMarketingFaq(t, platformFeePercent, i18n.language).slice(1, 4);
 
   const problems = asList(t('landing.problems', { returnObjects: true })).map((item, index) => ({
     ...item,
@@ -89,8 +90,18 @@ export default function Landing() {
           aria-hidden
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[100dvh] min-h-[100svh] max-w-6xl flex-col justify-end px-4 pb-28 pt-28 sm:justify-center sm:px-6 sm:pb-36 sm:pt-32 lg:px-8">
-          <div className="max-w-[22rem] sm:max-w-md lg:max-w-lg">
+        <div className="absolute top-0 left-0 right-0 z-20">
+          <OnboardingPromoCountdown variant="strip" />
+        </div>
+
+        <div className="relative z-10 mx-auto flex min-h-[100dvh] min-h-[100svh] max-w-6xl flex-col justify-end px-4 pb-28 pt-28 sm:justify-center sm:px-6 sm:pb-36 sm:pt-36 lg:px-8 lg:pt-40">
+          <div className="max-w-[22rem] sm:max-w-md lg:max-w-xl">
+            <div
+              className="animate-hero-in mb-6 hidden sm:mb-8 sm:block"
+              style={{ animationDelay: '20ms' }}
+            >
+              <OnboardingPromoCountdown variant="hero" />
+            </div>
             <div className="animate-hero-in" style={{ animationDelay: '40ms' }}>
               <p className="mkt-eyebrow text-brand-light/90 mb-5">{t('landing.heroEyebrow')}</p>
               <BrandLogo
