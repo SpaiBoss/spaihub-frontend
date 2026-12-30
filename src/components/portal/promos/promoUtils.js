@@ -12,6 +12,25 @@ export function telHref(raw) {
   return `tel:+${e164}`;
 }
 
+/** Guest → operator message when owner did not set a custom WhatsApp prefill. */
+export function ownerPromoWhatsAppDefault(item, guestLabel) {
+  const place = guestLabel?.trim();
+  const title = item.title?.trim();
+  const subtitle = item.subtitle?.trim();
+  const lines = ['Hello,'];
+  if (place) lines.push(place);
+  if (title && subtitle) {
+    lines.push(`I'm interested in: ${title} — ${subtitle}`);
+  } else if (title) {
+    lines.push(`I'm interested in: ${title}`);
+  } else if (subtitle) {
+    lines.push(`I'm interested in: ${subtitle}`);
+  } else {
+    lines.push('I have a question from your WiFi payment page.');
+  }
+  return lines.join('\n\n');
+}
+
 /**
  * @param {object} item — promo slide or platform catalog item
  * @param {{ guestLabel?: string, kind?: 'owner'|'platform' }|string} context — guest-facing hotspot name; kind owner = paid carousel (no SpaiHub greeting)
@@ -29,9 +48,8 @@ export function resolvePromoHref(item, context) {
     const digits = String(item.ctaValue || '').replace(/\D/g, '');
     let msg = item.ctaMessage?.trim();
     if (!msg) {
-      const tail = item.subtitle?.trim() || 'Guest inquiry from your WiFi portal';
       if (kind === 'owner') {
-        msg = guestLabel ? `Hello ${guestLabel} — ${tail}` : `Hello — ${tail}`;
+        msg = ownerPromoWhatsAppDefault(item, guestLabel);
       } else {
         msg = guestLabel
           ? `Hello SpaiHub — inquiry from ${guestLabel} hotspot`
