@@ -21,6 +21,7 @@ import { Card, EmptyState, Skeleton, StatCard } from '../../components/ui';
 import AccountingExportBar from '../../components/AccountingExportBar';
 import OwnerAppDownloadCard from '../../components/OwnerAppDownloadCard';
 import RouterHealthDashboardCard from '../../components/RouterHealthDashboardCard';
+import PortalPromosDashboardCard from '../../components/dashboard/PortalPromosDashboardCard';
 import { useOwnerPlatformFee } from '../../hooks/useOwnerPlatformFee';
 import {
   ChartTooltip,
@@ -140,6 +141,8 @@ export default function Home() {
   return (
     <div className="space-y-6">
       <AccountingExportBar mode="owner" />
+
+      <PortalPromosDashboardCard />
 
       {showRouterScriptBanner && routers.length > 0 && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex gap-3 items-start">

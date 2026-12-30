@@ -527,9 +527,10 @@ export default function Locations() {
                   </button>
                   <Link
                     to={`/dashboard/locations/${loc.id}/portal-promos`}
-                    className="text-sm text-brand hover:text-brand-dark inline-flex items-center gap-1.5 self-start min-h-[40px]"
+                    className="rounded-lg border border-brand/20 bg-brand/5 px-3 py-2.5 text-sm text-navy hover:bg-brand/10 self-start max-w-md"
                   >
-                    {t('locations.portalPromos')}
+                    <span className="font-medium text-brand">{t('locations.portalPromos')}</span>
+                    <span className="block text-xs text-navy/55 mt-0.5 leading-snug">{t('locations.portalPromosHint')}</span>
                   </Link>
                 </div>
 

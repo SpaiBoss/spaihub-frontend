@@ -9,12 +9,9 @@ import { PortalShell, PortalCard } from '../../components/portal/PortalLayout';
 import PortalTimeAlertBanners from '../../components/portal/PortalTimeAlertBanners';
 import PortalDataAlertBanners from '../../components/portal/PortalDataAlertBanners';
 import { formatBytesCompact } from '../../utils/formatBytes';
-import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
 import { OwnerPromoPlacement, SpaiHubPromoPlacement } from '../../components/portal/promos/PromoPlacement';
 import PortalMediaAccessTile from '../../components/portal/promos/PortalMediaAccessTile';
 import { trackPortalPromoEvent } from '../../utils/portalPromoEvents';
-
-const portalPromosFeatureOn = isPortalPromosEnabled();
 
 function detectOperator(phone) {
   if (phone.startsWith('69')) return 'Orange';
@@ -816,8 +813,8 @@ export default function Portal() {
   const welcomeText = branding?.welcomeText || t('welcomeDefault');
   const accentStyle = branding?.accentColor ? { backgroundColor: branding.accentColor } : undefined;
   const familyPlan = (session?.maxSharedDevices ?? 1) > 1;
-  const ownerPromoSlides = portalPromosFeatureOn ? portal?.promos?.ownerPromos : [];
-  const spaihubPromoItems = portalPromosFeatureOn ? portal?.promos?.spaihubPromos : [];
+  const ownerPromoSlides = portal?.promos?.ownerPromos ?? [];
+  const spaihubPromoItems = portal?.promos?.spaihubPromos ?? [];
   const promosBelowCard =
     spaihubPromoItems?.length > 0 ? (
       <SpaiHubPromoPlacement
