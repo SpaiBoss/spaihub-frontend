@@ -118,6 +118,8 @@
     "bySpaihub": "By SpaiHub",
     "fromOwner": "From {{name}}",
     "yourOperator": "Your operator",
+    "ownerCarousel": "Offers from your operator",
+    "goToSlide": "Go to slide {{n}}",
     "prevSlide": "Previous offer",
     "nextSlide": "Next offer",
     "opensWhatsApp": "Opens WhatsApp",

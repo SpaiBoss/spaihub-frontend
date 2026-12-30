@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
@@ -32,6 +33,8 @@ export default function LocationPortalPromos() {
   const [uploadingIdx, setUploadingIdx] = useState(null);
   const [openSlide, setOpenSlide] = useState(0);
   const [showPreviewMobile, setShowPreviewMobile] = useState(false);
+  const [removeSlideIdx, setRemoveSlideIdx] = useState(null);
+  const [removingSlide, setRemovingSlide] = useState(false);
   const fileRefs = useRef([]);
 
   function load() {
@@ -49,6 +52,8 @@ export default function LocationPortalPromos() {
               imageUrl: s.imageUrl || '',
             }))
           );
+        } else {
+          setSlides([{ ...EMPTY_SLIDE }]);
         }
       })
       .catch(() => toast.error(t('portalPromos.loadFailed')))
@@ -112,27 +117,67 @@ export default function LocationPortalPromos() {
     }
   }
 
+  function slidesToPayload(list) {
+    return list
+      .filter((s) => s.title?.trim() && s.ctaValue?.trim())
+      .slice(0, 3)
+      .map(({ title, subtitle, ctaType, ctaValue, ctaMessage, imageKey }) => ({
+        title,
+        subtitle,
+        ctaType,
+        ctaValue,
+        ctaMessage: ctaMessage?.trim() || undefined,
+        imageKey: imageKey || undefined,
+      }));
+  }
+
+  async function persistSlides(list) {
+    const payload = slidesToPayload(list);
+    await api.patch(`/api/owner/locations/${locationId}/portal-promos`, { slides: payload });
+  }
+
   async function saveSlides() {
     setSaving(true);
     try {
-      const payload = slides
-        .filter((s) => s.title?.trim() && s.ctaValue?.trim())
-        .slice(0, 3)
-        .map(({ title, subtitle, ctaType, ctaValue, ctaMessage, imageKey }) => ({
-          title,
-          subtitle,
-          ctaType,
-          ctaValue,
-          ctaMessage: ctaMessage?.trim() || undefined,
-          imageKey: imageKey || undefined,
-        }));
-      await api.patch(`/api/owner/locations/${locationId}/portal-promos`, { slides: payload });
+      await persistSlides(slides);
       toast.success(t('portalPromos.saved'));
       load();
     } catch (err) {
       toast.error(err.response?.data?.error || t('portalPromos.saveFailed'));
     } finally {
       setSaving(false);
+    }
+  }
+
+  function slideHasContent(slide) {
+    return Boolean(slide?.title?.trim() || slide?.ctaValue?.trim() || slide?.imageKey || slide?.imageUrl);
+  }
+
+  function requestRemoveSlide(idx) {
+    const slide = slides[idx];
+    if (slideHasContent(slide)) {
+      setRemoveSlideIdx(idx);
+      return;
+    }
+    removeSlideAt(idx);
+  }
+
+  async function removeSlideAt(idx) {
+    const next = slides.filter((_, i) => i !== idx);
+    const normalized = next.length ? next : [{ ...EMPTY_SLIDE }];
+    setSlides(normalized);
+    setOpenSlide(Math.max(0, Math.min(idx, normalized.length - 1)));
+    setRemovingSlide(true);
+    try {
+      await persistSlides(normalized);
+      toast.success(t('portalPromos.slideRemoved'));
+      load();
+    } catch (err) {
+      toast.error(err.response?.data?.error || t('portalPromos.saveFailed'));
+      load();
+    } finally {
+      setRemovingSlide(false);
+      setRemoveSlideIdx(null);
     }
   }
 
@@ -251,24 +296,64 @@ export default function LocationPortalPromos() {
         </div>
       </Modal>
 
+      <Modal
+        open={removeSlideIdx != null}
+        onClose={() => !removingSlide && setRemoveSlideIdx(null)}
+        title={t('portalPromos.confirmRemoveSlideTitle')}
+      >
+        <p className="text-sm text-navy/70 leading-relaxed">
+          {t('portalPromos.confirmRemoveSlideBody', {
+            title: slides[removeSlideIdx ?? 0]?.title?.trim() || t('portalPromos.slideNumber', { n: (removeSlideIdx ?? 0) + 1 }),
+          })}
+        </p>
+        <div className="flex gap-2 mt-5">
+          <Button variant="secondary" className="flex-1" disabled={removingSlide} onClick={() => setRemoveSlideIdx(null)}>
+            {t('portalPromos.confirmNo')}
+          </Button>
+          <Button
+            className="flex-1 bg-red-600 hover:bg-red-700"
+            disabled={removingSlide}
+            onClick={() => removeSlideIdx != null && removeSlideAt(removeSlideIdx)}
+          >
+            {removingSlide ? t('portalPromos.removingSlide') : t('portalPromos.confirmRemoveSlideYes')}
+          </Button>
+        </div>
+      </Modal>
+
       {active ? (
         <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start">
           <Card className="p-5 space-y-3">
             <SectionBlock title={t('portalPromos.slidesTitle')} lead={t('portalPromos.slidesLead')} />
             {slides.slice(0, 3).map((slide, idx) => (
               <details
-                key={idx}
+                key={slide.id || `slide-${idx}`}
                 open={openSlide === idx}
                 className="rounded-lg border border-gray-200 bg-white group"
                 onToggle={(e) => {
                   if (e.target.open) setOpenSlide(idx);
                 }}
               >
-                <summary className="cursor-pointer list-none px-4 py-3 font-medium text-navy flex justify-between items-center">
-                  {t('portalPromos.slideNumber', { n: idx + 1 })}
-                  {slide.title?.trim() ? (
-                    <span className="text-xs font-normal text-navy/45 truncate max-w-[50%]">{slide.title}</span>
-                  ) : null}
+                <summary className="cursor-pointer list-none px-4 py-3 font-medium text-navy flex justify-between items-center gap-2">
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span className="shrink-0">{t('portalPromos.slideNumber', { n: idx + 1 })}</span>
+                    {slide.title?.trim() ? (
+                      <span className="text-xs font-normal text-navy/45 truncate">{slide.title}</span>
+                    ) : null}
+                  </span>
+                  <button
+                    type="button"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 min-h-[36px]"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      requestRemoveSlide(idx);
+                    }}
+                    disabled={removingSlide || saving}
+                    aria-label={t('portalPromos.removeSlide')}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">{t('portalPromos.removeSlide')}</span>
+                  </button>
                 </summary>
                 <div className="px-4 pb-4 space-y-3 border-t border-gray-100 pt-3">
                   <Input
@@ -374,6 +459,16 @@ export default function LocationPortalPromos() {
                       }}
                     />
                   ) : null}
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="w-full !text-red-700 !border-red-200 hover:!bg-red-50"
+                    disabled={removingSlide || saving}
+                    onClick={() => requestRemoveSlide(idx)}
+                  >
+                    <Trash2 className="w-4 h-4 inline-block mr-1.5 align-text-bottom" />
+                    {t('portalPromos.removeSlide')}
+                  </Button>
                 </div>
               </details>
             ))}
