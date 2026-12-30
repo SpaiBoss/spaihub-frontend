@@ -19,20 +19,20 @@
     },
     {
       "id": "svc-media",
-      "title": "Media lounge on your NAS",
-      "subtitle": "Jellyfin on your hardware — guests reach it safely over Wi‑Fi via MikroTik, not exposed on the open internet.",
+      "title": "Netflix-style movies on your Wi‑Fi",
+      "subtitle": "Films & series on your hotspot — like Netflix, but on your shop Wi‑Fi. We set up a media server (Jellyfin) so many phones can watch without each one paying data.",
       "ctaType": "whatsapp",
       "ctaValue": "237673015082",
-      "ctaMessage": "Hello SpaiHub — I want a NAS media lounge for my hotspot.",
+      "ctaMessage": "Hello SpaiHub — I want movies & series on my hotspot Wi‑Fi.",
       "isActive": true
     },
     {
       "id": "svc-fta",
-      "title": "Legal free-TV for compounds",
-      "subtitle": "Free-to-air channels for estates, hostels, and shared housing — site survey and install by a technician.",
+      "title": "Free-to-air sport & news",
+      "subtitle": "AFCON, qualifiers, CRTV Sport & local champs live — plus free news on dish TV. Great for hostels, salons & compounds; students catch the match on your screen.",
       "ctaType": "whatsapp",
       "ctaValue": "237673015082",
-      "ctaMessage": "Hello SpaiHub — I need compound FTA TV advice.",
+      "ctaMessage": "Hello SpaiHub — I want free-to-air TV with sport at my place.",
       "isActive": true
     }
   ],
