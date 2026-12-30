@@ -10,27 +10,29 @@
   "spaihubPromos": [
     {
       "id": "svc-hotspot",
-      "title": "Hotspot & MikroTik engineering",
-      "subtitle": "On-site setup for billing, vouchers, and captive portal.",
+      "title": "Hotspot & MikroTik — on-site setup",
+      "subtitle": "For maquis, salons, lodges, and campus Wi‑Fi: MTN/Orange billing, vouchers, and captive portal. Douala, Yaoundé, Buea & nationwide.",
       "ctaType": "whatsapp",
       "ctaValue": "237673015082",
-      "ctaMessage": "Hello SpaiHub — I need hotspot engineering at my site.",
+      "ctaMessage": "Hello SpaiHub — I need hotspot engineering at my location.",
       "isActive": true
     },
     {
       "id": "svc-media",
       "title": "Media lounge on your NAS",
-      "subtitle": "Jellyfin on your hardware — guests reach it safely via MikroTik.",
+      "subtitle": "Jellyfin on your hardware — guests reach it safely over Wi‑Fi via MikroTik, not exposed on the open internet.",
       "ctaType": "whatsapp",
       "ctaValue": "237673015082",
+      "ctaMessage": "Hello SpaiHub — I want a NAS media lounge for my hotspot.",
       "isActive": true
     },
     {
       "id": "svc-fta",
-      "title": "Compound FTA TV",
-      "subtitle": "Legal free-to-air TV for estates and hostels — consultation + install.",
+      "title": "Legal free-TV for compounds",
+      "subtitle": "Free-to-air channels for estates, hostels, and shared housing — site survey and install by a technician.",
       "ctaType": "whatsapp",
       "ctaValue": "237673015082",
+      "ctaMessage": "Hello SpaiHub — I need compound FTA TV advice.",
       "isActive": true
     }
   ],
