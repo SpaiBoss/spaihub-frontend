@@ -8,6 +8,13 @@ export function OwnerPromoPlacement(props) {
   return <OwnerPromoCarousel {...props} />;
 }
 
-export function SpaiHubPromoPlacement({ items, locationName, onPromoClick }) {
-  return <SpaiHubPromoStrip items={items} locationName={locationName} onPromoClick={onPromoClick} />;
+export function SpaiHubPromoPlacement({ items, locationName, guestLabel, onPromoClick }) {
+  return (
+    <SpaiHubPromoStrip
+      items={items}
+      locationName={locationName}
+      guestLabel={guestLabel}
+      onPromoClick={onPromoClick}
+    />
+  );
 }

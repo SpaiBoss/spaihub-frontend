@@ -811,6 +811,8 @@ export default function Portal() {
   }
 
   const branding = portal?.branding;
+  const guestLocationLabel =
+    portal?.guestLocationName || branding?.brandName || portal?.locationName;
   const welcomeText = branding?.welcomeText || t('welcomeDefault');
   const accentStyle = branding?.accentColor ? { backgroundColor: branding.accentColor } : undefined;
   const familyPlan = (session?.maxSharedDevices ?? 1) > 1;
@@ -822,6 +824,7 @@ export default function Portal() {
       <SpaiHubPromoPlacement
         items={spaihubPromoItems}
         locationName={portal?.locationName}
+        guestLabel={guestLocationLabel}
         onPromoClick={({ id }) =>
           trackPortalPromoEvent(routerToken, {
             eventType: 'CLICK',
@@ -835,6 +838,7 @@ export default function Portal() {
       <OwnerPromoPlacement
         slides={ownerPromoSlides}
         ownerBrandName={branding?.brandName}
+        guestLabel={guestLocationLabel}
         locationName={portal?.locationName}
         onPromoClick={({ id }) =>
           trackPortalPromoEvent(routerToken, {
@@ -847,7 +851,7 @@ export default function Portal() {
 
   const portalShellProps = {
     supportWhatsApp: portal?.branding?.supportWhatsApp,
-    locationName: portal?.locationName,
+    locationName: guestLocationLabel,
     promosBelowCard,
   };
 
@@ -1040,7 +1044,7 @@ export default function Portal() {
     return (
       <PortalShell branding={branding} {...portalShellProps}>
         <PortalCard className="text-center py-10">
-          <h1 className="text-lg font-semibold text-navy">{portal?.locationName}</h1>
+          <h1 className="text-lg font-semibold text-navy">{guestLocationLabel}</h1>
           <p className="text-navy/55 mt-2 text-sm">
             {t('noPackages')}
           </p>
@@ -1057,7 +1061,7 @@ export default function Portal() {
       <PortalCard>
         <div className="text-center mb-6">
           <p className="text-xs font-medium text-navy/45 tracking-wide mb-2">{t('hotspot')}</p>
-          <h1 className="text-xl font-semibold text-navy">{portal?.locationName}</h1>
+          <h1 className="text-xl font-semibold text-navy">{guestLocationLabel}</h1>
           <p className="text-navy/55 text-sm mt-1">{welcomeText}</p>
           {ownerPromoBlock}
           {fairUseNotice && (

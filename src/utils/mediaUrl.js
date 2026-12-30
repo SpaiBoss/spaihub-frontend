@@ -8,7 +8,7 @@ export function resolveMediaUrl(url) {
     const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
     return apiBase ? `${apiBase}${url}` : url;
   }
-  if (url.startsWith('logos/')) {
+  if (url.startsWith('logos/') || url.startsWith('promos/')) {
     const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
     return apiBase ? `${apiBase}/media/${url}` : `/media/${url}`;
   }

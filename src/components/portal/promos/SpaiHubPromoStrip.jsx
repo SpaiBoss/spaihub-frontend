@@ -4,7 +4,7 @@ import { promoImageSrc, resolvePromoHref } from './promoUtils';
 /**
  * Mandatory SpaiHub platform promos (services). Shown below main portal card.
  */
-export default function SpaiHubPromoStrip({ items = [], locationName, onPromoClick }) {
+export default function SpaiHubPromoStrip({ items = [], locationName, guestLabel, onPromoClick }) {
   const { t } = useTranslation('portal');
   const active = items.filter((i) => i && i.isActive !== false).slice(0, 3);
   if (!active.length) return null;
@@ -16,7 +16,10 @@ export default function SpaiHubPromoStrip({ items = [], locationName, onPromoCli
       </p>
       <ul className="space-y-2">
         {active.map((item) => {
-          const href = resolvePromoHref(item, locationName);
+          const href = resolvePromoHref(item, {
+            guestLabel: guestLabel || locationName,
+            kind: 'platform',
+          });
           const img = promoImageSrc(item.imageUrl || item.imageKey);
           const inner = (
             <>

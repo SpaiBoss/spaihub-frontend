@@ -9,6 +9,7 @@ import { promoImageSrc, resolvePromoHref } from './promoUtils';
 export default function OwnerPromoCarousel({
   slides = [],
   ownerBrandName,
+  guestLabel,
   locationName,
   onPromoClick,
 }) {
@@ -18,7 +19,8 @@ export default function OwnerPromoCarousel({
   if (!list.length) return null;
 
   const slide = list[idx] ?? list[0];
-  const href = resolvePromoHref(slide, locationName);
+  const guestName = guestLabel || ownerBrandName?.trim() || locationName;
+  const href = resolvePromoHref(slide, { guestLabel: guestName, kind: 'owner' });
   const img = promoImageSrc(slide.imageUrl || slide.imageKey);
   const label = ownerBrandName || t('promos.yourOperator');
 
