@@ -4,7 +4,7 @@ import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
-import { Button, Card, Input } from '../../components/ui';
+import { Button, Card, Input, Modal } from '../../components/ui';
 
 const EMPTY_SLIDE = { title: '', subtitle: '', ctaType: 'whatsapp', ctaValue: '', imageKey: '' };
 
@@ -16,6 +16,8 @@ export default function LocationPortalPromos() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [subscribing, setSubscribing] = useState(false);
+  const [showSubscribeConfirm, setShowSubscribeConfirm] = useState(false);
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
 
   function load() {
     setLoading(true);
@@ -33,11 +35,12 @@ export default function LocationPortalPromos() {
     load();
   }, [locationId]);
 
-  async function subscribe() {
+  async function confirmSubscribe() {
     setSubscribing(true);
     try {
       await api.post(`/api/owner/locations/${locationId}/portal-promos/subscribe`);
       toast.success(t('portalPromos.subscribed'));
+      setShowSubscribeConfirm(false);
       load();
     } catch (err) {
       toast.error(err.response?.data?.error || t('portalPromos.subscribeFailed'));
@@ -46,10 +49,11 @@ export default function LocationPortalPromos() {
     }
   }
 
-  async function cancel() {
+  async function confirmCancel() {
     try {
       await api.post(`/api/owner/locations/${locationId}/portal-promos/cancel`);
       toast.success(t('portalPromos.cancelled'));
+      setShowCancelConfirm(false);
       load();
     } catch {
       toast.error(t('portalPromos.cancelFailed'));
@@ -95,6 +99,9 @@ export default function LocationPortalPromos() {
   }
 
   const active = data?.subscription?.status === 'ACTIVE' || data?.subscription?.status === 'COMP';
+  const price = data?.priceXaf ?? 2000;
+  const wallet = data?.walletBalanceXaf ?? 0;
+  const insufficient = wallet < price;
 
   return (
     <div className="max-w-lg space-y-6">
@@ -114,16 +121,68 @@ export default function LocationPortalPromos() {
             ? ` · ${t('portalPromos.nextRenewal', { date: new Date(data.subscription.nextRenewalAt).toLocaleDateString() })}`
             : ''}
         </p>
+        <p className="text-xs text-navy/50">{t('portalPromos.cancelPolicy')}</p>
         {!active ? (
-          <Button onClick={subscribe} disabled={subscribing || !data?.portalPromosAllowed} className="w-full">
-            {subscribing ? t('portalPromos.subscribing') : t('portalPromos.subscribe', { price: data?.priceXaf })}
+          <Button
+            onClick={() => setShowSubscribeConfirm(true)}
+            disabled={subscribing || !data?.portalPromosAllowed || insufficient}
+            className="w-full"
+          >
+            {t('portalPromos.subscribe', { price })}
           </Button>
         ) : (
-          <Button variant="secondary" onClick={cancel} className="w-full">
+          <Button variant="secondary" onClick={() => setShowCancelConfirm(true)} className="w-full">
             {t('portalPromos.cancelSub')}
           </Button>
         )}
+        {insufficient && !active ? (
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+            {t('portalPromos.insufficientWallet', {
+              balance: wallet.toLocaleString(),
+              price: price.toLocaleString(),
+            })}
+          </p>
+        ) : null}
       </Card>
+
+      <Modal
+        open={showSubscribeConfirm}
+        onClose={() => !subscribing && setShowSubscribeConfirm(false)}
+        title={t('portalPromos.confirmSubscribeTitle')}
+      >
+        <p className="text-sm text-navy/70 leading-relaxed">{t('portalPromos.confirmSubscribeBody', { price: price.toLocaleString() })}</p>
+        <p className="text-sm text-navy/60 mt-3">
+          {t('portalPromos.confirmSubscribeWallet', {
+            balance: wallet.toLocaleString(),
+            after: (wallet - price).toLocaleString(),
+          })}
+        </p>
+        <p className="text-xs text-navy/45 mt-3">{t('portalPromos.confirmSubscribeRenew')}</p>
+        <div className="flex gap-2 mt-5">
+          <Button variant="secondary" className="flex-1" disabled={subscribing} onClick={() => setShowSubscribeConfirm(false)}>
+            {t('portalPromos.confirmNo')}
+          </Button>
+          <Button className="flex-1" disabled={subscribing} onClick={confirmSubscribe}>
+            {subscribing ? t('portalPromos.subscribing') : t('portalPromos.confirmYes')}
+          </Button>
+        </div>
+      </Modal>
+
+      <Modal
+        open={showCancelConfirm}
+        onClose={() => setShowCancelConfirm(false)}
+        title={t('portalPromos.confirmCancelTitle')}
+      >
+        <p className="text-sm text-navy/70 leading-relaxed">{t('portalPromos.confirmCancelBody')}</p>
+        <div className="flex gap-2 mt-5">
+          <Button variant="secondary" className="flex-1" onClick={() => setShowCancelConfirm(false)}>
+            {t('portalPromos.confirmNo')}
+          </Button>
+          <Button variant="secondary" className="flex-1" onClick={confirmCancel}>
+            {t('portalPromos.confirmCancelYes')}
+          </Button>
+        </div>
+      </Modal>
 
       {active ? (
         <Card className="p-5 space-y-4">
