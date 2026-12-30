@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import BrandLogo from './BrandLogo';
 import { whatsappUrl } from '../hooks/usePublicConfig';
+import { telHref } from './portal/promos/promoUtils';
 import { resolveMediaUrl } from '../utils/mediaUrl';
 
 function WhatsAppIcon({ className = 'w-5 h-5' }) {
@@ -22,7 +23,7 @@ function formatSupportWhatsAppDisplay(digits) {
   return digits;
 }
 
-export function PortalWhatsAppSupport({ phone, locationName }) {
+export function PortalWhatsAppSupport({ phone, locationName, messagingMode = 'captive' }) {
   const { t } = useTranslation('portal');
   const digits = String(phone || '').replace(/\D/g, '');
   if (!digits) return null;
@@ -30,23 +31,27 @@ export function PortalWhatsAppSupport({ phone, locationName }) {
   const message = locationName
     ? t('whatsappPrefill', { location: locationName })
     : t('whatsappPrefillShort');
-  const href = whatsappUrl(digits, message);
+  const online = messagingMode === 'online';
+  const href = online ? whatsappUrl(digits, message) : telHref(digits);
   if (!href) return null;
 
   const displayNumber = formatSupportWhatsAppDisplay(digits);
+  const isTel = href.startsWith('tel:');
 
   return (
     <div className="mt-4 rounded-xl border border-[#25D366]/35 bg-[#25D366]/10 px-4 py-3 text-center">
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={isTel ? undefined : '_blank'}
+        rel={isTel ? undefined : 'noopener noreferrer'}
         className="flex w-full items-center justify-center gap-2 text-sm font-semibold text-[#128C7E] hover:text-[#0d6b5f] transition-colors min-h-[44px]"
       >
         <WhatsAppIcon />
-        {t('whatsappButton')}
+        {online ? t('whatsappButton') : t('callSupportButton')}
       </a>
-      <p className="text-xs text-navy/55 mt-1 leading-snug">{t('whatsappNumberHint')}</p>
+      <p className="text-xs text-navy/55 mt-1 leading-snug">
+        {online ? t('whatsappNumberHintOnline') : t('whatsappNumberHint')}
+      </p>
       <p className="font-mono text-lg font-semibold text-navy mt-1.5 tracking-wide tabular-nums">
         {displayNumber}
       </p>

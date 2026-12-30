@@ -9,6 +9,7 @@ import {
 } from '../../components/marketing/MarketingPrimitives';
 import { usePublicConfig, whatsappUrl } from '../../hooks/usePublicConfig';
 import OwnerSupportOptions from '../../components/marketing/OwnerSupportOptions';
+import MarketingPortalPromosSection from '../../components/marketing/MarketingPortalPromosSection';
 
 export default function Pricing() {
   const { t } = useTranslation('marketing');
@@ -35,6 +36,12 @@ export default function Pricing() {
       </MarketingSection>
 
       <MarketingSection tone="muted" className="py-16 sm:py-20">
+        <div className="max-w-4xl">
+          <MarketingPortalPromosSection />
+        </div>
+      </MarketingSection>
+
+      <MarketingSection className="py-16 sm:py-20">
         <div className="max-w-2xl">
           <p className="mkt-eyebrow text-brand">{t('pricing.feeLabel')}</p>
           <p className="mkt-display mt-4 text-6xl sm:text-7xl lg:text-8xl text-navy tracking-tight">

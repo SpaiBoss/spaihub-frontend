@@ -19,6 +19,7 @@ import {
   MarketingSection,
 } from '../../components/marketing/MarketingPrimitives';
 import { usePublicConfig, whatsappUrl } from '../../hooks/usePublicConfig';
+import MarketingPortalPromosSection from '../../components/marketing/MarketingPortalPromosSection';
 
 const SELL_ICONS = [Smartphone, Ticket, Package];
 const RUN_ICONS = [Activity, Terminal, Palette];
@@ -88,6 +89,12 @@ export default function Features() {
           <FeatureGrid items={group.items} />
         </MarketingSection>
       ))}
+
+      <MarketingSection tone="muted" className="py-16 sm:py-20">
+        <div className="max-w-4xl">
+          <MarketingPortalPromosSection />
+        </div>
+      </MarketingSection>
 
       <FinalCta
         title={t('featuresPage.ctaTitle')}

@@ -60,8 +60,8 @@ export default function Transactions() {
   }
 
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-6">
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
         <select
           value={filters.locationId}
           onChange={(e) => setFilters({ ...filters, locationId: e.target.value, page: 1 })}

@@ -4,17 +4,18 @@ import SpaiHubPromoStrip from './SpaiHubPromoStrip';
 /**
  * Wraps owner carousel (inside card) and SpaiHub strip (below card via shell slot).
  */
-export function OwnerPromoPlacement(props) {
-  return <OwnerPromoCarousel {...props} />;
+export function OwnerPromoPlacement({ messagingMode = 'captive', ...props }) {
+  return <OwnerPromoCarousel messagingMode={messagingMode} {...props} />;
 }
 
-export function SpaiHubPromoPlacement({ items, locationName, guestLabel, onPromoClick }) {
+export function SpaiHubPromoPlacement({ items, locationName, guestLabel, onPromoClick, messagingMode = 'captive' }) {
   return (
     <SpaiHubPromoStrip
       items={items}
       locationName={locationName}
       guestLabel={guestLabel}
       onPromoClick={onPromoClick}
+      messagingMode={messagingMode}
     />
   );
 }

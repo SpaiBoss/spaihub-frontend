@@ -4,7 +4,7 @@ import { Megaphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
-import { Card } from '../ui';
+import { Button, Card } from '../ui';
 
 export default function PortalPromosDashboardCard() {
   const { t } = useTranslation('owner');
@@ -42,18 +42,21 @@ export default function PortalPromosDashboardCard() {
               ? ` · ${t('home.portalPromosActiveSites', { count: activeCount })}`
               : ` · ${t('home.portalPromosCarouselPrice', { price: overview.priceXaf?.toLocaleString() })}`}
           </p>
-          {firstLocationId ? (
-            <Link
-              to={`/dashboard/locations/${firstLocationId}/portal-promos`}
-              className="inline-block mt-3 text-sm font-medium text-brand hover:underline"
-            >
-              {t('home.portalPromosCta')} →
-            </Link>
-          ) : (
-            <Link to="/dashboard/locations" className="inline-block mt-3 text-sm font-medium text-brand hover:underline">
-              {t('home.portalPromosAddLocation')} →
-            </Link>
-          )}
+          <div className="mt-4">
+            {firstLocationId ? (
+              <Link to={`/dashboard/locations/${firstLocationId}/portal-promos`}>
+                <Button type="button" size="sm" className="w-full sm:w-auto">
+                  {t('home.portalPromosCta')}
+                </Button>
+              </Link>
+            ) : (
+              <Link to="/dashboard/locations">
+                <Button type="button" size="sm" variant="secondary" className="w-full sm:w-auto">
+                  {t('home.portalPromosAddLocation')}
+                </Button>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </Card>

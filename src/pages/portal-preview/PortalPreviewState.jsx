@@ -18,9 +18,21 @@ export default function PortalPreviewState() {
   const ownerSlides = mock.subscribed ? mock.ownerPromos : [];
   const spaihub = mock.spaihubPromos;
 
-  const promosBelow = (
-    <SpaiHubPromoPlacement items={spaihub} locationName={mock.locationName} />
+  const promosBelow = (messagingMode) => (
+    <SpaiHubPromoPlacement items={spaihub} locationName={mock.locationName} messagingMode={messagingMode} />
   );
+
+  const ownerPromoAfterPackages = (messagingMode) =>
+    ownerSlides?.length > 0 ? (
+      <div className="mb-5 -mt-1">
+        <OwnerPromoPlacement
+          slides={ownerSlides}
+          ownerBrandName={branding.brandName}
+          locationName={mock.locationName}
+          messagingMode={messagingMode}
+        />
+      </div>
+    ) : null;
 
   if (state === 'pre-pay-pay') {
     return (
@@ -28,7 +40,8 @@ export default function PortalPreviewState() {
         branding={branding}
         supportWhatsApp={mock.supportWhatsApp}
         locationName={mock.locationName}
-        promosBelowCard={promosBelow}
+        promosBelowCard={promosBelow('captive')}
+        messagingMode="captive"
       >
         <PortalCard>
           <header className="text-center mb-6">
@@ -36,11 +49,6 @@ export default function PortalPreviewState() {
             <h1 className="text-xl font-semibold text-navy">{mock.locationName}</h1>
             <p className="text-navy/55 text-sm mt-1">{branding.welcomeText}</p>
           </header>
-          <OwnerPromoPlacement
-            slides={ownerSlides}
-            ownerBrandName={branding.brandName}
-            locationName={mock.locationName}
-          />
           <div className="flex rounded-lg bg-surface-muted border border-gray-200 p-0.5 mb-6">
             <span className="flex-1 py-2.5 text-center text-xs font-medium bg-white rounded-md border border-gray-200 shadow-sm">
               {t('payTab')}
@@ -63,6 +71,7 @@ export default function PortalPreviewState() {
               </div>
             ))}
           </div>
+          {ownerPromoAfterPackages('captive')}
           <input className="input-field text-center mb-4" readOnly placeholder={t('phonePh')} value="677123456" />
           <button type="button" className="btn-primary w-full py-3.5" style={accentStyle}>
             {t('pay', { amount: '500' })}
@@ -78,13 +87,13 @@ export default function PortalPreviewState() {
         branding={branding}
         supportWhatsApp={mock.supportWhatsApp}
         locationName={mock.locationName}
-        promosBelowCard={promosBelow}
+        promosBelowCard={promosBelow('captive')}
+        messagingMode="captive"
       >
         <PortalCard>
           <header className="text-center mb-6">
             <h1 className="text-xl font-semibold text-navy">{mock.locationName}</h1>
           </header>
-          <OwnerPromoPlacement slides={ownerSlides} ownerBrandName={branding.brandName} locationName={mock.locationName} />
           <div className="flex rounded-lg bg-surface-muted border border-gray-200 p-0.5 mb-6">
             <span className="flex-1 py-2.5 text-center text-xs text-navy/50">{t('payTab')}</span>
             <span className="flex-1 py-2.5 text-center text-xs font-medium bg-white rounded-md border border-gray-200 shadow-sm flex items-center justify-center gap-1">
@@ -105,8 +114,15 @@ export default function PortalPreviewState() {
 
   if (state === 'payment-waiting') {
     return (
-      <PortalShell branding={branding} supportWhatsApp={mock.supportWhatsApp} locationName={mock.locationName} promosBelowCard={promosBelow}>
+      <PortalShell
+        branding={branding}
+        supportWhatsApp={mock.supportWhatsApp}
+        locationName={mock.locationName}
+        promosBelowCard={promosBelow('captive')}
+        messagingMode="captive"
+      >
         <PortalCard className="text-center py-8">
+          <div className="sr-only" aria-live="polite">{t('waitingTitle')}</div>
           <Loader className="w-10 h-10 animate-spin text-brand mx-auto" />
           <h1 className="text-lg font-semibold text-navy mt-5">{t('waitingTitle')}</h1>
           <p className="text-navy/60 mt-2 text-sm">{t('waitingBody')}</p>
@@ -119,12 +135,27 @@ export default function PortalPreviewState() {
   }
 
   const accessReady = (accessClass) => (
-    <PortalShell branding={branding} supportWhatsApp={mock.supportWhatsApp} locationName={mock.locationName} promosBelowCard={promosBelow}>
+    <PortalShell
+      branding={branding}
+      supportWhatsApp={mock.supportWhatsApp}
+      locationName={mock.locationName}
+      promosBelowCard={promosBelow('online')}
+      messagingMode="online"
+    >
       <PortalCard className="text-center">
         <CheckCircle className="w-8 h-8 text-signal mx-auto" />
         <h1 className="text-xl font-semibold text-navy mt-4">{t('accessReady')}</h1>
         <p className="text-navy/55 mt-1 text-sm">24 Hours</p>
-        <OwnerPromoPlacement slides={ownerSlides} ownerBrandName={branding.brandName} locationName={mock.locationName} />
+        {ownerSlides?.length > 0 ? (
+          <div className="mt-5 mb-1 text-left">
+            <OwnerPromoPlacement
+              slides={ownerSlides}
+              ownerBrandName={branding.brandName}
+              locationName={mock.locationName}
+              messagingMode="online"
+            />
+          </div>
+        ) : null}
         <PortalMediaAccessTile
           accessClass={accessClass}
           mediaDisplayName="Lounge TV"

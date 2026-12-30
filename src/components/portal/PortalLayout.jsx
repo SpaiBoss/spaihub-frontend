@@ -1,7 +1,14 @@
 import PortalBrand, { PortalCredit, PortalWhatsAppSupport } from '../PortalBrand';
 import LanguageToggle from '../LanguageToggle';
 
-export function PortalShell({ children, branding, supportWhatsApp, locationName, promosBelowCard }) {
+export function PortalShell({
+  children,
+  branding,
+  supportWhatsApp,
+  locationName,
+  promosBelowCard,
+  messagingMode = 'captive',
+}) {
   const headerStyle = branding?.accentColor
     ? { backgroundColor: branding.accentColor }
     : undefined;
@@ -24,8 +31,10 @@ export function PortalShell({ children, branding, supportWhatsApp, locationName,
 
       <main className="relative z-10 mx-auto w-full max-w-md flex-1 px-4 -mt-14 pb-[max(2rem,env(safe-area-inset-bottom))]">
         {children}
-        {promosBelowCard}
-        <PortalWhatsAppSupport phone={supportWhatsApp} locationName={locationName} />
+        {promosBelowCard ? <div className="mt-5">{promosBelowCard}</div> : null}
+        <div className={promosBelowCard ? 'mt-6' : 'mt-5'}>
+          <PortalWhatsAppSupport phone={supportWhatsApp} locationName={locationName} messagingMode={messagingMode} />
+        </div>
         <PortalCredit />
       </main>
     </div>

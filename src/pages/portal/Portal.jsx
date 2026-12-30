@@ -823,12 +823,13 @@ export default function Portal() {
   const portalPromosOn = isPortalPromosEnabled();
   const ownerPromoSlides = portalPromosOn ? (portal?.promos?.ownerPromos ?? []) : [];
   const spaihubPromoItems = portalPromosOn ? (portal?.promos?.spaihubPromos ?? []) : [];
-  const promosBelowCard =
+  const buildSpaiHubBelow = (messagingMode) =>
     spaihubPromoItems?.length > 0 ? (
       <SpaiHubPromoPlacement
         items={spaihubPromoItems}
         locationName={portal?.locationName}
         guestLabel={guestLocationLabel}
+        messagingMode={messagingMode}
         onPromoClick={({ id }) =>
           trackPortalPromoEvent(routerToken, {
             eventType: 'CLICK',
@@ -837,13 +838,15 @@ export default function Portal() {
           })}
       />
     ) : null;
-  const ownerPromoBlock =
+
+  const buildOwnerPromo = (messagingMode) =>
     ownerPromoSlides?.length > 0 ? (
       <OwnerPromoPlacement
         slides={ownerPromoSlides}
         ownerBrandName={branding?.brandName}
         guestLabel={guestLocationLabel}
         locationName={portal?.locationName}
+        messagingMode={messagingMode}
         onPromoClick={({ id }) =>
           trackPortalPromoEvent(routerToken, {
             eventType: 'CLICK',
@@ -853,15 +856,16 @@ export default function Portal() {
       />
     ) : null;
 
-  const portalShellProps = {
+  const portalShellProps = (messagingMode) => ({
     supportWhatsApp: portal?.branding?.supportWhatsApp,
     locationName: guestLocationLabel,
-    promosBelowCard,
-  };
+    promosBelowCard: buildSpaiHubBelow(messagingMode),
+    messagingMode,
+  });
 
   if (session?.active) {
     return (
-      <PortalShell branding={branding} {...portalShellProps}>
+      <PortalShell branding={branding} {...portalShellProps('online')}>
         {paidCredModal ? (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 p-4"
@@ -908,7 +912,10 @@ export default function Portal() {
           <CheckCircle className="w-8 h-8 text-signal mx-auto" strokeWidth={1.75} />
           <h1 className="text-xl font-semibold text-navy mt-4">{t('accessReady')}</h1>
           <p className="text-navy/55 mt-1 text-sm">{session.packageName}</p>
-          {ownerPromoBlock}
+          {(() => {
+            const ownerOnline = buildOwnerPromo('online');
+            return ownerOnline ? <div className="mt-5 mb-1 text-left">{ownerOnline}</div> : null;
+          })()}
           <PortalMediaAccessTile
             accessClass={session.accessClass}
             mediaDisplayName={session.mediaDisplayName}
@@ -1003,9 +1010,12 @@ export default function Portal() {
 
   if (waiting) {
     return (
-      <PortalShell branding={branding} {...portalShellProps}>
+      <PortalShell branding={branding} {...portalShellProps('captive')}>
         <PortalCard className="text-center py-8">
-          <Loader className="w-10 h-10 animate-spin text-brand mx-auto" />
+          <div className="sr-only" aria-live="polite" aria-atomic="true">
+            {t('waitingTitle')}
+          </div>
+          <Loader className="w-10 h-10 animate-spin text-brand mx-auto" aria-hidden />
           <h1 className="text-lg font-semibold text-navy mt-5">{t('waitingTitle')}</h1>
           <p className="text-navy/60 mt-2 text-sm">
             {t('waitingBody')}
@@ -1046,7 +1056,7 @@ export default function Portal() {
 
   if (!portal?.packages?.length) {
     return (
-      <PortalShell branding={branding} {...portalShellProps}>
+      <PortalShell branding={branding} {...portalShellProps('captive')}>
         <PortalCard className="text-center py-10">
           <h1 className="text-lg font-semibold text-navy">{guestLocationLabel}</h1>
           <p className="text-navy/55 mt-2 text-sm">
@@ -1061,13 +1071,12 @@ export default function Portal() {
   const operator = detectOperator(phone);
 
   return (
-    <PortalShell branding={branding} {...portalShellProps}>
+    <PortalShell branding={branding} {...portalShellProps('captive')}>
       <PortalCard>
         <div className="text-center mb-6">
           <p className="text-xs font-medium text-navy/45 tracking-wide mb-2">{t('hotspot')}</p>
           <h1 className="text-xl font-semibold text-navy">{guestLocationLabel}</h1>
           <p className="text-navy/55 text-sm mt-1">{welcomeText}</p>
-          {ownerPromoBlock}
           {fairUseNotice && (
             <div className="mt-3 text-left rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
               <p className="text-sm font-medium text-amber-900">
@@ -1215,6 +1224,11 @@ export default function Portal() {
                 </button>
               ))}
             </div>
+
+            {(() => {
+              const ownerCaptive = buildOwnerPromo('captive');
+              return ownerCaptive ? <div className="mb-5 -mt-1">{ownerCaptive}</div> : null;
+            })()}
 
             <div className="mb-4">
               <input

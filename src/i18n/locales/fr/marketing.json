@@ -193,6 +193,18 @@
       { "n": "05", "title": "Retirez en MoMo", "body": "Chaque vente MoMo réussie crédite votre portefeuille après {{fee}} % de commission. Demandez un retrait vers MTN ou Orange." }
     ]
   },
+  "portalPromos": {
+    "eyebrow": "Portail captif",
+    "title": "Les promos vues par vos clients",
+    "lead": "Chaque portail SpaiHub affiche un bandeau services SpaiHub. Ajoutez un carrousel optionnel par site pour 2 000 XAF/mois — débité du portefeuille propriétaire.",
+    "stripTitle": "Bandeau SpaiHub",
+    "stripBody": "Jusqu’à trois offres plateforme (installation, bons, etc.) sous la carte de paiement. Toujours visible.",
+    "carouselTitle": "Votre carrousel",
+    "carouselBody": "Jusqu’à trois diapositives avec image, titre et CTA WhatsApp ou téléphone — avant le numéro MoMo.",
+    "billingTitle": "Facturation simple",
+    "billingBody": "Abonnez-vous par site depuis le tableau de bord. Annulation possible ; le mois en cours n’est pas remboursé.",
+    "cta": "Créer un compte propriétaire gratuit pour gérer les promos →"
+  },
   "pricing": {
     "seoTitle": "Tarifs | SpaiHub",
     "seoDescription": "Comptes exploitants et installation MikroTik en libre-service gratuits. Aide à distance ou sur site en option. Commission claire sur les ventes MoMo.",
@@ -231,7 +243,9 @@
       { "q": "Faut-il du matériel neuf ?", "a": "Non. SpaiHub est fait pour les MikroTik que vous avez déjà. Depuis le tableau de bord vous copiez un script hotspot (une fois) et un script de connexion SpaiHub (heartbeat + commandes)." },
       { "q": "Comment les abonnés paient-ils ?", "a": "Via Campay sur le portail captif — MTN MoMo ou Orange Money. Ils valident sur le téléphone et reçoivent identifiant WiFi et PIN tout de suite. Les bons imprimés restent pour le cash." },
       { "q": "Quand suis-je payé ?", "a": "Chaque vente MoMo réussie crédite votre portefeuille SpaiHub après {{fee}} % de commission. Retirez vers votre numéro MoMo. Les bons ne créditent pas le portefeuille — c’est du stock déjà vendu hors ligne." },
-      { "q": "Y a-t-il un abonnement ?", "a": "Créer un compte est gratuit. SpaiHub prend actuellement {{fee}} % de chaque vente MoMo réussie (affiché en live depuis la configuration). L’installation MikroTik en libre-service dans le tableau de bord est gratuite aussi." },
+      { "q": "Y a-t-il un abonnement ?", "a": "Créer un compte est gratuit. SpaiHub prend {{fee}} % de chaque vente MoMo réussie (configuration en direct). L’installation MikroTik en libre-service est gratuite. Les promos portail optionnelles (votre carrousel) coûtent 2 000 XAF par site et par mois, débités du portefeuille." },
+      { "q": "Que sont les promos portail sur la page captif ?", "a": "Les clients voient toujours un bandeau services SpaiHub sous la carte de paiement. Si vous vous abonnez par site, vous ajoutez jusqu’à trois diapositives (image, titre, WhatsApp ou téléphone) avant le numéro MoMo. Gérez-les dans le tableau de bord sur chaque site." },
+      { "q": "Puis-je annuler le carrousel propriétaire ?", "a": "Oui, depuis la page promos du site — le carrousel s’arrête et le renouvellement auto aussi. Le bandeau SpaiHub reste pour les clients. Le mois en cours n’est pas remboursé." },
       { "q": "Y a-t-il des frais d’installation ?", "a": "Pas de frais pour l’installation en libre-service : copiez les scripts depuis Sites dans le tableau de bord et suivez l’Aide. En option : ticket support à distance à {{remote}} XAF, ou assistance sur site à {{onsite}} XAF plus le transport, réservé sur WhatsApp à une date convenue." },
       { "q": "Un forfait peut-il servir plusieurs téléphones ?", "a": "Oui. Les forfaits ont une limite d’appareils simultanés pour les plans famille. Les abonnés peuvent déconnecter un appareil ou terminer la session pour tous." },
       { "q": "Le paiement passe mais pas le WiFi ?", "a": "SpaiHub récupère les succès Campay orphelins, garde les paiements en cours au rechargement, et met les grants MikroTik en file. Le script de connexion (planificateur de commandes) doit tourner sur le routeur." },

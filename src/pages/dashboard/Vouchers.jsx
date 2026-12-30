@@ -181,7 +181,7 @@ export default function Vouchers() {
   ) : null;
 
   return (
-    <div>
+    <div className="space-y-6">
       {!access.vouchersEnabled && (
         <Card className="mb-6">
           <h3 className="font-semibold text-navy">{t('vouchers.requestTitle')}</h3>

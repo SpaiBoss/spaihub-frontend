@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
-import { Button } from '../ui';
+import { Button, Card, Modal } from '../ui';
 import { isAccessClassesEnabled } from '../../utils/portalPromoFlags';
 
 export default function AdminLocationPortalPromosPanel({ locationId }) {
@@ -11,6 +11,7 @@ export default function AdminLocationPortalPromosPanel({ locationId }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [apiMissing, setApiMissing] = useState(false);
+  const [showCompConfirm, setShowCompConfirm] = useState(false);
   const [engineering, setEngineering] = useState({
     status: 'PENDING',
     enabledAccessClasses: [],
@@ -57,6 +58,7 @@ export default function AdminLocationPortalPromosPanel({ locationId }) {
         subscription: { status: 'COMP', billingMode: 'COMP' },
       });
       toast.success(t('locations.portalPromosComped'));
+      setShowCompConfirm(false);
       load();
     } catch (err) {
       toast.error(err.response?.data?.error || t('portalPromos.saveFailed'));
@@ -95,37 +97,51 @@ export default function AdminLocationPortalPromosPanel({ locationId }) {
   const sub = data.subscription;
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-navy/50">
-          {t('locations.portalPromosSection')}
-        </p>
-        <Link to="/admin/portal-promos" className="text-xs font-medium text-brand hover:underline">
-          {t('locations.portalPromosOpenAdmin')} →
-        </Link>
-      </div>
-      <div className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm space-y-1">
-        <p>
-          <span className="text-navy/50">{t('locations.portalPromosStatus')}: </span>
-          <span className="font-medium text-navy">{sub?.status || 'CANCELLED'}</span>
-        </p>
-        <p className="text-navy/55">
-          {t('locations.portalPromosPrice', { price: (data.priceXaf ?? 2000).toLocaleString() })}
-        </p>
-        {sub?.nextRenewalAt ? (
-          <p className="text-xs text-navy/45">
-            {t('locations.portalPromosRenewal', {
-              date: new Date(sub.nextRenewalAt).toLocaleDateString(),
-            })}
+    <div className="space-y-4">
+      <Card className="p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-navy/50">
+            {t('locations.portalPromosSection')}
           </p>
-        ) : null}
-        <Button type="button" variant="secondary" className="!text-xs !py-1.5 mt-2" disabled={saving} onClick={compSubscription}>
+          <Link to="/admin/portal-promos" className="text-xs font-medium text-brand hover:underline">
+            {t('locations.portalPromosOpenAdmin')} →
+          </Link>
+        </div>
+        <div className="text-sm space-y-1.5">
+          <p>
+            <span className="text-navy/50">{t('locations.portalPromosStatus')}: </span>
+            <span className="font-medium text-navy">{sub?.status || 'CANCELLED'}</span>
+          </p>
+          <p className="text-navy/55">
+            {t('locations.portalPromosPrice', { price: (data.priceXaf ?? 2000).toLocaleString() })}
+          </p>
+          {sub?.nextRenewalAt ? (
+            <p className="text-xs text-navy/45">
+              {t('locations.portalPromosRenewal', {
+                date: new Date(sub.nextRenewalAt).toLocaleDateString(),
+              })}
+            </p>
+          ) : null}
+        </div>
+        <Button type="button" variant="danger" size="sm" disabled={saving} onClick={() => setShowCompConfirm(true)}>
           {t('locations.portalPromosComp')}
         </Button>
-      </div>
+      </Card>
+
+      <Modal open={showCompConfirm} onClose={() => !saving && setShowCompConfirm(false)} title={t('locations.portalPromosCompConfirmTitle')}>
+        <p className="text-sm text-navy/65 leading-relaxed">{t('locations.portalPromosCompConfirmBody')}</p>
+        <div className="flex gap-2 mt-5">
+          <Button variant="secondary" className="flex-1" disabled={saving} onClick={() => setShowCompConfirm(false)}>
+            {t('portalPromos.cancel')}
+          </Button>
+          <Button className="flex-1 bg-red-600 hover:bg-red-700" disabled={saving} onClick={compSubscription}>
+            {t('locations.portalPromosCompConfirmYes')}
+          </Button>
+        </div>
+      </Modal>
 
       {isAccessClassesEnabled() && (
-        <div className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm space-y-2">
+        <Card className="p-4 sm:p-5 space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-navy/50">
             {t('locations.accessEngineeringSection')}
           </p>
@@ -157,10 +173,10 @@ export default function AdminLocationPortalPromosPanel({ locationId }) {
             />
             {t('locations.compoundFta')}
           </label>
-          <Button type="button" className="!text-xs w-full" disabled={saving} onClick={saveEngineering}>
+          <Button type="button" className="w-full sm:w-auto" disabled={saving} onClick={saveEngineering}>
             {t('locations.saveAccessEngineering')}
           </Button>
-        </div>
+        </Card>
       )}
     </div>
   );

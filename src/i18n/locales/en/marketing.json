@@ -193,6 +193,18 @@
       { "n": "05", "title": "Withdraw to MoMo", "body": "Successful MoMo sales credit your wallet after the {{fee}}% platform fee. Request a withdrawal to your MTN or Orange number." }
     ]
   },
+  "portalPromos": {
+    "eyebrow": "Captive portal",
+    "title": "Promos guests see after they connect",
+    "lead": "Every SpaiHub portal shows a SpaiHub services strip. Add your own optional carousel per location for 2,000 XAF/month — billed from your owner wallet.",
+    "stripTitle": "SpaiHub strip",
+    "stripBody": "Up to three platform listings (install help, vouchers, etc.) below the pay card. Always on for guests.",
+    "carouselTitle": "Your carousel",
+    "carouselBody": "Up to three slides with image, title, and WhatsApp or phone CTA — shown before guests enter their MoMo number.",
+    "billingTitle": "Simple billing",
+    "billingBody": "Subscribe per location from the dashboard. Cancel anytime; the current month is not refunded.",
+    "cta": "Create a free owner account to manage portal promos →"
+  },
   "pricing": {
     "seoTitle": "Pricing | SpaiHub",
     "seoDescription": "Free owner accounts and self-serve MikroTik setup. Optional remote or on-site help. Transparent fee on MoMo sales.",
@@ -232,6 +244,8 @@
       { "q": "How do subscribers pay?", "a": "Through Campay on the captive portal — MTN MoMo or Orange Money. They approve on their phone and receive WiFi username and PIN immediately. Printed vouchers work when cash still rules." },
       { "q": "When do I get paid?", "a": "Each successful MoMo sale credits your SpaiHub wallet after the {{fee}}% platform fee. Withdraw to your MoMo number from the wallet page. Voucher redemptions do not credit the wallet — they are prepaid stock you sold offline." },
       { "q": "Is there a subscription fee?", "a": "Creating an account is free. SpaiHub takes {{fee}}% of each successful MoMo sale (live from platform configuration). Self-serve MikroTik setup is free. Optional portal promos (your carousel on the captive page) are 2,000 XAF per location per month, billed from your wallet." },
+      { "q": "What are portal promos on the captive page?", "a": "Guests always see a SpaiHub services strip under the pay card. If you subscribe per location, you can add up to three carousel slides (image, title, WhatsApp or phone) shown before they enter their MoMo number. Manage slides in the owner dashboard under each location." },
+      { "q": "Can I cancel the owner promo carousel?", "a": "Yes. Cancel from the location’s portal promos page — your carousel turns off and auto-renewal stops. The SpaiHub strip stays for guests. The current month’s fee is not refunded." },
       { "q": "Is there a setup fee?", "a": "No setup fee for self-serve: copy the scripts from Sites in your owner dashboard and follow Help. Optional paid help is a remote support ticket at {{remote}} XAF, or on-site assistance at {{onsite}} XAF plus transport, booked on WhatsApp at a time we agree." },
       { "q": "Can one package serve several phones?", "a": "Yes. Packages support max shared devices for family or room plans. Subscribers can disconnect one device or end the session for everyone." },
       { "q": "What if payment succeeds but WiFi does not?", "a": "SpaiHub recovers orphan Campay successes, keeps pending payments across reloads, and queues MikroTik grants. Owners must keep the connection script (commands scheduler) running on the router." },
