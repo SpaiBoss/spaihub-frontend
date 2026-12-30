@@ -5,7 +5,7 @@ import PromoOfferCard from './PromoOfferCard';
 import { promoCtaHintKey, resolvePromoCta } from '../portal/promos/promoUtils';
 
 /**
- * Owner promo carousel (max 3 slides).
+ * Owner promo carousel (max 3 slides). Side arrows only — no footer row.
  */
 export default function PromoCarousel({
   slides = [],
@@ -58,13 +58,16 @@ export default function PromoCarousel({
       role="region"
       aria-roledescription="carousel"
       aria-label={t('promos.ownerCarousel')}
+      aria-live="polite"
     >
-      <div className={`flex items-stretch ${multi ? 'gap-0.5 px-0.5 pt-1' : 'p-1'}`}>
+      <div
+        className={`flex flex-nowrap items-center gap-0.5 p-1 ${multi ? 'pr-0.5 pl-0.5' : ''}`}
+      >
         {multi ? (
           <button
             type="button"
             aria-label={t('promos.prevSlide')}
-            className="shrink-0 self-center p-2 min-h-[44px] min-w-[40px] flex items-center justify-center rounded-lg text-navy/55 hover:bg-white/70 transition-colors"
+            className="shrink-0 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-navy/55 hover:bg-white/70 transition-colors"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -75,7 +78,7 @@ export default function PromoCarousel({
           </button>
         ) : null}
 
-        <div className="flex-1 min-w-0 min-h-[4.5rem] relative overflow-hidden">
+        <div className="flex-1 min-w-0 relative overflow-hidden">
           <div key={idx} className={`promo-carousel-slide ${slideAnimClass}`}>
             <PromoOfferCard
               title={slide.title}
@@ -96,7 +99,7 @@ export default function PromoCarousel({
           <button
             type="button"
             aria-label={t('promos.nextSlide')}
-            className="shrink-0 self-center p-2 min-h-[44px] min-w-[40px] flex items-center justify-center rounded-lg text-navy/55 hover:bg-white/70 transition-colors"
+            className="shrink-0 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-navy/55 hover:bg-white/70 transition-colors"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -109,43 +112,10 @@ export default function PromoCarousel({
       </div>
 
       {multi ? (
-        <motionDots
-          count={list.length}
-          active={idx}
-          onSelect={(i) => goTo(i, i > idx ? 1 : -1)}
-          labelFor={(n) => t('promos.goToSlide', { n })}
-        />
+        <p className="sr-only">
+          {t('promos.slidePosition', { current: idx + 1, total: list.length })}
+        </p>
       ) : null}
-    </div>
-  );
-}
-
-function motionDots({ count, active, onSelect, labelFor }) {
-  return (
-    <div
-      role="tablist"
-      className="flex items-center justify-center gap-2 pb-3 pt-2 border-t border-amber-200/50 bg-amber-50/60"
-    >
-      {Array.from({ length: count }).map((_, i) => {
-        const isActive = i === active;
-        return (
-          <button
-            key={i}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            aria-label={labelFor(i + 1)}
-            className={`rounded-full transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
-              isActive ? 'h-2.5 w-2.5 bg-brand shadow-sm scale-110' : 'h-2 w-2 bg-navy/25 hover:bg-navy/45 hover:scale-105'
-            }`}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onSelect(i);
-            }}
-          />
-        );
-      })}
     </div>
   );
 }

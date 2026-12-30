@@ -120,6 +120,7 @@
     "yourOperator": "Your operator",
     "ownerCarousel": "Offers from your operator",
     "goToSlide": "Go to slide {{n}}",
+    "slidePosition": "Slide {{current}} of {{total}}",
     "prevSlide": "Previous offer",
     "nextSlide": "Next offer",
     "opensWhatsApp": "Opens WhatsApp",
