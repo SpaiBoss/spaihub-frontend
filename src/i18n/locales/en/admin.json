@@ -119,7 +119,8 @@
     "feeTrend": "Fee collection trend",
     "portalPromosCardTitle": "Captive portal promos",
     "portalPromosCardBody": "SpaiHub service strip, owner carousel billing (2,000 XAF/site), catalog, and subscriptions.",
-    "portalPromosCardCta": "Open portal promos"
+    "portalPromosCardCta": "Open portal promos",
+    "portalPromosBuildOff": "Owner and guest promo UI is turned off in this frontend build (VITE_PORTAL_PROMOS_ENABLED=false). Redeploy with it true, or remove the flag to use the default (on). Admin catalog below still works."
   },
   "owners": {
     "title": "Owners",

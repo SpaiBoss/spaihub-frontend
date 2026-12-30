@@ -115,7 +115,11 @@
     "chartGross": "Revenu brut",
     "chartFees": "Frais plateforme",
     "dailyFees": "Frais journaliers",
-    "feeTrend": "Tendance des frais"
+    "feeTrend": "Tendance des frais",
+    "portalPromosCardTitle": "Promos portail captif",
+    "portalPromosCardBody": "Bande SpaiHub, facturation carrousel propriétaire (2 000 XAF/site), catalogue et abonnements.",
+    "portalPromosCardCta": "Ouvrir les promos portail",
+    "portalPromosBuildOff": "L’interface promos propriétaire/invité est désactivée sur ce build (VITE_PORTAL_PROMOS_ENABLED=false). Redéployez avec true, ou retirez la variable (activé par défaut). Le catalogue admin ci-dessous reste disponible."
   },
   "owners": {
     "title": "Propriétaires",

@@ -1,9 +1,11 @@
 /**
- * Sole operator switch for portal promos (guest strip, owner carousel UI).
- * Set on the **frontend** Render service; requires a new build/deploy.
+ * Portal promos (guest strip, owner carousel, locations link).
+ * Enabled by default; set VITE_PORTAL_PROMOS_ENABLED=false on the frontend Render service to disable (rebuild).
  */
 export function isPortalPromosEnabled() {
-  return import.meta.env.VITE_PORTAL_PROMOS_ENABLED === 'true';
+  const raw = import.meta.env.VITE_PORTAL_PROMOS_ENABLED;
+  if (raw === 'false' || raw === '0') return false;
+  return true;
 }
 
 export function isAccessClassesEnabled() {

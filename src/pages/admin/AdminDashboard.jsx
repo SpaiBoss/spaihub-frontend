@@ -17,6 +17,7 @@ import { AdminGuard, AdminLayout } from './AdminLogin';
 import { Card, Skeleton, EmptyState, Button } from '../../components/ui';
 import AccountingExportBar from '../../components/AccountingExportBar';
 import AdminOwnerAppPanel from '../../components/admin/AdminOwnerAppPanel';
+import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
 import {
   ChartTooltip,
   ChartGradientDefs,
@@ -82,10 +83,17 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           <AccountingExportBar mode="admin" />
 
+          {!isPortalPromosEnabled() ? (
+            <Card bodyClassName="p-4 border-amber-200 bg-amber-50 text-sm text-amber-950">
+              {t('dashboard.portalPromosBuildOff')}
+            </Card>
+          ) : null}
+
           <Card bodyClassName="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-brand/20 bg-brand/[0.04]">
             <div>
               <h3 className="font-semibold text-navy">{t('dashboard.portalPromosCardTitle')}</h3>
               <p className="text-sm text-navy/55 mt-1 max-w-xl">{t('dashboard.portalPromosCardBody')}</p>
+              <p className="text-xs text-navy/45 mt-2 font-mono">/admin/portal-promos</p>
             </div>
             <Link
               to="/admin/portal-promos"
