@@ -248,7 +248,7 @@ function CredentialsPanel({ username, pin, linkLogin, accentColor, routerToken, 
 }
 
 const DEV_TEST_MAC = 'AA:BB:CC:DD:EE:01';
-const PAYMENT_POLL_INTERVAL_MS = 2000;
+const PAYMENT_POLL_INTERVAL_MS = 1500;
 const PAYMENT_SOFT_TIMEOUT_ATTEMPTS = 90;
 const PORTAL_BOOTSTRAP_TIMEOUT_MS = 10_000;
 
@@ -437,6 +437,10 @@ export default function Portal() {
           setError(data.error || 'payRetry');
           clearPendingPayment(routerToken);
           return true;
+        }
+
+        if (data.status === 'PENDING') {
+          return false;
         }
       } catch {
         // Fall through to session check — webhook may have completed the session already.
