@@ -20,10 +20,10 @@ export default function SpaiHubPromoStrip({
 
   return (
     <section className="mt-5 pt-1" aria-label={t('promos.spaihubSection')}>
-      <p className="text-xs font-medium text-navy/45 tracking-wide text-center mb-3">
+      <p className="text-[10px] font-medium text-navy/45 tracking-wide text-center mb-2">
         {t('promos.spaihubSection')}
       </p>
-      <ul className="space-y-2.5">
+      <ul className="space-y-2">
         {active.map((item) => {
           const { href, interaction } = resolvePromoCta(item, {
             guestLabel: guest,

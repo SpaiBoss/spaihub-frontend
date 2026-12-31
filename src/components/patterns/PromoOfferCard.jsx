@@ -28,7 +28,7 @@ export default function PromoOfferCard({
   const img = promoImageSrc(imageUrl || imageKey);
   const v = variantStyles[variant] || variantStyles.platform;
   const isOwner = variant === 'owner';
-  const thumbClass = isOwner ? 'w-11 h-11 sm:w-12 sm:h-12' : 'w-14 h-14 sm:w-16 sm:h-16';
+  const thumbClass = 'w-11 h-11 sm:w-12 sm:h-12';
 
   const inner = (
     <>
@@ -49,39 +49,21 @@ export default function PromoOfferCard({
             {metaLine}
           </p>
         ) : null}
-        <p
-          className={`font-semibold text-navy leading-snug mt-0.5 ${
-            isOwner ? 'text-[11px] sm:text-xs line-clamp-3' : 'text-sm line-clamp-2'
-          }`}
-        >
-          {title}
-        </p>
+        <p className="font-semibold text-navy leading-snug mt-0.5 text-[11px] sm:text-xs line-clamp-3">{title}</p>
         {subtitle ? (
-          <p
-            className={`text-navy/55 mt-0.5 ${
-              isOwner ? 'text-[10px] sm:text-[11px] leading-snug line-clamp-4' : 'text-xs line-clamp-2'
-            }`}
-          >
-            {subtitle}
-          </p>
+          <p className="text-navy/55 mt-0.5 text-[10px] sm:text-[11px] leading-snug line-clamp-4">{subtitle}</p>
         ) : null}
-        {ctaHint ? (
-          <p className={`text-navy/45 mt-0.5 ${isOwner ? 'text-[9px] leading-tight' : 'text-[10px] mt-1'}`}>
-            {ctaHint}
-          </p>
-        ) : null}
+        {ctaHint ? <p className="text-[9px] text-navy/45 mt-0.5 leading-tight">{ctaHint}</p> : null}
       </div>
       {href && variant === 'platform' ? (
-        <span className="self-center shrink-0 text-navy/35" aria-hidden>
-          <ExternalLink className="w-4 h-4" />
+        <span className="self-center shrink-0 text-navy/30 pr-0.5" aria-hidden>
+          <ExternalLink className="w-3.5 h-3.5" />
         </span>
       ) : null}
     </>
   );
 
-  const rowClass = `flex rounded-xl border transition-colors min-h-[44px] items-center ${
-    isOwner ? 'gap-2 p-2 sm:p-2.5' : 'gap-3 p-3 sm:p-3.5'
-  } ${v.wrap} ${className}`;
+  const rowClass = `flex gap-2 p-2 sm:p-2.5 rounded-xl border transition-colors min-h-[44px] items-center ${v.wrap} ${className}`;
 
   if (href) {
     const isTel = href.startsWith('tel:');
