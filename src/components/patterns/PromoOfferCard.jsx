@@ -1,4 +1,4 @@
-import { ChevronRight, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { promoImageSrc } from '../portal/promos/promoUtils';
 
 const variantStyles = {
@@ -27,37 +27,61 @@ export default function PromoOfferCard({
 }) {
   const img = promoImageSrc(imageUrl || imageKey);
   const v = variantStyles[variant] || variantStyles.platform;
+  const isOwner = variant === 'owner';
+  const thumbClass = isOwner ? 'w-11 h-11 sm:w-12 sm:h-12' : 'w-14 h-14 sm:w-16 sm:h-16';
 
   const inner = (
     <>
       {img ? (
-        <img src={img} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0 bg-surface-muted" />
+        <img src={img} alt="" className={`${thumbClass} rounded-lg object-cover shrink-0 bg-surface-muted`} />
       ) : (
         <div
-          className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg shrink-0 flex items-center justify-center text-lg font-bold ${
-            variant === 'owner' ? 'bg-white/80 text-amber-800' : 'bg-brand/10 text-brand'
+          className={`${thumbClass} rounded-lg shrink-0 flex items-center justify-center text-base font-bold ${
+            isOwner ? 'bg-white/80 text-amber-800' : 'bg-brand/10 text-brand'
           }`}
         >
           {fallbackLabel?.charAt(0)?.toUpperCase() || '•'}
         </div>
       )}
-      <div className="min-w-0 flex-1 text-left py-0.5">
+      <div className="min-w-0 flex-1 text-left py-0.5 pr-0.5">
         {metaLine ? (
-          <p className={`text-[10px] font-medium uppercase tracking-wide ${v.meta}`}>{metaLine}</p>
+          <p className={`text-[9px] sm:text-[10px] font-medium uppercase tracking-wide leading-tight ${v.meta}`}>
+            {metaLine}
+          </p>
         ) : null}
-        <p className="text-sm font-semibold text-navy leading-snug">{title}</p>
-        {subtitle ? <p className="text-xs text-navy/55 mt-0.5 line-clamp-2">{subtitle}</p> : null}
-        {ctaHint ? <p className="text-[10px] text-navy/45 mt-1">{ctaHint}</p> : null}
+        <p
+          className={`font-semibold text-navy leading-snug mt-0.5 ${
+            isOwner ? 'text-[11px] sm:text-xs line-clamp-3' : 'text-sm line-clamp-2'
+          }`}
+        >
+          {title}
+        </p>
+        {subtitle ? (
+          <p
+            className={`text-navy/55 mt-0.5 ${
+              isOwner ? 'text-[10px] sm:text-[11px] leading-snug line-clamp-4' : 'text-xs line-clamp-2'
+            }`}
+          >
+            {subtitle}
+          </p>
+        ) : null}
+        {ctaHint ? (
+          <p className={`text-navy/45 mt-0.5 ${isOwner ? 'text-[9px] leading-tight' : 'text-[10px] mt-1'}`}>
+            {ctaHint}
+          </p>
+        ) : null}
       </div>
-      {href ? (
+      {href && variant === 'platform' ? (
         <span className="self-center shrink-0 text-navy/35" aria-hidden>
-          {variant === 'platform' ? <ExternalLink className="w-4 h-4" /> : <ChevronRight className="w-5 h-5" />}
+          <ExternalLink className="w-4 h-4" />
         </span>
       ) : null}
     </>
   );
 
-  const rowClass = `flex gap-3 p-3 sm:p-3.5 rounded-xl border transition-colors min-h-[44px] items-center ${v.wrap} ${className}`;
+  const rowClass = `flex rounded-xl border transition-colors min-h-[44px] items-center ${
+    isOwner ? 'gap-2 p-2 sm:p-2.5' : 'gap-3 p-3 sm:p-3.5'
+  } ${v.wrap} ${className}`;
 
   if (href) {
     const isTel = href.startsWith('tel:');
