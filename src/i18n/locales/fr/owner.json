@@ -608,6 +608,10 @@
   "portalPromos": {
     "title": "Promos portail",
     "subtitle": "Carrousel optionnel sur le portail captif — {{price}} XAF/mois par site. La bande SpaiHub reste toujours visible.",
+    "subtitleAtLocation": "{{name}} — carrousel {{price}} XAF/mois. Bande SpaiHub toujours visible pour les clients.",
+    "walletShort": "{{balance}} XAF",
+    "slideTabsAria": "Diapositives du carrousel",
+    "inactiveLead": "Abonnez-vous pour afficher jusqu’à 3 slides sur la page de paiement (menu, promos, appel ou WhatsApp). La bande services SpaiHub reste gratuite pour chaque client.",
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger les promos",
     "featureOff": "Les promos portail sont désactivées sur cette version du site. Définissez VITE_PORTAL_PROMOS_ENABLED=true sur le service frontend et redéployez.",

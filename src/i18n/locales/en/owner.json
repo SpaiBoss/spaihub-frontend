@@ -608,6 +608,10 @@
   "portalPromos": {
     "title": "Portal promos",
     "subtitle": "Optional carousel on your captive portal — {{price}} XAF/month per location. SpaiHub service strip always shows for guests.",
+    "subtitleAtLocation": "{{name}} — carousel {{price}} XAF/month. SpaiHub strip always on for guests.",
+    "walletShort": "{{balance}} XAF",
+    "slideTabsAria": "Carousel slides",
+    "inactiveLead": "Subscribe to show up to 3 promo slides on the payment page (menu, deals, call or WhatsApp). The SpaiHub services strip stays free for every guest.",
     "loading": "Loading…",
     "loadFailed": "Could not load portal promos",
     "featureOff": "Portal promos are off on this site build. Set VITE_PORTAL_PROMOS_ENABLED=true on the frontend service and redeploy.",

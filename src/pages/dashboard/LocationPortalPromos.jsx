@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Trash2 } from 'lucide-react';
+import { Plus, Trash2, Wallet } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { isPortalPromosEnabled } from '../../utils/portalPromoFlags';
 import { Button, Card, Input, Modal } from '../../components/ui';
 import PageHeader from '../../components/patterns/PageHeader';
-import SectionBlock from '../../components/patterns/SectionBlock';
 import { PromoCarousel } from '../../components/patterns';
 
 const EMPTY_SLIDE = {
@@ -20,6 +19,64 @@ const EMPTY_SLIDE = {
   imageUrl: '',
 };
 
+function LoadingSkeleton() {
+  return (
+    <div className="max-w-6xl space-y-6 animate-pulse" aria-hidden>
+      <div className="h-4 bg-gray-100 rounded w-32" />
+      <div className="h-9 bg-gray-100 rounded w-2/5 max-w-xs" />
+      <div className="h-20 bg-gray-100 rounded-xl" />
+      <div className="h-96 bg-gray-100 rounded-xl" />
+    </div>
+  );
+}
+
+function SlideTabBar({ slides, activeIdx, onSelect, onAdd, canAdd, t }) {
+  return (
+    <div
+      className="flex items-center gap-1 px-2 sm:px-3 pt-2 pb-0 border-b border-gray-100 bg-gray-50/80 overflow-x-auto scrollbar-thin"
+      role="tablist"
+      aria-label={t('portalPromos.slideTabsAria')}
+    >
+      {slides.slice(0, 3).map((slide, idx) => {
+        const selected = activeIdx === idx;
+        return (
+          <button
+            key={slide.id || `tab-${idx}`}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            id={`portal-promo-tab-${idx}`}
+            aria-controls={`portal-promo-panel-${idx}`}
+            className={`shrink-0 min-h-[44px] px-3 sm:px-4 py-2 text-sm font-medium rounded-t-lg border border-b-0 transition-colors ${
+              selected
+                ? 'bg-white text-navy border-gray-200 shadow-sm -mb-px z-[1]'
+                : 'text-navy/55 border-transparent hover:text-navy hover:bg-white/60'
+            }`}
+            onClick={() => onSelect(idx)}
+          >
+            <span>{t('portalPromos.slideNumber', { n: idx + 1 })}</span>
+            {slide.title?.trim() ? (
+              <span className="hidden md:inline font-normal text-navy/45 ml-1.5 max-w-[9rem] truncate align-bottom">
+                {slide.title.trim()}
+              </span>
+            ) : null}
+          </button>
+        );
+      })}
+      {canAdd ? (
+        <button
+          type="button"
+          className="shrink-0 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-navy/55 hover:text-brand hover:bg-white/80 mb-1"
+          onClick={onAdd}
+          aria-label={t('portalPromos.addSlide')}
+        >
+          <Plus className="w-5 h-5" strokeWidth={2} />
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 export default function LocationPortalPromos() {
   const { locationId } = useParams();
   const { t } = useTranslation('owner');
@@ -31,8 +88,7 @@ export default function LocationPortalPromos() {
   const [showSubscribeConfirm, setShowSubscribeConfirm] = useState(false);
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const [uploadingIdx, setUploadingIdx] = useState(null);
-  const [openSlide, setOpenSlide] = useState(0);
-  const [showPreviewMobile, setShowPreviewMobile] = useState(false);
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [removeSlideIdx, setRemoveSlideIdx] = useState(null);
   const [removingSlide, setRemovingSlide] = useState(false);
   const fileRefs = useRef([]);
@@ -102,11 +158,11 @@ export default function LocationPortalPromos() {
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
-      const { data } = await api.post(`/api/owner/locations/${locationId}/portal-promos/image`, {
+      const { data: upload } = await api.post(`/api/owner/locations/${locationId}/portal-promos/image`, {
         dataUrl,
       });
       const next = [...slides];
-      next[idx] = { ...next[idx], imageKey: data.imageKey, imageUrl: data.imageUrl };
+      next[idx] = { ...next[idx], imageKey: upload.imageKey, imageUrl: upload.imageUrl };
       setSlides(next);
       toast.success(t('portalPromos.imageUploaded'));
     } catch (err) {
@@ -166,7 +222,7 @@ export default function LocationPortalPromos() {
     const next = slides.filter((_, i) => i !== idx);
     const normalized = next.length ? next : [{ ...EMPTY_SLIDE }];
     setSlides(normalized);
-    setOpenSlide(Math.max(0, Math.min(idx, normalized.length - 1)));
+    setActiveSlideIdx(Math.max(0, Math.min(idx, normalized.length - 1)));
     setRemovingSlide(true);
     try {
       await persistSlides(normalized);
@@ -181,9 +237,22 @@ export default function LocationPortalPromos() {
     }
   }
 
+  function addSlide() {
+    if (slides.length >= 3) return;
+    const next = [...slides, { ...EMPTY_SLIDE }];
+    setSlides(next);
+    setActiveSlideIdx(next.length - 1);
+  }
+
+  function updateSlideField(idx, patch) {
+    const next = [...slides];
+    next[idx] = { ...next[idx], ...patch };
+    setSlides(next);
+  }
+
   if (!isPortalPromosEnabled()) {
     return (
-      <Card className="p-6">
+      <Card className="p-6 max-w-2xl">
         <p className="text-navy/60 text-sm">{t('portalPromos.featureOff')}</p>
         <Link to="/dashboard/locations" className="text-brand text-sm mt-4 inline-block">
           ← {t('portalPromos.backLocations')}
@@ -193,7 +262,7 @@ export default function LocationPortalPromos() {
   }
 
   if (loading) {
-    return <p className="text-navy/50 text-sm">{t('portalPromos.loading')}</p>;
+    return <LoadingSkeleton />;
   }
 
   const active = data?.subscription?.status === 'ACTIVE' || data?.subscription?.status === 'COMP';
@@ -213,49 +282,65 @@ export default function LocationPortalPromos() {
         ? 'bg-amber-100 text-amber-900'
         : 'bg-gray-100 text-navy/55';
 
+  const pageDescription = data?.locationName
+    ? t('portalPromos.subtitleAtLocation', {
+        name: data.locationName,
+        price: (data?.priceXaf ?? 2000).toLocaleString(),
+      })
+    : t('portalPromos.subtitle', { price: (data?.priceXaf ?? 2000).toLocaleString() });
+
+  const slide = slides[activeSlideIdx] ?? slides[0];
+  const slideIdx = Math.min(activeSlideIdx, Math.max(0, slides.length - 1));
+
   return (
-    <div className="max-w-2xl space-y-8">
+    <div className="max-w-6xl space-y-5 sm:space-y-6">
       <PageHeader
         backTo="/dashboard/locations"
         backLabel={`← ${t('portalPromos.backLocations')}`}
         title={t('portalPromos.title')}
-        description={t('portalPromos.subtitle', { price: data?.priceXaf?.toLocaleString() })}
+        description={pageDescription}
       />
 
-      <Card className="p-5 space-y-4">
-        <SectionBlock title={t('portalPromos.subscription')} lead={t('portalPromos.walletLine', { balance: wallet.toLocaleString() })}>
-          <p className="text-sm text-navy/70 flex flex-wrap items-center gap-2">
+      <div className="rounded-xl border border-gray-200 bg-white shadow-sm px-4 py-4 sm:px-5 sm:py-4">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-navy/70 min-w-0">
             <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${statusBadge}`}>{status}</span>
+            <span className="inline-flex items-center gap-1.5 text-navy/60">
+              <Wallet className="w-4 h-4 shrink-0 text-navy/40" aria-hidden />
+              {t('portalPromos.walletShort', { balance: wallet.toLocaleString() })}
+            </span>
+            {data?.subscription?.nextRenewalAt ? (
+              <span className="text-navy/55">
+                {t('portalPromos.nextRenewal', { date: new Date(data.subscription.nextRenewalAt).toLocaleDateString() })}
+              </span>
+            ) : null}
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2 shrink-0 w-full lg:w-auto">
+            {!active ? (
+              <Button
+                onClick={() => setShowSubscribeConfirm(true)}
+                disabled={subscribing || !data?.portalPromosAllowed || insufficient}
+                className="w-full sm:w-auto min-h-[44px]"
+              >
+                {t('portalPromos.subscribe', { price })}
+              </Button>
+            ) : (
+              <Button variant="secondary" onClick={() => setShowCancelConfirm(true)} className="w-full sm:w-auto min-h-[44px]">
+                {t('portalPromos.cancelSub')}
+              </Button>
+            )}
+          </div>
+        </div>
+        {insufficient && !active ? (
+          <p className="text-xs text-amber-900 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mt-3 leading-relaxed">
+            {t('portalPromos.insufficientWallet', {
+              balance: wallet.toLocaleString(),
+              price: price.toLocaleString(),
+            })}
           </p>
-          {data?.subscription?.nextRenewalAt ? (
-            <p className="text-sm text-navy/55">
-              {t('portalPromos.nextRenewal', { date: new Date(data.subscription.nextRenewalAt).toLocaleDateString() })}
-            </p>
-          ) : null}
-          <p className="text-xs text-navy/50">{t('portalPromos.cancelPolicy')}</p>
-          {!active ? (
-            <Button
-              onClick={() => setShowSubscribeConfirm(true)}
-              disabled={subscribing || !data?.portalPromosAllowed || insufficient}
-              className="w-full sm:w-auto"
-            >
-              {t('portalPromos.subscribe', { price })}
-            </Button>
-          ) : (
-            <Button variant="secondary" onClick={() => setShowCancelConfirm(true)} className="w-full sm:w-auto">
-              {t('portalPromos.cancelSub')}
-            </Button>
-          )}
-          {insufficient && !active ? (
-            <p className="text-xs text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
-              {t('portalPromos.insufficientWallet', {
-                balance: wallet.toLocaleString(),
-                price: price.toLocaleString(),
-              })}
-            </p>
-          ) : null}
-        </SectionBlock>
-      </Card>
+        ) : null}
+        <p className="text-xs text-navy/45 mt-3 leading-relaxed">{t('portalPromos.cancelPolicy')}</p>
+      </div>
 
       <Modal
         open={showSubscribeConfirm}
@@ -320,177 +405,165 @@ export default function LocationPortalPromos() {
         </div>
       </Modal>
 
+      {!active ? (
+        <Card className="p-6 sm:p-8 text-center max-w-2xl">
+          <p className="text-sm text-navy/60 leading-relaxed">{t('portalPromos.inactiveLead')}</p>
+          <Button
+            className="mt-5 w-full sm:w-auto min-h-[44px]"
+            disabled={subscribing || !data?.portalPromosAllowed || insufficient}
+            onClick={() => setShowSubscribeConfirm(true)}
+          >
+            {t('portalPromos.subscribe', { price })}
+          </Button>
+        </Card>
+      ) : null}
+
       {active ? (
-        <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start">
-          <Card className="p-5 space-y-3">
-            <SectionBlock title={t('portalPromos.slidesTitle')} lead={t('portalPromos.slidesLead')} />
-            {slides.slice(0, 3).map((slide, idx) => (
-              <details
-                key={slide.id || `slide-${idx}`}
-                open={openSlide === idx}
-                className="rounded-lg border border-gray-200 bg-white group"
-                onToggle={(e) => {
-                  if (e.target.open) setOpenSlide(idx);
-                }}
-              >
-                <summary className="cursor-pointer list-none px-4 py-3 font-medium text-navy flex justify-between items-center gap-2">
-                  <span className="flex items-center gap-2 min-w-0">
-                    <span className="shrink-0">{t('portalPromos.slideNumber', { n: idx + 1 })}</span>
-                    {slide.title?.trim() ? (
-                      <span className="text-xs font-normal text-navy/45 truncate">{slide.title}</span>
-                    ) : null}
-                  </span>
-                  <button
-                    type="button"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 min-h-[36px]"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      requestRemoveSlide(idx);
-                    }}
-                    disabled={removingSlide || saving}
-                    aria-label={t('portalPromos.removeSlide')}
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">{t('portalPromos.removeSlide')}</span>
-                  </button>
-                </summary>
-                <div className="px-4 pb-4 space-y-3 border-t border-gray-100 pt-3">
-                  <Input
-                    label={t('portalPromos.slideTitle')}
-                    value={slide.title}
-                    onChange={(e) => {
-                      const next = [...slides];
-                      next[idx] = { ...next[idx], title: e.target.value };
-                      setSlides(next);
-                    }}
-                  />
-                  <Input
-                    label={t('portalPromos.slideSubtitle')}
-                    value={slide.subtitle || ''}
-                    onChange={(e) => {
-                      const next = [...slides];
-                      next[idx] = { ...next[idx], subtitle: e.target.value };
-                      setSlides(next);
-                    }}
-                  />
-                  <div className="rounded-lg border border-dashed border-brand/25 bg-surface-muted/30 p-3 space-y-2">
-                    <p className="text-sm font-semibold text-navy">{t('portalPromos.slideImage')}</p>
-                    <p className="text-xs text-navy/55 leading-relaxed">{t('portalPromos.slideImageHint')}</p>
-                    {slide.imageUrl ? (
-                      <div className="flex items-center gap-3">
-                        <img src={slide.imageUrl} alt="" className="w-20 h-20 rounded-lg object-cover border border-gray-200" />
-                        <div className="flex flex-col gap-2">
-                          <Button type="button" variant="secondary" disabled={uploadingIdx === idx} onClick={() => fileRefs.current[idx]?.click()}>
-                            {t('portalPromos.replaceImage')}
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="secondary"
-                            onClick={() => {
-                              const next = [...slides];
-                              next[idx] = { ...next[idx], imageKey: '', imageUrl: '' };
-                              setSlides(next);
-                            }}
-                          >
-                            {t('portalPromos.removeImage')}
-                          </Button>
-                        </div>
-                      </div>
-                    ) : (
-                      <Button type="button" variant="secondary" disabled={uploadingIdx === idx} onClick={() => fileRefs.current[idx]?.click()}>
-                        {uploadingIdx === idx ? t('portalPromos.imageUploading') : t('portalPromos.chooseImage')}
-                      </Button>
-                    )}
-                    <input
-                      ref={(el) => {
-                        fileRefs.current[idx] = el;
-                      }}
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      className="sr-only"
-                      disabled={uploadingIdx === idx}
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) uploadSlideImage(idx, file);
-                      }}
+        <div className="grid xl:grid-cols-[minmax(0,1fr)_min(340px,36%)] gap-5 sm:gap-6 items-start">
+          <Card className="overflow-hidden p-0">
+            <div className="px-4 sm:px-5 pt-4 pb-1 border-b border-gray-100">
+              <h2 className="text-base font-semibold text-navy">{t('portalPromos.slidesTitle')}</h2>
+              <p className="text-xs text-navy/50 mt-0.5 leading-relaxed">{t('portalPromos.slidesLead')}</p>
+            </div>
+
+            <SlideTabBar
+              slides={slides}
+              activeIdx={slideIdx}
+              onSelect={setActiveSlideIdx}
+              onAdd={addSlide}
+              canAdd={slides.length < 3}
+              t={t}
+            />
+
+            <div
+              role="tabpanel"
+              id={`portal-promo-panel-${slideIdx}`}
+              aria-labelledby={`portal-promo-tab-${slideIdx}`}
+              className="p-4 sm:p-5 space-y-4"
+            >
+              <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+                <Input
+                  label={t('portalPromos.slideTitle')}
+                  value={slide.title}
+                  onChange={(e) => updateSlideField(slideIdx, { title: e.target.value })}
+                />
+                <Input
+                  label={t('portalPromos.slideSubtitle')}
+                  value={slide.subtitle || ''}
+                  onChange={(e) => updateSlideField(slideIdx, { subtitle: e.target.value })}
+                />
+              </div>
+
+              <div className="grid md:grid-cols-[auto_minmax(0,1fr)] gap-4 items-start rounded-xl border border-gray-100 bg-gray-50/50 p-3 sm:p-4">
+                <div className="flex md:flex-col items-center gap-3">
+                  {slide.imageUrl ? (
+                    <img
+                      src={slide.imageUrl}
+                      alt=""
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-gray-200 bg-white shrink-0"
                     />
-                  </div>
-                  <label className="block text-sm">
-                    <span className="label-field">{t('portalPromos.slideCta')}</span>
-                    <select
-                      className="select-field w-full mt-1"
-                      value={slide.ctaType}
-                      onChange={(e) => {
-                        const next = [...slides];
-                        next[idx] = { ...next[idx], ctaType: e.target.value };
-                        setSlides(next);
-                      }}
+                  ) : (
+                    <div
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg border border-dashed border-gray-200 bg-white flex items-center justify-center text-xs text-navy/40 text-center px-2 shrink-0"
+                      aria-hidden
                     >
-                      <option value="tel">{t('portalPromos.ctaTel')}</option>
-                      <option value="whatsapp">{t('portalPromos.ctaWhatsApp')}</option>
-                      <option value="url">{t('portalPromos.ctaUrl')}</option>
-                    </select>
-                  </label>
-                  <Input
-                    label={
-                      slide.ctaType === 'tel'
-                        ? t('portalPromos.slideCtaTel')
-                        : slide.ctaType === 'whatsapp'
-                          ? t('portalPromos.slideCtaWhatsApp')
-                          : t('portalPromos.slideCtaUrl')
-                    }
-                    value={slide.ctaValue}
+                      {t('portalPromos.slideImage')}
+                    </div>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled={uploadingIdx === slideIdx}
+                      onClick={() => fileRefs.current[slideIdx]?.click()}
+                    >
+                      {slide.imageUrl ? t('portalPromos.replaceImage') : uploadingIdx === slideIdx ? t('portalPromos.imageUploading') : t('portalPromos.chooseImage')}
+                    </Button>
+                    {slide.imageUrl ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => updateSlideField(slideIdx, { imageKey: '', imageUrl: '' })}
+                      >
+                        {t('portalPromos.removeImage')}
+                      </Button>
+                    ) : null}
+                  </div>
+                  <input
+                    ref={(el) => {
+                      fileRefs.current[slideIdx] = el;
+                    }}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="sr-only"
+                    disabled={uploadingIdx === slideIdx}
                     onChange={(e) => {
-                      const next = [...slides];
-                      next[idx] = { ...next[idx], ctaValue: e.target.value };
-                      setSlides(next);
+                      const file = e.target.files?.[0];
+                      if (file) uploadSlideImage(slideIdx, file);
                     }}
                   />
-                  {slide.ctaType === 'whatsapp' ? (
-                    <Input
-                      label={t('portalPromos.slideWaMessage')}
-                      value={slide.ctaMessage || ''}
-                      placeholder={t('portalPromos.slideWaMessagePlaceholder')}
-                      onChange={(e) => {
-                        const next = [...slides];
-                        next[idx] = { ...next[idx], ctaMessage: e.target.value };
-                        setSlides(next);
-                      }}
-                    />
-                  ) : null}
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    className="w-full !text-red-700 !border-red-200 hover:!bg-red-50"
-                    disabled={removingSlide || saving}
-                    onClick={() => requestRemoveSlide(idx)}
-                  >
-                    <Trash2 className="w-4 h-4 inline-block mr-1.5 align-text-bottom" />
-                    {t('portalPromos.removeSlide')}
-                  </Button>
                 </div>
-              </details>
-            ))}
-            {slides.length < 3 ? (
-              <Button type="button" variant="secondary" onClick={() => setSlides([...slides, { ...EMPTY_SLIDE }])}>
-                {t('portalPromos.addSlide')}
-              </Button>
-            ) : null}
-            <Button onClick={saveSlides} disabled={saving} className="w-full">
-              {saving ? t('portalPromos.saving') : t('portalPromos.saveSlides')}
-            </Button>
+                <p className="text-xs text-navy/50 leading-relaxed md:pt-1">{t('portalPromos.slideImageHint')}</p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+                <label className="block text-sm sm:col-span-2">
+                  <span className="label-field">{t('portalPromos.slideCta')}</span>
+                  <select
+                    className="select-field w-full mt-1"
+                    value={slide.ctaType}
+                    onChange={(e) => updateSlideField(slideIdx, { ctaType: e.target.value })}
+                  >
+                    <option value="tel">{t('portalPromos.ctaTel')}</option>
+                    <option value="whatsapp">{t('portalPromos.ctaWhatsApp')}</option>
+                    <option value="url">{t('portalPromos.ctaUrl')}</option>
+                  </select>
+                </label>
+                <Input
+                  label={
+                    slide.ctaType === 'tel'
+                      ? t('portalPromos.slideCtaTel')
+                      : slide.ctaType === 'whatsapp'
+                        ? t('portalPromos.slideCtaWhatsApp')
+                        : t('portalPromos.slideCtaUrl')
+                  }
+                  value={slide.ctaValue}
+                  onChange={(e) => updateSlideField(slideIdx, { ctaValue: e.target.value })}
+                />
+                {slide.ctaType === 'whatsapp' ? (
+                  <Input
+                    label={t('portalPromos.slideWaMessage')}
+                    value={slide.ctaMessage || ''}
+                    placeholder={t('portalPromos.slideWaMessagePlaceholder')}
+                    onChange={(e) => updateSlideField(slideIdx, { ctaMessage: e.target.value })}
+                  />
+                ) : (
+                  <div className="hidden sm:block" aria-hidden />
+                )}
+              </div>
+
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-gray-100">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="!text-red-600 hover:!bg-red-50 min-h-[44px] justify-center sm:justify-start"
+                  disabled={removingSlide || saving}
+                  onClick={() => requestRemoveSlide(slideIdx)}
+                >
+                  <Trash2 className="w-4 h-4 mr-1.5 shrink-0" />
+                  {t('portalPromos.removeSlide')}
+                </Button>
+                <Button onClick={saveSlides} disabled={saving} className="w-full sm:w-auto min-h-[44px] sm:min-w-[10rem]">
+                  {saving ? t('portalPromos.saving') : t('portalPromos.saveSlides')}
+                </Button>
+              </div>
+            </div>
           </Card>
 
-          <div className="mt-6 lg:mt-0">
-            <button
-              type="button"
-              className="lg:hidden text-sm font-medium text-brand mb-3"
-              onClick={() => setShowPreviewMobile((v) => !v)}
-            >
-              {showPreviewMobile ? t('portalPromos.hidePreview') : t('portalPromos.previewOnPortal')}
-            </button>
-            <Card className={`p-5 lg:sticky lg:top-6 ${showPreviewMobile ? 'block' : 'hidden'} lg:block`}>
+          <aside className="xl:sticky xl:top-[5.5rem]">
+            <Card className="p-4 sm:p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-navy/45 mb-3">{t('portalPromos.previewOnPortal')}</p>
               {previewSlides.length ? (
                 <PromoCarousel
@@ -500,10 +573,10 @@ export default function LocationPortalPromos() {
                   messagingMode="captive"
                 />
               ) : (
-                <p className="text-sm text-navy/50">{t('portalPromos.previewEmpty')}</p>
+                <p className="text-sm text-navy/50 py-6 text-center">{t('portalPromos.previewEmpty')}</p>
               )}
             </Card>
-          </div>
+          </aside>
         </div>
       ) : null}
     </div>
