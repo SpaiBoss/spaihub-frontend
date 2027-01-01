@@ -42,7 +42,7 @@ export default function Login() {
     } catch (err) {
       const msg = err.response?.data?.error || te('errors.loginFailed');
       toast.error(msg);
-      setShowResend(/not active|verify your email|non actif|e-mail/i.test(msg));
+      setShowResend(/not active|verify your email|non actif|e-mail|not verified/i.test(msg));
     } finally {
       setLoading(false);
     }

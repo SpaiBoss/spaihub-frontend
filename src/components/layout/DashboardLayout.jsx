@@ -17,6 +17,7 @@ import { LocaleLink } from '../LocaleLink';
 import { helpHref } from '../../i18n/paths';
 import { useLocale } from '../../i18n/useLocale';
 import { useTranslation } from 'react-i18next';
+import EmailVerifyBanner from '../EmailVerifyBanner';
 
 function UserAvatar({ name }) {
   const initial = (name || 'O').charAt(0).toUpperCase();
@@ -173,6 +174,7 @@ export default function DashboardLayout() {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 animate-fade-in pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-6">
+          <EmailVerifyBanner />
           <Outlet />
         </main>
 

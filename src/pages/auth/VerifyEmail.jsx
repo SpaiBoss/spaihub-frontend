@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { CheckCircle, XCircle, Loader } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
@@ -7,6 +8,8 @@ import AuthLayout from '../../components/AuthLayout';
 
 export default function VerifyEmail() {
   const { t } = useTranslation('auth');
+  const { isAuthenticated, refreshProfile } = useAuth();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const [status, setStatus] = useState('loading');
   const [message, setMessage] = useState('');
@@ -21,9 +24,12 @@ export default function VerifyEmail() {
 
     api
       .get(`/api/auth/verify-email?token=${token}`)
-      .then((res) => {
+      .then(async (res) => {
         setStatus('success');
         setMessage(res.data.message);
+        if (isAuthenticated) {
+          await refreshProfile().catch(() => {});
+        }
       })
       .catch((err) => {
         setStatus('error');
@@ -39,9 +45,19 @@ export default function VerifyEmail() {
         {status === 'error' && <XCircle className="w-12 h-12 text-red-500 mx-auto" />}
         <p className="mt-4 text-gray-600">{message}</p>
         {status !== 'loading' && (
-          <Link to="/login" className="inline-block mt-6 text-brand hover:text-brand/80 font-medium">
-            {t('verify.goLogin')}
-          </Link>
+          isAuthenticated ? (
+            <button
+              type="button"
+              className="inline-block mt-6 text-brand hover:text-brand/80 font-medium"
+              onClick={() => navigate('/dashboard')}
+            >
+              {t('verify.goDashboard')}
+            </button>
+          ) : (
+            <Link to="/login" className="inline-block mt-6 text-brand hover:text-brand/80 font-medium">
+              {t('verify.goLogin')}
+            </Link>
+          )
         )}
       </div>
     </AuthLayout>

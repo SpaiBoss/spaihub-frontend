@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import AuthLayout, { AuthLink } from '../../components/AuthLayout';
 import { Button, Input } from '../../components/ui';
 import { useLocale } from '../../i18n/useLocale';
@@ -10,6 +12,8 @@ export default function Register() {
   const { t } = useTranslation('auth');
   const { t: tc } = useTranslation('common');
   const { lang } = useLocale();
+  const { login } = useAuth();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
@@ -37,7 +41,20 @@ export default function Register() {
         password: form.password,
         preferredLocale: lang,
       });
-      setDone(true);
+      const { data } = await api.post('/api/auth/login', {
+        email: form.email,
+        password: form.password,
+        preferredLocale: lang,
+      });
+      if (data.needsTotp) {
+        setDone(true);
+        toast.success(t('register.checkSubtitle'));
+        return;
+      }
+      login(data.token, data.owner);
+      toast.success(t('register.success'), { duration: 5000 });
+      toast(t('register.verifyEmailHint'), { icon: '✉️', duration: 6000 });
+      navigate('/dashboard', { replace: true });
     } catch (err) {
       const message =
         err.response?.data?.error ||
@@ -52,7 +69,7 @@ export default function Register() {
     return (
       <AuthLayout title={t('register.checkTitle')} subtitle={t('register.checkSubtitle')}>
         <p className="text-navy/70 text-center text-sm leading-relaxed">
-          {t('register.checkBody')}{' '}
+          {t('register.checkBodyFallback')}{' '}
           <AuthLink to="/login">{t('register.signIn')}</AuthLink>.
         </p>
       </AuthLayout>

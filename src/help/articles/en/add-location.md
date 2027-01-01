@@ -25,7 +25,7 @@ On a phone, **Locations** is the **Sites** short in the bar. Same page.
 
 ## Before you start
 
-- An **Active** owner account and **Sign in**. If you are still on **Check your email**, finish [Create your owner account](/help/create-owner-account) first.
+- An **Active** owner account and **Sign in**. If you have not registered yet, finish [Create your owner account](/help/create-owner-account) first.
 - A name people in the shop will recognise. “Akwa 2” is better than “Router 1”.
 - An address string. It does not have to be cadastral — “Face Total, Bessengue” is enough for you and staff.
 - No MikroTik required. No package required yet, though the portal will say no packages until you add one.

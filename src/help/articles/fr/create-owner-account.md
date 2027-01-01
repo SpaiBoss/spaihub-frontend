@@ -2,7 +2,7 @@
 id: own.tut.account
 slug: create-owner-account
 title: "Créer votre compte propriétaire"
-description: "Inscris-toi avec un e-mail, vérifie ta boîte, et ouvre le tableau de bord SpaiHub en tant que propriétaire Actif."
+description: "Inscris-toi avec un e-mail, ouvre le tableau de bord tout de suite, et confirme ta boîte quand tu peux."
 role: ["owner"]
 section: tutorials
 intents: ["register", "verify", "login", "create account", "sign in", "owner account"]
@@ -15,7 +15,7 @@ minutes: 8
 
 SpaiHub, c’est le produit d’exploitation hotspot pour vendre le WiFi au Cameroun — boutiques de corridor à Douala, spots de cité à Yaoundé, et partout entre les deux. Ce job crée le compte **propriétaire** : toi, la personne qui tient le site, fixe les prix en XAF, et retirera plus tard les ventes MoMo.
 
-Un **propriétaire** n’est pas un contributeur. Un contributeur vend de la bande passante inutilisée et attend une approbation après la vérif. Toi, tu vérifies l’e-mail et tu deviens **Actif** tout seul. La connexion, c’est toujours l’**e-mail**, jamais un numéro de téléphone.
+Un **propriétaire** n’est pas un contributeur. Un contributeur vend de la bande passante inutilisée et attend une approbation après la vérif. Tu es **Actif** dès la création du compte ; le lien de vérification confirme seulement ton e-mail. La connexion, c’est toujours l’**e-mail**, jamais un numéro de téléphone.
 
 ## Ce que tu auras
 
@@ -36,9 +36,9 @@ N’essaie pas de t’inscrire comme contributeur si tu es l’opérateur hotspo
 
 1. Ouvre le site public et appuie sur **Commencer gratuitement**. C’est le chemin d’inscription. Si tu as déjà un compte, passe à **Se connecter**.
 2. Sur **Créer un compte**, remplis **Nom complet** (le nom que le personnel et les contributeurs verront plus tard), **Adresse e-mail**, **Mot de passe**, et **Confirmer le mot de passe**. Le mot de passe doit faire au moins 8 caractères. Le compteur peut dire Correct, Bon, ou Fort — 8 caractères, c’est la règle dure.
-3. Appuie sur **Créer le compte**. Tu dois atterrir sur **Vérifiez votre e-mail**.
-4. Ouvre la boîte de cette adresse. Appuie sur le lien de vérification. Si le mail tarde, attends une minute et vérifie spam ou promotions.
-5. Une fois le lien OK, reviens à **Connexion**. Saisis la même **Adresse e-mail** et le **Mot de passe**, puis appuie sur **Se connecter**.
+3. Appuie sur **Créer le compte**. SpaiHub te connecte et ouvre le **Tableau de bord**.
+4. Ouvre la boîte de cette adresse quand tu peux. Appuie sur le lien pour confirmer l’e-mail. Si le mail tarde, attends une minute et vérifie spam ou promotions. Une bannière jaune sur le tableau de bord permet de **Renvoyer l’e-mail de vérification** à tout moment.
+5. Si tu t’es déconnecté, utilise **Connexion** avec la même **Adresse e-mail** et le **Mot de passe**.
 
 C’est tout le job d’inscription. On ne te demande pas de numéro camerounais sur ce formulaire. Les numéros MoMo apparaissent plus tard quand un invité paie, ou quand tu [retires vers MoMo](/fr/help/first-withdrawal). On ne te demande **pas** non plus une appli authenticator à l’inscription. Une fois **Actif**, active-la dans **Paramètres** avant le premier retrait — [Activer une appli authenticator](/fr/help/authenticator-withdraw).
 
@@ -47,9 +47,9 @@ _Emplacement capture : formulaire Créer un compte (staging, nom et e-mail ficti
 
 ## Ce que tu dois voir
 
-- Après **Créer le compte** : **Vérifiez votre e-mail** avec l’adresse que tu as saisie.
-- Après le lien : un chemin de succès de vérification, puis **Connexion**.
-- Après **Se connecter** : **Tableau de bord**. **Revenu du jour**, **Ce mois**, **Sessions actives**, et **Solde portefeuille** peuvent tous être à zéro. Les graphiques peuvent être vides. **État des routeurs** peut dire aucun routeur encore.
+- Juste après **Créer le compte** : **Tableau de bord** (bannière de confirmation e-mail possible).
+- Après le lien : succès de vérification ; si tu étais connecté, retour au **Tableau de bord**.
+- **Revenu du jour**, **Ce mois**, **Sessions actives**, et **Solde portefeuille** peuvent tous être à zéro. Les graphiques peuvent être vides. **État des routeurs** peut dire aucun routeur encore.
 - Dans **Paramètres**, **Statut du compte** doit lire **Actif**. **Nom affiché** correspond à ce que tu as saisi comme **Nom complet**.
 
 Si le tableau de bord affiche une bannière de script de connexion, tu peux l’ignorer jusqu’à ce que tu ajoutes un routeur. Il n’y a pas de cloche de notification dans cette version — ne cherche pas ça sous **Paramètres**.
@@ -58,7 +58,7 @@ Si le tableau de bord affiche une bannière de script de connexion, tu peux l’
 
 **Pas d’e-mail de vérification.** Reste sur **Connexion**, saisis la même **Adresse e-mail**, puis appuie sur **Renvoyer l’e-mail de vérification**. Vérifie le spam. Demande au WiFi de la boutique de ne pas bloquer le mail SpaiHub. Mauvaise adresse ? Inscris-toi encore avec la boîte que tu ouvres vraiment.
 
-**Impossible de Se connecter / Le compte n’est pas actif.** Les propriétaires deviennent **Actif** seulement après le lien e-mail. Les contributeurs restent en attente jusqu’à ce qu’un humain les approuve — c’est un autre chemin produit. Si tu as vérifié et que tu n’entres toujours pas, attends une minute et réessaie **Se connecter**. Si le compte a été suspendu plus tard, contacte le support SpaiHub ; cet article d’Aide ne contournera pas une suspension.
+**Impossible de Se connecter / Le compte n’est pas actif.** Les nouveaux propriétaires sont **Actif** tout de suite. **Non actif** veut souvent dire compte **Suspendu** ou chemin contributeur (attente admin). Attends une minute et réessaie **Se connecter**, ou contacte le support SpaiHub pour une suspension.
 
 **Mot de passe oublié.** Sur **Connexion**, appuie sur **Mot de passe oublié ?**, saisis **Adresse e-mail**, appuie sur **Envoyer le lien**. Utilise le dernier mail dans environ une heure, puis **Réinitialiser**.
 

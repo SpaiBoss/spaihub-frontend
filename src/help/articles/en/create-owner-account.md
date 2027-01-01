@@ -2,7 +2,7 @@
 id: own.tut.account
 slug: create-owner-account
 title: "Create your owner account"
-description: "Register with email, verify your inbox, and open the SpaiHub dashboard as an Active owner."
+description: "Register with email, open the dashboard right away, and confirm your inbox when you can."
 role: ["owner"]
 section: tutorials
 intents: ["register", "verify", "login", "create account", "sign in", "owner account"]
@@ -15,7 +15,7 @@ minutes: 8
 
 SpaiHub is the hotspot operations product you use to sell WiFi in Cameroon — corridor shops in Douala, cité spots in Yaoundé, and everywhere in between. This job creates the **owner** account: you, the person who owns the location, sets prices in XAF, and later withdraws MoMo sales.
 
-An **owner** is not a contributor. A contributor sells spare uplink and waits for approval after verify. You verify email and become **Active** yourself. Login is always **email**, never a phone number.
+An **owner** is not a contributor. A contributor sells spare uplink and waits for approval after verify. You are **Active** as soon as you create the account; the verification link only confirms your email. Login is always **email**, never a phone number.
 
 ## What you will have
 
@@ -36,9 +36,9 @@ Do not try to register as a contributor if you are the hotspot operator. Contrib
 
 1. Open the public site and tap **Start free**. That is the register path. If you already have an account, skip to **Sign in**.
 2. On **Create account**, fill **Full name** (the name staff and contributors will see later), **Email address**, **Password**, and **Confirm password**. Password must be at least 8 characters. The meter may say Fair, Good, or Strong — 8 characters is the hard rule.
-3. Tap **Create account**. You should land on **Check your email**.
-4. Open the inbox for that address. Tap the verification link. If the mail is slow, wait a minute and check spam or promotions.
-5. After the link works, go back to **Sign in**. Enter the same **Email address** and **Password**, then tap **Sign in**.
+3. Tap **Create account**. SpaiHub signs you in and opens **Dashboard**.
+4. Open the inbox for that address when you can. Tap the verification link to confirm the email. If the mail is slow, wait a minute and check spam or promotions. A yellow banner on the dashboard can **Resend verification email** anytime.
+5. If you signed out, use **Sign in** with the same **Email address** and **Password**.
 
 That is the whole register job. You are not asked for a Cameroon phone number on this form. MoMo numbers appear later when a guest pays, or when you [withdraw to MoMo](/help/first-withdrawal). You are also **not** asked for an authenticator app at register. After you are **Active**, turn it on in **Settings** before the first payout — [Turn on an authenticator app](/help/authenticator-withdraw).
 
@@ -47,9 +47,9 @@ _Screenshot slot: Create account form (staging, fake name and email)._
 
 ## What you should see
 
-- After **Create account**: **Check your email** with the address you typed.
-- After the link: a verification success path, then **Sign in**.
-- After **Sign in**: **Dashboard**. **Today's Revenue**, **This Month**, **Active Sessions**, and **Wallet Balance** may all be zero. Charts can be empty. **Router status** may say no routers yet.
+- Right after **Create account**: **Dashboard** (you may see a confirm-email banner).
+- After the link: verification success; if you were signed in, return to **Dashboard**.
+- **Today's Revenue**, **This Month**, **Active Sessions**, and **Wallet Balance** may all be zero. Charts can be empty. **Router status** may say no routers yet.
 - In **Settings**, **Account status** should read **Active**. **Display name** matches what you typed as **Full name**.
 
 If the dashboard shows a connection-script banner, you can ignore it until you add a router. There is no notification bell in this build — do not hunt for one under **Settings**.
@@ -58,7 +58,7 @@ If the dashboard shows a connection-script banner, you can ignore it until you a
 
 **No verification email.** Stay on **Sign in**, type the same **Email address**, then tap **Resend verification email**. Check spam. Ask the shop WiFi not to block mail from SpaiHub. Wrong address? Register again with the inbox you actually open.
 
-**Cannot Sign in / Account is not active.** Owners become **Active** only after the email link. Contributors stay pending until a human approves them — that is a different product path. If you verified and still cannot enter, wait a minute and try **Sign in** again. If the account was suspended later, contact SpaiHub support; this Help article will not walk around a suspension.
+**Cannot Sign in / Account is not active.** New owners are **Active** immediately. **Not active** usually means the account was **Suspended** or you are on the contributor path (pending admin approval). Wait a minute and try **Sign in** again, or contact SpaiHub support for suspensions.
 
 **Forgot password.** On **Sign in**, tap **Forgot password?**, enter **Email address**, tap **Send reset link**. Use the latest mail within about one hour, then **Reset password**.
 

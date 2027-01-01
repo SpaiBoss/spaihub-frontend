@@ -25,7 +25,7 @@ Sur téléphone, **Sites** est le raccourci **Sites** dans la barre. Même page.
 
 ## Avant de commencer
 
-- Un compte propriétaire **Actif** et **Se connecter**. Si tu es encore sur **Vérifiez votre e-mail**, finis d’abord [Créer votre compte propriétaire](/fr/help/create-owner-account).
+- Un compte propriétaire **Actif** et **Se connecter**. Si tu ne t’es pas encore inscrit, finis d’abord [Créer votre compte propriétaire](/fr/help/create-owner-account).
 - Un nom que les gens de la boutique reconnaîtront. « Akwa 2 » vaut mieux que « Routeur 1 ».
 - Une chaîne d’adresse. Pas besoin d’être cadastral — « Face Total, Bessengue » suffit pour toi et le personnel.
 - Pas de MikroTik requis. Pas de forfait requis encore, même si le portail dira qu’il n’y a pas de forfait tant que tu n’en ajoutes pas.
