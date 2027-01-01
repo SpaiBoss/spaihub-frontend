@@ -8,7 +8,14 @@ export function OwnerPromoPlacement({ messagingMode = 'captive', ...props }) {
   return <OwnerPromoCarousel messagingMode={messagingMode} {...props} />;
 }
 
-export function SpaiHubPromoPlacement({ items, locationName, guestLabel, onPromoClick, messagingMode = 'captive' }) {
+export function SpaiHubPromoPlacement({
+  items,
+  locationName,
+  guestLabel,
+  onPromoClick,
+  messagingMode = 'captive',
+  analyticsRouterToken,
+}) {
   return (
     <SpaiHubPromoStrip
       items={items}
@@ -16,6 +23,7 @@ export function SpaiHubPromoPlacement({ items, locationName, guestLabel, onPromo
       guestLabel={guestLabel}
       onPromoClick={onPromoClick}
       messagingMode={messagingMode}
+      analyticsRouterToken={analyticsRouterToken}
     />
   );
 }

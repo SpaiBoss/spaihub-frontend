@@ -1,5 +1,7 @@
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import PromoOfferCard from '../../patterns/PromoOfferCard';
+import { trackPortalPromoEvent } from '../../../utils/portalPromoEvents';
 import { promoCtaHintKey, resolvePromoCta } from './promoUtils';
 
 /**
@@ -11,9 +13,24 @@ export default function SpaiHubPromoStrip({
   guestLabel,
   onPromoClick,
   messagingMode = 'captive',
+  analyticsRouterToken,
 }) {
   const { t } = useTranslation('portal');
   const active = items.filter((i) => i && i.isActive !== false).slice(0, 3);
+  const impressionIds = useMemo(() => active.map((i) => i.id).filter(Boolean).join(','), [active]);
+
+  useEffect(() => {
+    if (!analyticsRouterToken || !impressionIds) return;
+    for (const item of active) {
+      if (!item?.id) continue;
+      trackPortalPromoEvent(analyticsRouterToken, {
+        eventType: 'IMPRESSION',
+        slot: 'spaihub',
+        platformItemId: item.id,
+      });
+    }
+  }, [analyticsRouterToken, impressionIds, active]);
+
   if (!active.length) return null;
 
   const guest = guestLabel || locationName;

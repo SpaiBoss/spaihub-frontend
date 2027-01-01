@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { trackPortalPromoEvent } from '../../utils/portalPromoEvents';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PromoOfferCard from './PromoOfferCard';
@@ -14,6 +15,7 @@ export default function PromoCarousel({
   locationName,
   onPromoClick,
   messagingMode = 'captive',
+  analyticsRouterToken,
   className = '',
 }) {
   const { t } = useTranslation('portal');
@@ -38,9 +40,18 @@ export default function PromoCarousel({
     goTo((idx + 1) % list.length, 1);
   }, [goTo, idx, list.length]);
 
-  if (!list.length) return null;
-
   const slide = list[idx] ?? list[0];
+
+  useEffect(() => {
+    if (!analyticsRouterToken || !slide?.id) return;
+    trackPortalPromoEvent(analyticsRouterToken, {
+      eventType: 'IMPRESSION',
+      slot: 'owner_carousel',
+      ownerSlideId: slide.id,
+    });
+  }, [analyticsRouterToken, slide?.id]);
+
+  if (!list.length) return null;
   const guestName = guestLabel || ownerBrandName?.trim() || locationName;
   const { href, interaction } = resolvePromoCta(slide, {
     guestLabel: guestName,

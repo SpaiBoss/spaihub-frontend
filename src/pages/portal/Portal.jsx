@@ -845,6 +845,7 @@ export default function Portal() {
         locationName={portal?.locationName}
         guestLabel={guestLocationLabel}
         messagingMode={messagingMode}
+        analyticsRouterToken={routerToken}
         onPromoClick={({ id }) =>
           trackPortalPromoEvent(routerToken, {
             eventType: 'CLICK',
@@ -862,6 +863,7 @@ export default function Portal() {
         guestLabel={guestLocationLabel}
         locationName={portal?.locationName}
         messagingMode={messagingMode}
+        analyticsRouterToken={routerToken}
         onPromoClick={({ id }) =>
           trackPortalPromoEvent(routerToken, {
             eventType: 'CLICK',
