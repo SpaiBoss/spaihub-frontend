@@ -248,7 +248,7 @@ function CredentialsPanel({ username, pin, linkLogin, accentColor, routerToken, 
 }
 
 const DEV_TEST_MAC = 'AA:BB:CC:DD:EE:01';
-const PAYMENT_POLL_INTERVAL_MS = 1500;
+const PAYMENT_POLL_INTERVAL_MS = 900;
 const PAYMENT_SOFT_TIMEOUT_ATTEMPTS = 90;
 const PORTAL_BOOTSTRAP_TIMEOUT_MS = 10_000;
 
@@ -369,19 +369,54 @@ export default function Portal() {
     [routerToken, onMoMoPaymentSuccess],
   );
 
-  const checkSession = useCallback(async () => {
-    if (!deviceId) return null;
+  const sessionQueryParams = useCallback(() => {
     const params = new URLSearchParams({ deviceId });
     if (mac) params.set('mac', mac);
     const sessionPhone = phone || getPortalSubscriberPhone(routerToken);
     if (sessionPhone) params.set('phone', sessionPhone);
-    const { data } = await api.get(`/portal/${routerToken}/session?${params}`);
+    return params;
+  }, [deviceId, mac, phone, routerToken]);
+
+  const fetchSessionSnapshot = useCallback(async () => {
+    if (!deviceId) return null;
+    const { data } = await api.get(`/portal/${routerToken}/session?${sessionQueryParams()}`);
+    return data;
+  }, [routerToken, deviceId, sessionQueryParams]);
+
+  const checkSession = useCallback(async () => {
+    const data = await fetchSessionSnapshot();
     if (data?.active && data.hotspotUsername) {
       savePortalSubscriberPhone(routerToken, data.hotspotUsername);
     }
-    setSession(data);
+    if (data) setSession(data);
     return data;
-  }, [routerToken, deviceId, mac, phone]);
+  }, [fetchSessionSnapshot, routerToken]);
+
+  const applyActiveSessionFromSnapshot = useCallback(
+    (sessionData) => {
+      if (!sessionData?.active || !sessionData.hotspotUsername || !sessionData.hotspotPin) {
+        return false;
+      }
+      const readyAt = Date.now() + ROUTER_IMPORT_WAIT_MS;
+      const stored = loadWifiCredentials(routerToken);
+      const next = {
+        ...sessionData,
+        hotspotUsername: sessionData.hotspotUsername || stored?.username,
+        hotspotPin: sessionData.hotspotPin || stored?.pin,
+        connectReadyAt: stored?.readyAt || readyAt,
+      };
+      savePortalSubscriberPhone(routerToken, next.hotspotUsername);
+      saveWifiCredentials(routerToken, next.hotspotUsername, next.hotspotPin, next.connectReadyAt);
+      setSession(next);
+      setWaiting(false);
+      setPaymentTimedOut(false);
+      setError('');
+      clearPendingPayment(routerToken);
+      onMoMoPaymentSuccess?.(next);
+      return true;
+    },
+    [routerToken, onMoMoPaymentSuccess]
+  );
 
   const handleSessionExpired = useCallback(async () => {
     try {
@@ -419,18 +454,18 @@ export default function Portal() {
     async (reference) => {
       if (!reference || !deviceId) return false;
 
-      try {
-        const params = new URLSearchParams({
-          reference,
-          deviceId,
-        });
-        const { data } = await api.get(`/portal/${routerToken}/payment-status?${params}`);
+      const paymentParams = new URLSearchParams({ reference, deviceId });
+      const [statusSettled, sessionSettled] = await Promise.allSettled([
+        api.get(`/portal/${routerToken}/payment-status?${paymentParams}`),
+        fetchSessionSnapshot(),
+      ]);
 
+      if (statusSettled.status === 'fulfilled') {
+        const data = statusSettled.value.data;
         if (data.status === 'SUCCESS') {
           applyPaidSession(data, { ...paidSessionHandlers, phone });
           return true;
         }
-
         if (data.status === 'FAILED') {
           setWaiting(false);
           setPaymentTimedOut(false);
@@ -438,42 +473,22 @@ export default function Portal() {
           clearPendingPayment(routerToken);
           return true;
         }
-
-        if (data.status === 'PENDING') {
-          return false;
-        }
-      } catch {
-        // Fall through to session check — webhook may have completed the session already.
       }
 
-      try {
-        const sessionData = await checkSession();
-        if (sessionData?.active) {
-          const readyAt = Date.now() + ROUTER_IMPORT_WAIT_MS;
-          const stored = loadWifiCredentials(routerToken);
-          const next = {
-            ...sessionData,
-            hotspotUsername: sessionData.hotspotUsername || stored?.username,
-            hotspotPin: sessionData.hotspotPin || stored?.pin,
-            connectReadyAt: stored?.readyAt || readyAt,
-          };
-          if (next.hotspotUsername && next.hotspotPin) {
-            saveWifiCredentials(routerToken, next.hotspotUsername, next.hotspotPin, next.connectReadyAt);
-          }
-          setSession(next);
-          setWaiting(false);
-          setPaymentTimedOut(false);
-          setError('');
-          clearPendingPayment(routerToken);
-          return true;
-        }
-      } catch {
-        // Keep waiting.
+      if (sessionSettled.status === 'fulfilled' && applyActiveSessionFromSnapshot(sessionSettled.value)) {
+        return true;
       }
 
       return false;
     },
-    [deviceId, routerToken, checkSession, phone, paidSessionHandlers]
+    [
+      deviceId,
+      routerToken,
+      phone,
+      paidSessionHandlers,
+      fetchSessionSnapshot,
+      applyActiveSessionFromSnapshot,
+    ]
   );
 
   useEffect(() => {
